@@ -9,7 +9,9 @@ provenance:
   url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/fortinet_fortigate/data_stream/log/_dev/test/pipeline/test-fortinet-unsanitized.log
   package: fortinet_fortigate
   package_version: 1.37.0
+  data_stream: log
   commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 9d7aad944899837bd88872f8a7449d44c3b2816e4f7c0a1fc7900bca863a2108
   license: Elastic-2.0
   retrieved: '2026-11-30'
   notes: Test samples written or collected by Elastic; may be synthetic or from old

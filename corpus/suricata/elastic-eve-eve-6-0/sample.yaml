@@ -9,7 +9,9 @@ provenance:
   url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/suricata/data_stream/eve/_dev/test/pipeline/test-eve-6-0.log
   package: suricata
   package_version: 2.27.1
+  data_stream: eve
   commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 632b6be798370bb1d2a311ca2714e25f3abda89072c8458e303a9dba47e0eb0e
   license: Elastic-2.0
   retrieved: '2026-11-30'
   notes: Test samples written or collected by Elastic; may be synthetic or from old

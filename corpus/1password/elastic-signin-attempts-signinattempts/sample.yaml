@@ -1,0 +1,25 @@
+integration: 1password
+description: Elastic pipeline test samples, package 1password, data stream signin_attempts,
+  file test-signinattempts.json.
+format: json
+files:
+- test-signinattempts.json
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/1password/data_stream/signin_attempts/_dev/test/pipeline/test-signinattempts.json
+  package: 1password
+  package_version: 1.40.0
+  data_stream: signin_attempts
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: fbc1e5108dba29d5b10a3aa16aca2672afcc2863a22250d007f1b9b9f9ac5c40
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+message_field:
+- event.original
+- message
+- json
+- o365audit
+reference:
+- reference/test-signinattempts.json-expected.json

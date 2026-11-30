@@ -56,17 +56,51 @@ def cmd_corpus_show(args: argparse.Namespace) -> int:
 
 
 def cmd_import_elastic(args: argparse.Namespace) -> int:
-    from .importers.elastic import ensure_checkout, import_packages
+    from .importers.elastic import ensure_checkout, import_packages, registered_packages
 
+    corpus = _corpus_dir(args)
+    packages = list(args.package or [])
+    if args.registered:
+        packages = sorted(set(packages) | set(registered_packages(corpus)))
+    if not packages:
+        print("error: name at least one --package, or use --registered", file=sys.stderr)
+        return 1
     checkout = (
-        Path(args.checkout) if args.checkout else ensure_checkout(ROOT / ".upstream" / "elastic-integrations", args.package)
+        Path(args.checkout)
+        if args.checkout
+        else ensure_checkout(ROOT / ".upstream" / "elastic-integrations", packages, update=args.update)
     )
     names = dict(item.split("=", 1) for item in args.rename)
-    written = import_packages(checkout, args.package, _corpus_dir(args), names)
-    for ref in written:
+    report = import_packages(checkout, packages, corpus, names, with_reference=not args.no_reference)
+    for ref in report.written:
         print(ref)
-    print(f"{len(written)} sets written", file=sys.stderr)
+    for item in report.skipped:
+        print(f"skipped: {item}", file=sys.stderr)
+    print(
+        f"{len(report.written)} sets written from {len(packages)} packages, {len(report.skipped)} files skipped", file=sys.stderr
+    )
     return 0
+
+
+def cmd_check_upstream(args: argparse.Namespace) -> int:
+    from .importers.elastic import check_upstream, checkout_commit, drift_markdown, ensure_checkout, registered_packages
+
+    corpus = _corpus_dir(args)
+    packages = registered_packages(corpus)
+    if not packages:
+        print("no registered packages", file=sys.stderr)
+        return 0
+    checkout = (
+        Path(args.checkout)
+        if args.checkout
+        else ensure_checkout(ROOT / ".upstream" / "elastic-integrations", packages, update=True)
+    )
+    drifts = check_upstream(checkout, corpus)
+    report = drift_markdown(drifts, checkout_commit(checkout))
+    if args.report:
+        Path(args.report).write_text(report + "\n")
+    print(report)
+    return 1 if any(d.any for d in drifts) else 0
 
 
 def cmd_sanitize(args: argparse.Namespace) -> int:
@@ -161,6 +195,11 @@ def build_parser() -> argparse.ArgumentParser:
     x = c.add_parser("validate")
     x.add_argument("--corpus")
     x.set_defaults(func=cmd_corpus_validate)
+    x = c.add_parser("check-upstream", help="compare imported sets with the current upstream (exit 1 on drift)")
+    x.add_argument("--checkout", help="up-to-date checkout of elastic/integrations")
+    x.add_argument("--report", help="also write the Markdown report to this file")
+    x.add_argument("--corpus")
+    x.set_defaults(func=cmd_check_upstream)
     x = c.add_parser("show")
     x.add_argument("set")
     x.add_argument("--limit", type=int, default=0)
@@ -169,9 +208,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     i = sub.add_parser("import", help="import third-party samples").add_subparsers(dest="sub", required=True)
     x = i.add_parser("elastic", help="Elastic integrations pipeline test samples")
-    x.add_argument("--package", action="append", required=True)
+    x.add_argument("--package", action="append", help="package name; repeat for several")
+    x.add_argument("--registered", action="store_true", help="also every package in corpus/imports.yaml")
+    x.add_argument("--update", action="store_true", help="move the cached checkout to the latest upstream commit")
     x.add_argument("--checkout", help="existing checkout of elastic/integrations")
     x.add_argument("--rename", action="append", default=[], help="package=integration")
+    x.add_argument("--no-reference", action="store_true", help="do not copy the expected documents")
     x.add_argument("--corpus")
     x.set_defaults(func=cmd_import_elastic)
 

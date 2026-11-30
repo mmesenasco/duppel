@@ -1,0 +1,20 @@
+integration: google_workspace
+description: Elastic pipeline test samples, package google_workspace, data stream
+  group_inventory, file test-group-inventory-plain.log.
+format: lines
+files:
+- test-group-inventory-plain.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/google_workspace/data_stream/group_inventory/_dev/test/pipeline/test-group-inventory-plain.log
+  package: google_workspace
+  package_version: 3.15.0
+  data_stream: group_inventory
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 783650fb733dfd2b3eb0d8843ec4803f5ee15d7ff4f11eb6e64987e3b9158229
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-group-inventory-plain.log-expected.json

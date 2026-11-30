@@ -1,0 +1,19 @@
+integration: zeek
+description: Elastic pipeline test samples, package zeek, data stream ftp, file test-ftp.log.
+format: lines
+files:
+- test-ftp.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/zeek/data_stream/ftp/_dev/test/pipeline/test-ftp.log
+  package: zeek
+  package_version: 5.0.2
+  data_stream: ftp
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 1c834e29d15f9734ad00a9101d1c11f42253f56ba38ad33412234f9ea8398620
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-ftp.log-expected.json

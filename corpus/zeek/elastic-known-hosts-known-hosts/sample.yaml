@@ -1,0 +1,20 @@
+integration: zeek
+description: Elastic pipeline test samples, package zeek, data stream known_hosts,
+  file test-known-hosts.log.
+format: lines
+files:
+- test-known-hosts.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/zeek/data_stream/known_hosts/_dev/test/pipeline/test-known-hosts.log
+  package: zeek
+  package_version: 5.0.2
+  data_stream: known_hosts
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: a6786b2d81dbfdc88ee4944aec613766892fd2861848f9374b9a51adc733fa1c
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-known-hosts.log-expected.json

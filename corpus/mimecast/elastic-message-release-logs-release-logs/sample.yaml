@@ -1,0 +1,25 @@
+integration: mimecast
+description: Elastic pipeline test samples, package mimecast, data stream message_release_logs,
+  file test-release-logs.json.
+format: json
+files:
+- test-release-logs.json
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/mimecast/data_stream/message_release_logs/_dev/test/pipeline/test-release-logs.json
+  package: mimecast
+  package_version: 3.9.0
+  data_stream: message_release_logs
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 347a7688dbd4ce7fa7eca2b5881f1d6b7d8fd8765aab44ae2ae6293906cc8fa3
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+message_field:
+- event.original
+- message
+- json
+- o365audit
+reference:
+- reference/test-release-logs.json-expected.json

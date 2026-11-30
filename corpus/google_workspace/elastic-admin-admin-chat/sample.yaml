@@ -1,0 +1,20 @@
+integration: google_workspace
+description: Elastic pipeline test samples, package google_workspace, data stream
+  admin, file test-admin-chat.log.
+format: lines
+files:
+- test-admin-chat.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/google_workspace/data_stream/admin/_dev/test/pipeline/test-admin-chat.log
+  package: google_workspace
+  package_version: 3.15.0
+  data_stream: admin
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: f6e00a443f108924097b3df73ea505e0fd3ed08c7d88919d47a376dcef0b635a
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-admin-chat.log-expected.json

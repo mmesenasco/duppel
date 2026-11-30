@@ -1,0 +1,20 @@
+integration: proofpoint_tap
+description: Elastic pipeline test samples, package proofpoint_tap, data stream clicks_permitted,
+  file test-clicks-permitted.log.
+format: lines
+files:
+- test-clicks-permitted.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/proofpoint_tap/data_stream/clicks_permitted/_dev/test/pipeline/test-clicks-permitted.log
+  package: proofpoint_tap
+  package_version: 1.34.0
+  data_stream: clicks_permitted
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 23aa23e2fdf0529a17af039dee12083dabc679bff521b83748f808cbd587ab30
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-clicks-permitted.log-expected.json

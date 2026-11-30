@@ -1,0 +1,20 @@
+integration: mimecast
+description: Elastic pipeline test samples, package mimecast, data stream ttp_url_logs,
+  file test-ttp-url-logs.log.
+format: lines
+files:
+- test-ttp-url-logs.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/mimecast/data_stream/ttp_url_logs/_dev/test/pipeline/test-ttp-url-logs.log
+  package: mimecast
+  package_version: 3.9.0
+  data_stream: ttp_url_logs
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 53962b84084805a691943db60139d8c043ec6a5d63d8ac0bfbc903b503462243
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-ttp-url-logs.log-expected.json

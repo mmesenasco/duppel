@@ -1,0 +1,20 @@
+integration: cisco_asa
+description: Elastic pipeline test samples, package cisco_asa, data stream log, file
+  test-invalid-data.log.
+format: lines
+files:
+- test-invalid-data.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cisco_asa/data_stream/log/_dev/test/pipeline/test-invalid-data.log
+  package: cisco_asa
+  package_version: 2.48.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 6cd9b03905b80669a096b905622e26a0e3d9cbd88097f55c64360180d0c932a3
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-invalid-data.log-expected.json

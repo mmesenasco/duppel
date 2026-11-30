@@ -9,7 +9,9 @@ provenance:
   url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/o365/data_stream/audit/_dev/test/pipeline/test-platform-attribute-events.json
   package: o365
   package_version: 4.1.0
+  data_stream: audit
   commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 40b435833acc77ed92ce4ceef3fc05c45a98127332f31dab3a9985dd1668123f
   license: Elastic-2.0
   retrieved: '2026-11-30'
   notes: Test samples written or collected by Elastic; may be synthetic or from old

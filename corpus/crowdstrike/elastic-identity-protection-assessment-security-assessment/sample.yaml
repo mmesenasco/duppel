@@ -1,0 +1,20 @@
+integration: crowdstrike
+description: Elastic pipeline test samples, package crowdstrike, data stream identity_protection_assessment,
+  file test-security-assessment.log.
+format: lines
+files:
+- test-security-assessment.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/crowdstrike/data_stream/identity_protection_assessment/_dev/test/pipeline/test-security-assessment.log
+  package: crowdstrike
+  package_version: 5.0.0
+  data_stream: identity_protection_assessment
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: daa3bee2ca31313795330e0e45684718dbafcef447b1300b7f8e3fefa2304c2e
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-security-assessment.log-expected.json

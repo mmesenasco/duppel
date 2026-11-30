@@ -9,7 +9,9 @@ provenance:
   url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/bitdefender/data_stream/push_notifications/_dev/test/pipeline/test-push-notification.json
   package: bitdefender
   package_version: 2.14.0
+  data_stream: push_notifications
   commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: ec544919eb1c3d01bd9e6946d12396b9195081392370edfb3d3ba995f5d463ad
   license: Elastic-2.0
   retrieved: '2026-11-30'
   notes: Test samples written or collected by Elastic; may be synthetic or from old

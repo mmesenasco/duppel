@@ -1,0 +1,20 @@
+integration: checkpoint
+description: Elastic pipeline test samples, package checkpoint, data stream firewall,
+  file test-checkpoint-authentication.log.
+format: lines
+files:
+- test-checkpoint-authentication.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/checkpoint/data_stream/firewall/_dev/test/pipeline/test-checkpoint-authentication.log
+  package: checkpoint
+  package_version: 1.51.1
+  data_stream: firewall
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 36f10d1d7b71383cbfc45c5d768b174cbb98533bb7022dc618d6b4b4bf6203d6
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-checkpoint-authentication.log-expected.json

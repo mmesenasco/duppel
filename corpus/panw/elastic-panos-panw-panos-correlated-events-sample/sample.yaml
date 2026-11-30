@@ -1,0 +1,20 @@
+integration: panw
+description: Elastic pipeline test samples, package panw, data stream panos, file
+  test-panw-panos-correlated-events-sample.log.
+format: lines
+files:
+- test-panw-panos-correlated-events-sample.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/panw/data_stream/panos/_dev/test/pipeline/test-panw-panos-correlated-events-sample.log
+  package: panw
+  package_version: 5.5.3
+  data_stream: panos
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: eab4cedac4607bdadcd17b514bc5ee0c19ed665433751b8e3035b078da04f134
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-panw-panos-correlated-events-sample.log-expected.json

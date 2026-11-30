@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: monthly}
+  - package-ecosystem: pip
+    directory: /
+    schedule: {interval: monthly}
+  # container images in compose.yaml (stream, caddy, suricata) and the Dockerfile base image
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule: {interval: monthly}
+  - package-ecosystem: docker
+    directory: /
+    schedule: {interval: monthly}

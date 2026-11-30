@@ -1,0 +1,20 @@
+integration: zeek
+description: Elastic pipeline test samples, package zeek, data stream mysql, file
+  test-mysql.log.
+format: lines
+files:
+- test-mysql.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/zeek/data_stream/mysql/_dev/test/pipeline/test-mysql.log
+  package: zeek
+  package_version: 5.0.2
+  data_stream: mysql
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: ecb12a5009251c428d3de850fd2711ea0731d908851a5e15d9f13fd762e47a48
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-mysql.log-expected.json

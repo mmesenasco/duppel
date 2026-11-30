@@ -1,0 +1,20 @@
+integration: cisco_secure_endpoint
+description: Elastic pipeline test samples, package cisco_secure_endpoint, data stream
+  event, file test-cisco-amp6.log.
+format: lines
+files:
+- test-cisco-amp6.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cisco_secure_endpoint/data_stream/event/_dev/test/pipeline/test-cisco-amp6.log
+  package: cisco_secure_endpoint
+  package_version: 2.39.0
+  data_stream: event
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 8774ae421a7543bb3a647d6eab01c448dc835c0359b2548ab34f9dd71ea64360
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-cisco-amp6.log-expected.json

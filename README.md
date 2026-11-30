@@ -8,10 +8,8 @@ exactly what it sent. Whatever system receives them can then be checked against 
 
 ## What it does
 - **Corpus.** Vendor-format samples with their provenance and licence, one set per source file
-  (`corpus/<integration>/<set>/`). The first import brings 130 sets, about 2,450 records, from 14
-  integrations: FortiGate, SonicWall, Sophos, WatchGuard, Stormshield, pfSense/OPNsense, Suricata,
-  CrowdSec, OpenCanary, Office 365 audit, Microsoft 365 Defender, Veeam, ESET PROTECT and
-  Bitdefender. See [docs/corpus.md](docs/corpus.md).
+  (`corpus/<integration>/<set>/`): 495 sets, about 9,000 records, from 40 integrations, checked every
+  week against their upstream sources. See [docs/corpus.md](docs/corpus.md) for the list.
 - **Scenarios.** Timelines of records sent to named endpoints, with ground-truth labels (malicious,
   benign, ATT&CK technique, synthetic or captured). See [docs/scenarios.md](docs/scenarios.md).
 - **Transports.** Syslog over UDP, TCP and TLS (RFC 3164 or RFC 5424 headers, newline or
@@ -44,7 +42,8 @@ docker compose --profile o365 up -d        # Office 365 API mock on login.micros
 ## Commands
 ```
 duppel corpus list|validate|show SET
-duppel import elastic --package NAME [--package NAME ...] [--checkout PATH]
+duppel corpus check-upstream [--report FILE]                 # exit 1 when upstream samples changed
+duppel import elastic --package NAME [...] | --registered [--update] [--checkout PATH]
 duppel scenario list|render NAME
 duppel run NAME --target FILE [--speed X] [--dry-run]
 duppel sink [--udp PORT] [--tcp PORT] [--http PORT] [--out FILE]
