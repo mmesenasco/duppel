@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+runs/
+.upstream/
+# local, never committed: sanitizer patterns that name real devices or networks
+sanitize.local.yaml
