@@ -58,7 +58,7 @@ jobs:
 
       - name: Open or update the pull request
         if: steps.drift.outputs.drift == 'true'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: chore/upstream-samples
           delete-branch: true
