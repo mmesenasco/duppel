@@ -1,0 +1,18 @@
+integration: veeam
+description: Elastic pipeline test samples, package veeam, data stream event, file
+  test-veeam-event-restore-sample.log.
+format: lines
+files:
+- test-veeam-event-restore-sample.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/veeam/data_stream/event/_dev/test/pipeline/test-veeam-event-restore-sample.log
+  package: veeam
+  package_version: 0.1.0
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-veeam-event-restore-sample.log-expected.json

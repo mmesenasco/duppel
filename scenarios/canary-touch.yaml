@@ -1,0 +1,10 @@
+name: canary-touch
+description: >
+  OpenCanary alerts delivered by webhook, as the canary sends them: decoy services touched from
+  inside the network.
+steps:
+  - at: 0s
+    to: canary
+    sample: opencanary/elastic-events-webhooks
+    every: 1s
+    labels: {truth: malicious, kind: deception, tactic: discovery}

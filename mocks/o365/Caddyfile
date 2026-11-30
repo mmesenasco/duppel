@@ -1,0 +1,7 @@
+# TLS front for the Office 365 Management Activity API mock.
+# Caddy's internal CA signs both names; its root certificate is in /data/caddy/pki/authorities/local/root.crt
+# (the "range-ca" volume). The receiver must trust that certificate.
+login.microsoftonline.com, manage.office.com {
+	tls internal
+	reverse_proxy o365-mock:8080
+}

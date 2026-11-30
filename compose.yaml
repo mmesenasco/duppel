@@ -1,0 +1,70 @@
+# duppel services. Pick what you need with profiles:
+#   docker compose --profile selftest up --build         # sink + a run of every scenario against it
+#   docker compose --profile o365 up -d                   # Office 365 Management Activity API mock behind TLS
+#   docker compose --profile suricata run --rm suricata   # Suricata reads ./pcaps, writes EVE JSON to ./runs/suricata
+#
+# A receiver under test joins the "range" network (external: true in its own compose file) and
+# reaches the mock by its real host names; see docs/connecting.md.
+
+name: duppel
+
+networks:
+  range:
+    name: duppel-range
+
+volumes:
+  range-ca:
+    name: duppel-range-ca
+
+services:
+  sink:
+    profiles: [selftest]
+    build: .
+    command: [sink, --out, /runs/sink.jsonl, --udp, "5514", --tcp, "5514", --http, "8088"]
+    volumes: [./runs:/runs]
+    networks: [range]
+
+  selftest:
+    profiles: [selftest]
+    build: .
+    depends_on: [sink]
+    entrypoint: [/bin/sh, -c]
+    command:
+      - >-
+        sleep 2 &&
+        for s in smoke fortigate-ips-and-noise fortigate-sslvpn-bruteforce canary-touch; do
+          duppel run $$s --target /duppel/targets/compose-sink.yaml --runs /runs --speed 0 || exit 1;
+        done
+    volumes: [./runs:/runs]
+    networks: [range]
+
+  o365-mock:
+    profiles: [o365]
+    image: docker.elastic.co/observability/stream:v0.21.0
+    command: [http-server, --addr=:8080, --config=/mocks/o365/config.yml]
+    volumes: [./mocks:/mocks:ro]
+    networks: [range]
+
+  o365-tls:
+    profiles: [o365]
+    image: caddy:2
+    depends_on: [o365-mock]
+    volumes:
+      - ./mocks/o365/Caddyfile:/etc/caddy/Caddyfile:ro
+      - range-ca:/data
+    networks:
+      range:
+        aliases: [login.microsoftonline.com, manage.office.com]
+
+  suricata:
+    profiles: [suricata]
+    image: jasonish/suricata:7.0
+    entrypoint: [/bin/sh, -c]
+    command:
+      - >-
+        mkdir -p /out && for p in /pcaps/*.pcap /pcaps/*.pcapng; do
+          [ -f "$$p" ] && suricata -r "$$p" -k none -l /out --set outputs.1.eve-log.filename=eve.json;
+        done; ls -l /out
+    volumes:
+      - ./pcaps:/pcaps:ro
+      - ./runs/suricata:/out

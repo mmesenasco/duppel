@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff format --check src tests
+      - run: ruff check src tests
+      - run: pytest -q
+      - run: duppel corpus validate
+      - name: Forbidden terms
+        # The secret is not available to pull requests from forks; there the check is skipped.
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          DUPPEL_FORBIDDEN: ${{ secrets.DUPPEL_FORBIDDEN }}
+        run: duppel check-forbidden --require
+
+  o365-mock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the mock
+        run: |
+          docker run -d --name mock -p 18080:8080 -v "$PWD/mocks:/mocks:ro" \
+            docker.elastic.co/observability/stream:v0.21.0 http-server --addr=:8080 --config=/mocks/o365/config.yml
+          for i in $(seq 30); do curl -s -o /dev/null localhost:18080 && break; sleep 1; done
+      - name: Walk the API like a client
+        run: |
+          set -euo pipefail
+          B=http://localhost:18080; T=duppel-tenant
+          curl -sf -X POST "$B/$T/oauth2/v2.0/token" -d grant_type=client_credentials | grep -q access_token
+          curl -sf -X POST "$B/api/v1.0/$T/activity/feed/subscriptions/start?contentType=Audit.Exchange" | grep -q enabled
+          uri=$(curl -sf "$B/api/v1.0/$T/activity/feed/subscriptions/content?contentType=Audit.Exchange&startTime=a&endTime=b" \
+                | python3 -c 'import json,sys; print(json.load(sys.stdin)[0]["contentUri"])')
+          curl -sf "$B${uri#https://manage.office.com}" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert len(d) > 0; print(len(d), "records")'
+
+  compose-selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose --profile selftest up --build --abort-on-container-exit --exit-code-from selftest
+      - name: Every manifest line reached the sink
+        run: |
+          sent=$(cat runs/*/manifest.jsonl | wc -l)
+          got=$(wc -l < runs/sink.jsonl)
+          echo "sent=$sent received=$got"
+          test "$sent" -eq "$got"

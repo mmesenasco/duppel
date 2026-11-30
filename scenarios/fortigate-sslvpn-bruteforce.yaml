@@ -1,0 +1,31 @@
+name: fortigate-sslvpn-bruteforce
+description: >
+  Thirty failed SSL VPN logins from one address in a minute, then a successful login and a tunnel
+  from the same address. The records are synthetic: built on the FortiOS log reference fields for
+  "SSL VPN login fail" and "SSL VPN tunnel up", not captured from a device.
+seed: 7
+vars:
+  attacker: 198.51.100.66
+  user: alice
+  device: FGT-RANGE
+  devid: FGVM00RANGE0001
+  wan: 203.0.113.1
+steps:
+  - at: 0s
+    to: syslog
+    repeat: 30
+    every: 2s
+    template: >-
+      date={{date}} time={{time}} devname="{{device}}" devid="{{devid}}" eventtime={{epoch_ns}} tz="+0000"
+      logid="0101039426" type="event" subtype="vpn" level="alert" vd="root" logdesc="SSL VPN login fail"
+      action="ssl-login-fail" tunneltype="ssl-web" tunnelid=0 remip={{attacker}} user="{{user}}" group="N/A"
+      dst_host="N/A" reason="sslvpn_login_permission_denied" msg="SSL user failed to logged in"
+    labels: {truth: malicious, technique: T1110.001, synthetic: true}
+  - at: 65s
+    to: syslog
+    template: >-
+      date={{date}} time={{time}} devname="{{device}}" devid="{{devid}}" eventtime={{epoch_ns}} tz="+0000"
+      logid="0101039947" type="event" subtype="vpn" level="information" vd="root" logdesc="SSL VPN tunnel up"
+      action="tunnel-up" tunneltype="ssl-tunnel" tunnelid=1424 remip={{attacker}} tunnelip=10.212.134.200
+      user="{{user}}" group="sslvpn-users" dst_host="N/A" reason="tunnel established" msg="SSL tunnel established"
+    labels: {truth: malicious, technique: T1078, synthetic: true}

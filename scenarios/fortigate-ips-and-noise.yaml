@@ -1,0 +1,13 @@
+name: fortigate-ips-and-noise
+description: >
+  FortiGate traffic logs (noise a receiver may drop) interleaved with IPS, antivirus and web filter
+  detections. Labels say which records are detections and which are plain traffic.
+steps:
+  - {at: 0s, to: syslog, sample: fortinet_fortigate/elastic-log-fortinet-7-4, select: {contains: 'type="traffic"'},
+     every: 2s, labels: {truth: benign, kind: traffic}}
+  - {at: 5s, to: syslog, sample: fortinet_fortigate/elastic-log-fortinet-fix, select: {contains: 'subtype="ips"'},
+     every: 3s, labels: {truth: malicious, kind: detection, tactic: initial-access}}
+  - {at: 12s, to: syslog, sample: fortinet_fortigate/elastic-log-fortinet-7-4, select: {contains: 'subtype="virus"'},
+     labels: {truth: malicious, kind: detection, tactic: execution}}
+  - {at: 15s, to: syslog, sample: fortinet_fortigate/elastic-log-fortinet-7-4, select: {contains: 'subtype="webfilter"'},
+     every: 2s, labels: {truth: suspicious, kind: detection}}
