@@ -58,7 +58,7 @@ services:
 
   suricata:
     profiles: [suricata]
-    image: jasonish/suricata:7.0
+    image: jasonish/suricata:8.0
     entrypoint: [/bin/sh, -c]
     command:
       - >-
