@@ -1,0 +1,20 @@
+integration: zeek
+description: Elastic pipeline test samples, package zeek, data stream traceroute,
+  file test-traceroute.log.
+format: lines
+files:
+- test-traceroute.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/zeek/data_stream/traceroute/_dev/test/pipeline/test-traceroute.log
+  package: zeek
+  package_version: 5.0.2
+  data_stream: traceroute
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 483132b3448788be70d50a4d60935c87756745b3d47dd03fb6c4249c29da647b
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-traceroute.log-expected.json

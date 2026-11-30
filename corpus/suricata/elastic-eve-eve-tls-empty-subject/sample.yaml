@@ -9,7 +9,9 @@ provenance:
   url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/suricata/data_stream/eve/_dev/test/pipeline/test-eve-tls-empty-subject.log
   package: suricata
   package_version: 2.27.1
+  data_stream: eve
   commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: ec390fe1a57e386804f8df361893574b3481464183994fff8e32ba60580058ec
   license: Elastic-2.0
   retrieved: '2026-11-30'
   notes: Test samples written or collected by Elastic; may be synthetic or from old

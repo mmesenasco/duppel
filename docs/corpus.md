@@ -41,6 +41,36 @@ record.
 
 Re-importing replaces the sets of a package; commit the result with the commit it came from.
 
+## What is in it
+Imported from elastic/integrations (`corpus/imports.yaml` lists package, version, licence and commit):
+
+| Area | Integrations |
+|---|---|
+| Firewalls and VPN | `fortinet_fortigate`, `sonicwall_firewall`, `sophos`, `watchguard_firebox`, `stormshield`, `pfsense` (also OPNsense), `checkpoint`, `cisco_asa`, `cisco_ftd`, `cisco_meraki`, `panw`, `barracuda_cloudgen_firewall` |
+| Network detection | `suricata`, `zeek`, `crowdsec` |
+| Deception | `opencanary` |
+| Endpoint | `sophos_central`, `eset_protect`, `bitdefender`, `microsoft_defender_endpoint`, `m365_defender`, `trend_micro_vision_one`, `cisco_secure_endpoint`, `sentinel_one`, `crowdstrike`, `fortinet_forticlient`, `fortinet_fortiedr` |
+| Identity and SaaS | `o365`, `google_workspace`, `cisco_duo`, `jumpcloud`, `bitwarden`, `1password`, `cloudflare_logpush` |
+| Email security | `mimecast`, `proofpoint_tap`, `proofpoint_essentials`, `fortinet_fortimail` |
+| Backup and storage | `veeam`, `qnap_nas` |
+
+Some packages are thin (a handful of records): check `duppel corpus list --integration <name>` before
+building a scenario on one.
+
+## Keeping it current
+- `duppel corpus check-upstream` fetches the latest upstream into `.upstream/` and compares, per
+  registered package: package version, licence, and every sample file by SHA-256 (added, changed,
+  removed). It modifies nothing and exits 1 on drift.
+- `duppel import elastic --registered --update` refreshes every registered package; then
+  `duppel mock o365` regenerates the mock from the new records.
+- **Weekly:** the `Upstream samples` workflow runs the check every Monday. On drift it re-imports,
+  regenerates the mocks, validates the corpus, runs the tests and the forbidden-term check, then
+  opens or updates the pull request `chore/upstream-samples` with the report. A licence change or a
+  package removed upstream is called out in bold in the report; removed packages keep their sets
+  until someone decides. If the check itself fails, an issue labelled `upstream` is opened.
+- Files an importer cannot read (no records in a known shape) are recorded as `skipped` in the
+  registry, so they are not reported as new every week. Files over 2 MB are never imported.
+
 ## Sanitising lab captures
 Before a capture enters the corpus:
 ```bash

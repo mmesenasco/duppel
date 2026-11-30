@@ -9,7 +9,9 @@ provenance:
   url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/stormshield/data_stream/log/_dev/test/pipeline/test-log-families.log
   package: stormshield
   package_version: 1.6.1
+  data_stream: log
   commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 5ff4640e3eb816a0f38891c3ce2a2786cb3a251a0f55ed5b4ff9fe935e3b0dca
   license: Elastic-2.0
   retrieved: '2026-11-30'
   notes: Test samples written or collected by Elastic; may be synthetic or from old

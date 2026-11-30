@@ -8,7 +8,9 @@ provenance:
   url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/sophos/data_stream/xg/_dev/test/pipeline/test-sophos-18-5-atp-firewall.log
   package: sophos
   package_version: 3.17.2
+  data_stream: xg
   commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 46f2ff4fdac4a0ead7f0debd304bd84f1c3fb226c7fa235e1702eecddec31674
   license: Elastic-2.0
   retrieved: '2026-11-30'
   notes: Test samples written or collected by Elastic; may be synthetic or from old

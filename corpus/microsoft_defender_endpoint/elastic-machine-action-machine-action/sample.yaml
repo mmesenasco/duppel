@@ -1,0 +1,20 @@
+integration: microsoft_defender_endpoint
+description: Elastic pipeline test samples, package microsoft_defender_endpoint, data
+  stream machine_action, file test-machine-action.log.
+format: lines
+files:
+- test-machine-action.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/microsoft_defender_endpoint/data_stream/machine_action/_dev/test/pipeline/test-machine-action.log
+  package: microsoft_defender_endpoint
+  package_version: 4.15.0
+  data_stream: machine_action
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 8ede14573dd2fdf5f122d6d10b58141b1c44e40fce0b2708282902f4b5829f42
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-machine-action.log-expected.json

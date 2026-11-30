@@ -1,0 +1,20 @@
+integration: zeek
+description: Elastic pipeline test samples, package zeek, data stream signature, file
+  test-signature.log.
+format: lines
+files:
+- test-signature.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/zeek/data_stream/signature/_dev/test/pipeline/test-signature.log
+  package: zeek
+  package_version: 5.0.2
+  data_stream: signature
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 9a5eff15dcc3ce9598f498363e910dbbee7591fabb8a8abf79c9202dce601ae9
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-signature.log-expected.json

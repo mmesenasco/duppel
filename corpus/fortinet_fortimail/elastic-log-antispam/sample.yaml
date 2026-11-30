@@ -1,0 +1,20 @@
+integration: fortinet_fortimail
+description: Elastic pipeline test samples, package fortinet_fortimail, data stream
+  log, file test-antispam.log.
+format: lines
+files:
+- test-antispam.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/fortinet_fortimail/data_stream/log/_dev/test/pipeline/test-antispam.log
+  package: fortinet_fortimail
+  package_version: 2.19.1
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 6be66520a99d9722a31480846c8190fee29d8de8fce9eab389d1cda49865c9fd
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-antispam.log-expected.json

@@ -9,7 +9,9 @@ provenance:
   url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/opencanary/data_stream/events/_dev/test/pipeline/test-events.log
   package: opencanary
   package_version: 1.1.0
+  data_stream: events
   commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: d58057ffc7dc949f224476b5a7ddbed302e1c6eefcbb8a3b1b89c3e6448fb38e
   license: Elastic-2.0
   retrieved: '2026-11-30'
   notes: Test samples written or collected by Elastic; may be synthetic or from old

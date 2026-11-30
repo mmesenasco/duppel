@@ -1,0 +1,20 @@
+integration: sophos_central
+description: Elastic pipeline test samples, package sophos_central, data stream alert,
+  file test-user-formats.log.
+format: lines
+files:
+- test-user-formats.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/sophos_central/data_stream/alert/_dev/test/pipeline/test-user-formats.log
+  package: sophos_central
+  package_version: 1.26.0
+  data_stream: alert
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 7c9162d1c049bd9333997ce977c2c8d19e632d4307a4d83f86a7c1155d9750c1
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-user-formats.log-expected.json

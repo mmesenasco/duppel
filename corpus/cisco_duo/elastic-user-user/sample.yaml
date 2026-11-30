@@ -1,0 +1,20 @@
+integration: cisco_duo
+description: Elastic pipeline test samples, package cisco_duo, data stream user, file
+  test-user.log.
+format: lines
+files:
+- test-user.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cisco_duo/data_stream/user/_dev/test/pipeline/test-user.log
+  package: cisco_duo
+  package_version: 2.15.1
+  data_stream: user
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 3d7fd98f4d74e84ec79d3913d7e886636dee1d5002045e7fd4316836425d66c5
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-user.log-expected.json

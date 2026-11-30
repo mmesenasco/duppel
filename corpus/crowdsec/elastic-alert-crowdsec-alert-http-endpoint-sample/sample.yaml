@@ -9,7 +9,9 @@ provenance:
   url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/crowdsec/data_stream/alert/_dev/test/pipeline/test-crowdsec-alert-http-endpoint-sample.json
   package: crowdsec
   package_version: 0.1.0
+  data_stream: alert
   commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 90a3e78de2683159d1363338afaa872dded4fb127580273591f8fcd40b02cd5a
   license: Apache-2.0
   retrieved: '2026-11-30'
   notes: Test samples written or collected by Elastic; may be synthetic or from old

@@ -1,0 +1,20 @@
+integration: cloudflare_logpush
+description: Elastic pipeline test samples, package cloudflare_logpush, data stream
+  access_request, file test-pipeline-access-request.log.
+format: lines
+files:
+- test-pipeline-access-request.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cloudflare_logpush/data_stream/access_request/_dev/test/pipeline/test-pipeline-access-request.log
+  package: cloudflare_logpush
+  package_version: 2.6.0
+  data_stream: access_request
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 960cadbc3414ced572f6bc08f61a6e46cec53201e937cc154edf125e4578b592
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-pipeline-access-request.log-expected.json

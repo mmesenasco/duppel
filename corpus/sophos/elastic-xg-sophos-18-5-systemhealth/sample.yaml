@@ -8,7 +8,9 @@ provenance:
   url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/sophos/data_stream/xg/_dev/test/pipeline/test-sophos-18-5-systemhealth.log
   package: sophos
   package_version: 3.17.2
+  data_stream: xg
   commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 04dfafb13af7690383487e8c80c27277114c2388317ba2cba0c2111d33c6d615
   license: Elastic-2.0
   retrieved: '2026-11-30'
   notes: Test samples written or collected by Elastic; may be synthetic or from old

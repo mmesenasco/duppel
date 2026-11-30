@@ -1,0 +1,20 @@
+integration: cloudflare_logpush
+description: Elastic pipeline test samples, package cloudflare_logpush, data stream
+  ssh_logs, file test-pipeline-ssh-logs.log.
+format: lines
+files:
+- test-pipeline-ssh-logs.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cloudflare_logpush/data_stream/ssh_logs/_dev/test/pipeline/test-pipeline-ssh-logs.log
+  package: cloudflare_logpush
+  package_version: 2.6.0
+  data_stream: ssh_logs
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 5c09f5f90012d23d46c26ec799a458bf1711a221c207faa674179c9a0a82a4ab
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-pipeline-ssh-logs.log-expected.json

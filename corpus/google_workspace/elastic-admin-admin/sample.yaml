@@ -1,0 +1,20 @@
+integration: google_workspace
+description: Elastic pipeline test samples, package google_workspace, data stream
+  admin, file test-admin.log.
+format: lines
+files:
+- test-admin.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/google_workspace/data_stream/admin/_dev/test/pipeline/test-admin.log
+  package: google_workspace
+  package_version: 3.15.0
+  data_stream: admin
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: f384485ed10928b898cc40ffd39172646690e9991b815ddd037f71b6eb774f11
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-admin.log-expected.json

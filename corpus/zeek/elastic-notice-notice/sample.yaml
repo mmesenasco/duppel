@@ -1,0 +1,20 @@
+integration: zeek
+description: Elastic pipeline test samples, package zeek, data stream notice, file
+  test-notice.log.
+format: lines
+files:
+- test-notice.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/zeek/data_stream/notice/_dev/test/pipeline/test-notice.log
+  package: zeek
+  package_version: 5.0.2
+  data_stream: notice
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 80c09e1f63427a03c0fabce17fe1730ff14d22504171c848c13ef3bfcbbdf237
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-notice.log-expected.json

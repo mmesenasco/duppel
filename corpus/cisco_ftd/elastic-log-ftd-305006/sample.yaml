@@ -1,0 +1,20 @@
+integration: cisco_ftd
+description: Elastic pipeline test samples, package cisco_ftd, data stream log, file
+  test-ftd-305006.log.
+format: lines
+files:
+- test-ftd-305006.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cisco_ftd/data_stream/log/_dev/test/pipeline/test-ftd-305006.log
+  package: cisco_ftd
+  package_version: 3.15.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 3a8cac53d02a22d0421a95d991b9189456a9f81c3f945312c6ab14016c5efdac
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-ftd-305006.log-expected.json

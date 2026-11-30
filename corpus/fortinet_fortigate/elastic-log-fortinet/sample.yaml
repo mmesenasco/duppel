@@ -9,7 +9,9 @@ provenance:
   url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/fortinet_fortigate/data_stream/log/_dev/test/pipeline/test-fortinet.log
   package: fortinet_fortigate
   package_version: 1.37.0
+  data_stream: log
   commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: f917d0dc7e7a959d34ac86311276a3f9a1951e9e9de47695934a017bbaf14de5
   license: Elastic-2.0
   retrieved: '2026-11-30'
   notes: Test samples written or collected by Elastic; may be synthetic or from old

@@ -1,0 +1,20 @@
+integration: proofpoint_tap
+description: Elastic pipeline test samples, package proofpoint_tap, data stream message_blocked,
+  file test-message-blocked.log.
+format: lines
+files:
+- test-message-blocked.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/proofpoint_tap/data_stream/message_blocked/_dev/test/pipeline/test-message-blocked.log
+  package: proofpoint_tap
+  package_version: 1.34.0
+  data_stream: message_blocked
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 5cb92d9f951992e8cf11aa0d6f9874baf897349d38456289c3a8ff67b2e70676
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-message-blocked.log-expected.json

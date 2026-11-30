@@ -1,0 +1,20 @@
+integration: cloudflare_logpush
+description: Elastic pipeline test samples, package cloudflare_logpush, data stream
+  nel_report, file test-pipeline-nel-report.log.
+format: lines
+files:
+- test-pipeline-nel-report.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cloudflare_logpush/data_stream/nel_report/_dev/test/pipeline/test-pipeline-nel-report.log
+  package: cloudflare_logpush
+  package_version: 2.6.0
+  data_stream: nel_report
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: ca302807dfd938788661c8d282665227836dc47937e0547d0bb98e702e2a77a2
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-pipeline-nel-report.log-expected.json

@@ -1,0 +1,19 @@
+integration: zeek
+description: Elastic pipeline test samples, package zeek, data stream pe, file test-pe.log.
+format: lines
+files:
+- test-pe.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/zeek/data_stream/pe/_dev/test/pipeline/test-pe.log
+  package: zeek
+  package_version: 5.0.2
+  data_stream: pe
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 295ad2a1c398beb5567abffd32445da4df268fce4f8e85df4b04522aa66946a7
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-pe.log-expected.json

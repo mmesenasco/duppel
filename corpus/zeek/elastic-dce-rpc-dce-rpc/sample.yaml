@@ -1,0 +1,20 @@
+integration: zeek
+description: Elastic pipeline test samples, package zeek, data stream dce_rpc, file
+  test-dce-rpc.log.
+format: lines
+files:
+- test-dce-rpc.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/zeek/data_stream/dce_rpc/_dev/test/pipeline/test-dce-rpc.log
+  package: zeek
+  package_version: 5.0.2
+  data_stream: dce_rpc
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 49081efae7dd9f66dec99980877ce3061b869853f794687e6a2d8fc2cdf0e68c
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-dce-rpc.log-expected.json
