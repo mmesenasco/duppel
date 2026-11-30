@@ -82,3 +82,34 @@ def test_shipped_scenarios_render(root: Path) -> None:
     corpus = load_corpus(root / "corpus")
     for path in sorted((root / "scenarios").glob("*.yaml")):
         assert render(load_scenario(path), corpus, START), path.name
+
+
+def test_silence_glob_and_mutations(tmp_path: Path, mini_corpus: Path) -> None:
+    from duppel.scenario import render_timeline
+
+    sc = load_scenario(
+        _write(
+            tmp_path,
+            """
+name: t
+steps:
+  - {to: fw, sample: "acme_*/*", every: 1s}
+  - {at: 10s, to: fw, silence: 1m, labels: {condition: source-silent}}
+  - {at: 2m, to: fw, sample: acme_fw/basic, select: {limit: 1}, mutate: [truncate, nesting], labels: {truth: benign}}
+""",
+        )
+    )
+    messages, markers = render_timeline(sc, load_corpus(mini_corpus), START)
+    globbed = [m for m in messages if m.step == 0]
+    assert {m.origin for m in globbed} == {"sample:acme_fw/basic", "sample:acme_idp/events"}
+    assert [m.offset for m in globbed] == [0, 1, 2, 3, 4]
+    assert globbed[0].labels == {"vendor_set": "basic"}
+    assert [(k.kind, k.start, k.end, k.labels) for k in markers] == [("silence", 10, 70, {"condition": "source-silent"})]
+    mutated = [m for m in messages if m.step == 2]
+    # nesting does not apply to a key=value line: one variant only
+    assert [m.labels for m in mutated] == [{"vendor_set": "basic", "truth": "benign", "mutation": "truncate"}]
+
+
+def test_unknown_mutation_is_rejected(tmp_path: Path) -> None:
+    with pytest.raises(ScenarioError, match="unknown mutations shuffle"):
+        load_scenario(_write(tmp_path, "name: t\nsteps:\n  - {to: fw, template: x, mutate: [shuffle]}\n"))

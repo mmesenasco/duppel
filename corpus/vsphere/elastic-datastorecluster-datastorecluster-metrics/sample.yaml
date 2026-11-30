@@ -1,0 +1,21 @@
+integration: vsphere
+description: Elastic pipeline test samples, package vsphere, data stream datastorecluster,
+  file test-datastorecluster-metrics.json.
+format: json
+files:
+- test-datastorecluster-metrics.json
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/vsphere/data_stream/datastorecluster/_dev/test/pipeline/test-datastorecluster-metrics.json
+  package: vsphere
+  package_version: 1.26.0
+  data_stream: datastorecluster
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 5ce17dd6d18ebcf7a97c676683cd76d4bf6eea72bc32d7937fe6e09b7984cec3
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: 'Test samples written or collected by Elastic; may be synthetic or from old
+    firmware. Pre-parsed documents with no original text: each is sent as compact
+    JSON.'
+reference:
+- reference/test-datastorecluster-metrics.json-expected.json

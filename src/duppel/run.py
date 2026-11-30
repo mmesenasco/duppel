@@ -3,7 +3,7 @@
 Run directory (``runs/<UTC timestamp>-<scenario>/``):
 
 - ``manifest.jsonl``: one line per message actually sent (see docs/contract.md);
-- ``run.json``: scenario, target endpoints, start and end, counts, hook exit codes.
+- ``run.json``: scenario, target endpoints, start and end, counts, silence markers, hook exit codes.
 
 Hooks are shell commands from the target file. They receive the run through environment variables:
 ``DUPPEL_RUN_DIR``, ``DUPPEL_MANIFEST``, ``DUPPEL_SCENARIO``, ``DUPPEL_TARGET``, ``DUPPEL_STARTED_AT``.
@@ -19,14 +19,14 @@ import os
 import subprocess
 import time
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from . import __version__
 from .corpus import SampleSet
 from .emitters import Sender, open_sender
 from .framing import wrap
-from .scenario import Scenario, render
+from .scenario import Scenario, render_timeline
 from .target import Target
 
 
@@ -91,7 +91,7 @@ def run(
             (run_dir / "run.json").write_text(json.dumps(summary, indent=2))
             raise RunError(f"provision hook failed with exit code {code}")
 
-    messages = render(scenario, corpus, started)
+    messages, markers = render_timeline(scenario, corpus, started)
     senders: dict[str, Sender] = {}
     sent = failed = 0
     t0 = time.monotonic()
@@ -134,8 +134,29 @@ def run(
             if error:
                 record["error"] = error
             manifest.write(json.dumps(record, ensure_ascii=False) + "\n")
+        # a silence that outlasts the last message keeps the run open until it ends
+        quiet_until = max((m.end for m in markers), default=0.0)
+        if speed > 0 and not dry_run:
+            delay = t0 + quiet_until / speed - time.monotonic()
+            if delay > 0:
+                time.sleep(delay)
     for sender in senders.values():
         sender.close()
+
+    scale = speed if speed > 0 else float("inf")
+    summary["markers"] = [
+        {
+            "kind": m.kind,
+            "endpoint": m.endpoint,
+            "step": m.step,
+            "planned_start_offset_s": m.start,
+            "planned_end_offset_s": m.end,
+            "start": (started + timedelta(seconds=m.start / scale)).isoformat(),
+            "end": (started + timedelta(seconds=m.end / scale)).isoformat(),
+            "labels": m.labels,
+        }
+        for m in markers
+    ]
 
     summary.update(
         {

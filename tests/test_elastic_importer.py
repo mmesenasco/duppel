@@ -24,7 +24,8 @@ def _upstream(tmp_path: Path) -> Path:
     (pipeline / "test-basic.log").write_text('action="deny" src=203.0.113.9\naction="allow" src=192.0.2.4\n')
     (pipeline / "test-basic.log-expected.json").write_text('{"expected": []}')
     (pipeline / "test-events.json").write_text('{"events": [{"message": "a"}, {"event": {"original": "b"}}]}')
-    (pipeline / "test-odd.json").write_text('{"events": [{"unknown_shape": 1}]}')
+    (pipeline / "test-odd.json").write_text('{"events": [1, 2]}')
+    (pipeline / "test-winlog.json").write_text('{"events": [{"winlog": {"event_id": 4625}}]}')
     (pipeline / "test-common-config.yml").write_text("fields: {}\n")
     (repo / "packages" / "acme_fw" / "manifest.yml").write_text('version: "1.0.0"\n')
     _git(repo, "init", "-q")
@@ -37,10 +38,12 @@ def test_import_writes_sets_registry_and_skips_empty(tmp_path: Path) -> None:
     upstream, corpus = _upstream(tmp_path), tmp_path / "corpus"
     report = import_packages(upstream, ["acme_fw"], corpus, {"acme_fw": "acme"})
 
-    assert sorted(report.written) == ["acme/elastic-log-basic", "acme/elastic-log-events"]
+    assert sorted(report.written) == ["acme/elastic-log-basic", "acme/elastic-log-events", "acme/elastic-log-winlog"]
     assert report.skipped == ["acme_fw/log/test-odd.json: no records in a known shape"]
     assert validate_corpus(corpus) == []
     assert list(load_corpus(corpus)["acme/elastic-log-events"].records()) == ["a", "b"]
+    # pre-parsed documents with no original text are sent whole
+    assert list(load_corpus(corpus)["acme/elastic-log-winlog"].records()) == ['{"winlog":{"event_id":4625}}']
     meta = yaml.safe_load((corpus / "acme" / "elastic-log-basic" / "sample.yaml").read_text())
     assert meta["provenance"]["license"] == "Elastic-2.0" and len(meta["provenance"]["sha256"]) == 64
     assert meta["reference"] == ["reference/test-basic.log-expected.json"]
@@ -83,5 +86,5 @@ def test_reimport_replaces_sets_removed_upstream(tmp_path: Path) -> None:
     (pipeline / "test-events.json").unlink()
     _git(upstream, "commit", "-qam", "drop")
     import_packages(upstream, ["acme_fw"], corpus)
-    assert sorted(load_corpus(corpus)) == ["acme_fw/elastic-log-basic"]
+    assert sorted(load_corpus(corpus)) == ["acme_fw/elastic-log-basic", "acme_fw/elastic-log-winlog"]
     assert check_upstream(upstream, corpus)[0].any is False

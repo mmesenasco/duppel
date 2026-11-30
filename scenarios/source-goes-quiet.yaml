@@ -1,0 +1,15 @@
+name: source-goes-quiet
+description: >
+  A firewall sends ordinary traffic logs every 30 seconds for five minutes, then nothing for thirty
+  minutes. The run lasts until the silence ends; run.json records the silence window.
+steps:
+  - at: 0s
+    to: syslog
+    sample: fortinet_fortigate/elastic-log-fortinet-7-4
+    select: {contains: 'type="traffic"', limit: 10}
+    every: 30s
+    labels: {truth: benign, kind: traffic}
+  - at: 5m
+    to: syslog
+    silence: 30m
+    labels: {kind: health, condition: source-silent}

@@ -1,0 +1,14 @@
+name: ait-ads-russellmitchell
+description: >
+  Wazuh alerts from AIT-ADS scenario russellmitchell (CC BY 4.0): background alerts, then the attack
+  chain as the testbed recorded it — service scans, directory brute force, WordPress scan, webshell
+  and privilege escalation. Labels give each phase and its ATT&CK technique; the phases without a
+  distinctive alert (network scan, password cracking, DNS exfiltration) are absent, as they were to
+  Wazuh.
+steps:
+  - {at: 0s, to: wazuh, sample: wazuh/ait-ads-russellmitchell-background, every: 1s}
+  - {at: 70s, to: wazuh, sample: wazuh/ait-ads-russellmitchell-service-scans, every: 100ms}
+  - {at: 90s, to: wazuh, sample: wazuh/ait-ads-russellmitchell-dirb, every: 50ms}
+  - {at: 110s, to: wazuh, sample: wazuh/ait-ads-russellmitchell-wpscan, every: 50ms}
+  - {at: 130s, to: wazuh, sample: wazuh/ait-ads-russellmitchell-webshell}
+  - {at: 140s, to: wazuh, sample: wazuh/ait-ads-russellmitchell-privilege-escalation, every: 2s}

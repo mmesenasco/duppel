@@ -1,0 +1,20 @@
+name: malformed-records
+description: >
+  Real firewall, Windows and deception records turned into malformed variants: truncated, oversized,
+  with control characters, with confusable Unicode, with unbalanced quotes and deeply nested. The
+  labels name the mutation; the records keep the truth of the original.
+steps:
+  - at: 0s
+    to: syslog
+    sample: fortinet_fortigate/elastic-log-fortinet-7-4
+    select: {limit: 5}
+    every: 50ms
+    mutate: [truncate, oversize, control, unicode, quotes]
+    labels: {condition: malformed}
+  - at: 5s
+    to: canary
+    sample: opencanary/elastic-events-webhooks
+    select: {limit: 3}
+    every: 50ms
+    mutate: [truncate, oversize, control, unicode, nesting]
+    labels: {truth: malicious, kind: deception, condition: malformed}

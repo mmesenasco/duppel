@@ -1,0 +1,12 @@
+name: syslog-flood
+description: >
+  Five thousand FortiGate blocked-traffic records in about five seconds from one firewall: a burst a
+  receiver must absorb or aggregate.
+steps:
+  - at: 0s
+    to: syslog
+    sample: fortinet_fortigate/elastic-log-fortinet-7-4
+    select: {contains: 'action="block"'}
+    repeat: 500
+    every: 1ms
+    labels: {truth: benign, kind: traffic, condition: flood}

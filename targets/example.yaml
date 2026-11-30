@@ -14,6 +14,10 @@ endpoints:
     url: https://${RECEIVER_HOST}/ingest/canary
     headers: {Authorization: "Bearer ${CANARY_TOKEN}"}
     # hmac_secret: ${CANARY_SECRET}   # adds X-Signature: sha256=<hex HMAC of the body>
+  wazuh:                          # Wazuh alerts, as a Wazuh integration script would post them
+    kind: http
+    url: https://${RECEIVER_HOST}/ingest/wazuh
+    headers: {Authorization: "Bearer ${WAZUH_TOKEN}"}
 hooks:
   # Shell commands run around the run, with DUPPEL_RUN_DIR, DUPPEL_MANIFEST, DUPPEL_SCENARIO,
   # DUPPEL_TARGET and DUPPEL_STARTED_AT in the environment. They live with the receiver, not here.

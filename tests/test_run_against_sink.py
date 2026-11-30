@@ -56,3 +56,31 @@ steps:
     assert any(p.startswith("<134>") and " fw " in p and p.endswith("udp record") for p in payloads)
     assert {m["transport"] for m in manifest} == {"tcp", "udp", "http"}
     assert json.loads((result.run_dir / "run.json").read_text())["collect_exit"] == 0
+
+
+def test_silence_keeps_the_run_open_and_is_recorded(tmp_path: Path, mini_corpus: Path) -> None:
+    sink = Sink(tmp_path / "sink.jsonl", udp=None, http=None).start()
+    try:
+        target_file = tmp_path / "target.yaml"
+        target_file.write_text(f"endpoints:\n  fw: {{kind: tcp, host: 127.0.0.1, port: {sink.ports['tcp']}}}\n")
+        scenario_file = tmp_path / "s.yaml"
+        scenario_file.write_text("""
+name: quiet
+steps:
+  - {to: fw, template: "beat {{seq}}", repeat: 2, every: 1s}
+  - {at: 2s, to: fw, silence: 8s, labels: {condition: source-silent}}
+""")
+        started = time.monotonic()
+        result = run(
+            load_scenario(scenario_file), load_target(target_file), load_corpus(mini_corpus), tmp_path / "runs", speed=20
+        )
+        elapsed = time.monotonic() - started
+    finally:
+        sink.stop()
+    assert result.sent == 2
+    assert elapsed >= 0.45  # the run lasted until the silence ended (10 s at speed 20)
+    markers = json.loads((result.run_dir / "run.json").read_text())["markers"]
+    assert [(m["kind"], m["endpoint"], m["planned_start_offset_s"], m["planned_end_offset_s"]) for m in markers] == [
+        ("silence", "fw", 2, 10)
+    ]
+    assert markers[0]["labels"] == {"condition": "source-silent"} and markers[0]["start"] < markers[0]["end"]

@@ -1,0 +1,11 @@
+name: webhook-flood
+description: >
+  One thousand OpenCanary webhook alerts in about ten seconds, as a misbehaving or abused sender
+  would post them.
+steps:
+  - at: 0s
+    to: canary
+    sample: opencanary/elastic-events-webhooks
+    repeat: 1000
+    every: 10ms
+    labels: {truth: malicious, kind: deception, condition: flood}
