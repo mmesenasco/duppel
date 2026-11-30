@@ -40,7 +40,7 @@ services:
 
   o365-mock:
     profiles: [o365]
-    image: docker.elastic.co/observability/stream:v0.21.0
+    image: docker.elastic.co/observability/stream:v0.25.0
     command: [http-server, --addr=:8080, --config=/mocks/o365/config.yml]
     volumes: [./mocks:/mocks:ro]
     networks: [range]
