@@ -1,0 +1,5 @@
+# Target for duppel's own tests: the neutral sink (duppel sink) on this machine.
+endpoints:
+  syslog: {kind: tcp, host: 127.0.0.1, port: 5514, tcp_framing: octet, header: rfc5424, hostname: fw-range}
+  syslog-udp: {kind: udp, host: 127.0.0.1, port: 5514, header: rfc3164, hostname: fw-range}
+  canary: {kind: http, url: "http://127.0.0.1:8088/webhook"}

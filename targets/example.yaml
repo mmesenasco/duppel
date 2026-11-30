@@ -1,0 +1,21 @@
+# Template for a real receiver. Copy it outside the repository (or keep it in the receiver's own
+# repository) and fill in addresses and tokens through environment variables.
+endpoints:
+  syslog:
+    kind: tls                     # udp | tcp | tls | http
+    host: ${RECEIVER_HOST}
+    port: 6514
+    tcp_framing: octet            # lf | octet (RFC 6587)
+    header: rfc5424               # none | rfc3164 | rfc5424 (records that already start with <PRI> are sent as is)
+    hostname: fw-range            # the device name in the header
+    tls_ca: ${RECEIVER_CA}        # or tls_insecure: true in a lab
+  canary:
+    kind: http
+    url: https://${RECEIVER_HOST}/ingest/canary
+    headers: {Authorization: "Bearer ${CANARY_TOKEN}"}
+    # hmac_secret: ${CANARY_SECRET}   # adds X-Signature: sha256=<hex HMAC of the body>
+hooks:
+  # Shell commands run around the run, with DUPPEL_RUN_DIR, DUPPEL_MANIFEST, DUPPEL_SCENARIO,
+  # DUPPEL_TARGET and DUPPEL_STARTED_AT in the environment. They live with the receiver, not here.
+  provision: ${RECEIVER_PROVISION_CMD}
+  collect: ${RECEIVER_COLLECT_CMD}

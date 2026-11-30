@@ -1,0 +1,65 @@
+# Corpus
+
+## Layout
+```
+corpus/<integration>/<set>/
+  sample.yaml        what the set is and where it comes from
+  <files>            the records, exactly as the product writes them
+  reference/         optional: a third party's normalisation of the same records
+```
+A set is addressed as `<integration>/<set>`. Integration names follow the source when imported
+(`fortinet_fortigate`, `sonicwall_firewall`, …).
+
+## sample.yaml
+```yaml
+integration: fortinet_fortigate
+description: Elastic pipeline test samples, package fortinet_fortigate, data stream log, file test-fortinet-7-4.log.
+format: lines                      # lines | json
+files: [test-fortinet-7-4.log]
+message_field: [event.original, message]   # json only: first present dotted path is the record
+product_version: FortiOS 7.4       # optional
+labels: {}                         # optional defaults merged into every message of the set
+provenance:                        # source, license and retrieved are required
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/<commit>/packages/...
+  commit: <sha>
+  license: Elastic-2.0
+  retrieved: 2026-11-30
+  notes: ...
+reference: [reference/test-fortinet-7-4.log-expected.json]
+```
+`duppel corpus validate` checks every set: listed files exist, provenance is complete, at least one
+record.
+
+## Sources
+| Source | How | Licence | Notes |
+|---|---|---|---|
+| [elastic/integrations](https://github.com/elastic/integrations) pipeline tests | `duppel import elastic --package <name>` | Elastic License 2.0 (some packages Apache-2.0, recorded per set) | Vendor-format samples plus Elastic's expected documents in `reference/`. Some are synthetic or from old firmware |
+| Lab captures | `duppel sanitize` first, then a hand-written `sample.yaml` with `source: lab` | CC0-1.0 or Apache-2.0 | Only after sanitising (below) |
+| Vendor documentation | copied examples, `source: vendor-docs` with the page URL | the vendor's terms | Short examples only |
+| Public datasets ([Splunk attack_data](https://github.com/splunk/attack_data), Apache-2.0; others) | importer to be written | per dataset | Office 365 Management Activity records, Windows, Sysmon |
+
+Re-importing replaces the sets of a package; commit the result with the commit it came from.
+
+## Sanitising lab captures
+Before a capture enters the corpus:
+```bash
+duppel sanitize capture.log corpus/<integration>/<set>/capture.log --show-mapping
+```
+- public IPv4 addresses become RFC 5737 documentation addresses, IPv6 become 2001:db8::/32, the same
+  input always mapping to the same output;
+- private addresses stay (lab topology matters) unless `--map-private`;
+- device names, serial numbers, domains and account names are replaced through
+  `sanitize.local.yaml`, which is git-ignored because it lists the real values:
+  ```yaml
+  literal:
+    - {find: MY-REAL-FW, replace: FGT-RANGE}
+  regex:
+    - {find: 'devid="FG[0-9A-Z]+"', replace: 'devid="FGVM00RANGE0001"'}
+  ```
+Read the result before committing: sanitising is a help, not a guarantee.
+
+## Forbidden terms
+Some names must never appear in this repository. They are not listed in it: CI reads them from the
+`DUPPEL_FORBIDDEN` secret (comma-separated) and `duppel check-forbidden --require` fails on any hit,
+in file contents and in paths. Run it locally with the variable set before pushing.

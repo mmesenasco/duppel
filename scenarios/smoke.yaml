@@ -1,0 +1,11 @@
+name: smoke
+description: >
+  A few records from each firewall family in the corpus, sent as they are, one second apart.
+  Checks that every format reaches the receiver; it tells no attack story.
+steps:
+  - {at: 0s, to: syslog, sample: fortinet_fortigate/elastic-log-fortinet-7-4, select: {limit: 3}, every: 1s}
+  - {at: 4s, to: syslog, sample: sonicwall_firewall/elastic-log-general, select: {limit: 3}, every: 1s}
+  - {at: 8s, to: syslog, sample: watchguard_firebox/elastic-log-alarm, select: {limit: 3}, every: 1s}
+  - {at: 12s, to: syslog, sample: stormshield/elastic-log-firewall, select: {limit: 3}, every: 1s}
+  - {at: 16s, to: syslog, sample: sophos/elastic-xg-sophos-18-5-idp, select: {limit: 3}, every: 1s}
+  - {at: 20s, to: syslog, sample: pfsense/elastic-log-opensense, select: {limit: 3}, every: 1s}

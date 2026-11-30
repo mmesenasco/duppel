@@ -1,0 +1,5 @@
+# Target used by the compose selftest: the sink service on the range network.
+endpoints:
+  syslog: {kind: tcp, host: sink, port: 5514, tcp_framing: octet, header: rfc5424, hostname: fw-range}
+  syslog-udp: {kind: udp, host: sink, port: 5514, header: rfc3164, hostname: fw-range}
+  canary: {kind: http, url: "http://sink:8088/webhook"}
