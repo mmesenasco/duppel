@@ -93,9 +93,20 @@ Step 'create-local-account' @{ simulation = 'T1136.001'; tactic = 'persistence' 
 Step 'add-to-administrators' @{ simulation = 'T1098'; tactic = 'privilege-escalation' } {
     net localgroup administrators $user /add
 }
+# LogonUser asks the local security authority directly: one audited logon per attempt
+# (net use would reuse the first failed session)
+Add-Type -Namespace Duppel -Name Logon -MemberDefinition @'
+[DllImport("advapi32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+public static extern bool LogonUser(string user, string domain, string password, int logonType, int provider, out IntPtr token);
+[DllImport("kernel32.dll")] public static extern bool CloseHandle(IntPtr handle);
+'@
+function Try-Logon([string]$Password) {
+    $token = [IntPtr]::Zero
+    if ([Duppel.Logon]::LogonUser($user, '.', $Password, 3, 0, [ref]$token)) { [void][Duppel.Logon]::CloseHandle($token); 'logon ok' } else { 'logon failed' }
+}
 Step 'failed-logons' @{ simulation = 'T1110.001'; tactic = 'credential-access' } {
-    1..10 | ForEach-Object { net use \\127.0.0.1\IPC$ /user:$user 'wrong-password' 2>$null }
-    net use \\127.0.0.1\IPC$ /user:$user $password; net use \\127.0.0.1\IPC$ /delete /y
+    1..10 | ForEach-Object { Try-Logon "wrong-password-$_"; Start-Sleep -Milliseconds 200 }
+    Try-Logon $password
 }
 Step 'scheduled-task' @{ simulation = 'T1053.005'; tactic = 'persistence' } {
     schtasks /create /tn DuppelTask /tr 'cmd.exe /c echo duppel' /sc once /st 23:59 /f
