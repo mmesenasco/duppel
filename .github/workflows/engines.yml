@@ -52,6 +52,7 @@ jobs:
         run: |
           duppel import engines .upstream/engines --per-type "${{ inputs.per_type || '200' }}"
           duppel corpus versions --write
+          duppel check-secrets --fix   # tokens that real traffic carries (a browser key in a URL, …)
           duppel corpus validate
           ruff format --check src tests
           ruff check src tests

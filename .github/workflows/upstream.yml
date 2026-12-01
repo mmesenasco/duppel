@@ -51,6 +51,7 @@ jobs:
           duppel import elastic --registered --update
           duppel import ait-ads --registered
           duppel mock o365
+          duppel check-secrets --fix   # tokens that real traffic carries (a browser key in a URL, …)
           duppel corpus validate
           ruff format --check src tests
           ruff check src tests

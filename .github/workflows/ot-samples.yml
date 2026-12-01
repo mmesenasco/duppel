@@ -59,6 +59,7 @@ jobs:
         run: |
           sudo chown -R "$(id -u)" .upstream/ot
           duppel import labelled .upstream/ot
+          duppel check-secrets --fix   # tokens that real traffic carries (a browser key in a URL, …)
           duppel corpus validate
           ruff format --check src tests
           ruff check src tests
