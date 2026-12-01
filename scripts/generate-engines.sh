@@ -14,6 +14,7 @@ out=${2:?output directory}
 suricata_image=${SURICATA_IMAGE:-jasonish/suricata:8.0}
 zeek_image=${ZEEK_IMAGE:-zeek/zeek:9.0}
 max_bytes=${MAX_PCAP_BYTES:-2000000}
+max_pcaps=${MAX_PCAPS:-400}
 pattern=${PCAP_PATTERN:-'(dns|tls|http|ssh|smb|krb|kerberos|ldap|rdp|quic|ftp|smtp|dhcp|ntp|snmp|sip|mqtt|nfs|ike|modbus|dnp3|enip|cip|bacnet|scan|alert|anomaly|ja3|ja4|file)'}
 
 rm -rf "$out" && mkdir -p "$out/pcaps" "$out/suricata" "$out/zeek"
@@ -25,6 +26,7 @@ while IFS= read -r -d '' pcap; do
   rel=${pcap#"$inputs"/}
   [ "$(stat -c %s "$pcap")" -le "$max_bytes" ] || continue
   echo "$rel" | grep -Eiq "$pattern" || continue
+  [ "$count" -lt "$max_pcaps" ] || break
   cp "$pcap" "$out/pcaps/$(echo "$rel" | tr '/' '_')"
   count=$((count + 1))
 done < <(find "$inputs" -name '*.pcap' -print0 | sort -z)
@@ -34,11 +36,10 @@ docker run --rm -v "$out:/work" --entrypoint /bin/sh "$suricata_image" -c '
   set -e
   suricata-update --no-test --no-reload -q >/dev/null 2>&1 || suricata-update --no-test --no-reload
   suricata -V | head -1 > /work/suricata.version
-  for p in /work/pcaps/*.pcap; do
-    d=/work/suricata/$(basename "$p" .pcap); mkdir -p "$d"
-    suricata -r "$p" -l "$d" -k none --runmode single >/dev/null 2>&1 || echo "suricata failed on $p" >&2
-    rm -f "$d"/fast.log "$d"/stats.log "$d"/suricata.log
-  done
+  # one run over the whole directory: the rule set is loaded once
+  mkdir -p /work/suricata/all
+  suricata -r /work/pcaps -l /work/suricata/all -k none >/work/suricata/all/run.txt 2>&1 || { tail -20 /work/suricata/all/run.txt >&2; exit 1; }
+  rm -f /work/suricata/all/fast.log /work/suricata/all/stats.log /work/suricata/all/suricata.log
   ls /var/lib/suricata/rules/ > /work/rules.list 2>/dev/null || true
 '
 

@@ -4,7 +4,7 @@
 selection of pcaps from OISF/suricata-verify (MIT) and leaves, under one output directory::
 
     versions.env            SURICATA_VERSION=8.0.8, ZEEK_VERSION=9.0.1, INPUTS_COMMIT=<sha>, RULES=...
-    suricata/<pcap>/eve.json
+    suricata/<run>/eve.json (one run over all captures)
     zeek/<pcap>/<log>.log   (JSON lines)
 
 This importer groups the records by EVE ``event_type`` and by Zeek log, keeps at most ``per_type``

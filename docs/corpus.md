@@ -73,7 +73,7 @@ keeps at most 200 events. A lab host logs its own background during a simulation
 ### Engine output (Suricata, Zeek)
 Engines that read traffic can be refreshed without waiting for anyone's samples: the `Engine
 samples` workflow (run it by hand when the vendor check reports a new Suricata or Zeek release)
-clones OISF/suricata-verify, picks captures under 2 MB whose path names a protocol of interest
+clones OISF/suricata-verify, picks up to 400 captures under 2 MB whose path names a protocol of interest
 (including industrial ones: Modbus, DNP3, EtherNet/IP, BACnet), runs Suricata with the ET Open rules
 and Zeek with JSON logs, and opens a pull request with one set per EVE event type and per Zeek log
 (`engine-<major>-<minor>-<type>`, at most 200 records each). The traffic is test traffic: sets are
