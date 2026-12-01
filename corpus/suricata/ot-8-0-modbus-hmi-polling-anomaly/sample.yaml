@@ -1,0 +1,19 @@
+integration: suricata
+description: 'Suricata 8.0.8 anomaly records for generated modbus traffic: modbus-hmi-polling.'
+format: lines
+files:
+- eve.json
+labels:
+  protocol: modbus
+  truth: benign
+  kind: ot-poll
+provenance:
+  source: generated/ot
+  generator: scripts/ot_traffic.py, suricata 8.0.8
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  notes: Traffic generated between software endpoints on documentation addresses;
+    step modbus-hmi-polling (192.0.2.10 to 192.0.2.50), so every record carries the
+    step's labels.
+product: suricata
+product_version: '8.0'

@@ -1,0 +1,4 @@
+{"ts":1796133316.065347,"uid":"C341juho5gigHNjT2","id.orig_h":"192.0.2.11","id.orig_p":32975,"id.resp_h":"192.0.2.50","id.resp_p":502,"tid":1,"unit":1,"func":"WRITE_SINGLE_REGISTER","pdu_type":"REQ"}
+{"ts":1796133316.065877,"uid":"C341juho5gigHNjT2","id.orig_h":"192.0.2.11","id.orig_p":32975,"id.resp_h":"192.0.2.50","id.resp_p":502,"tid":1,"unit":1,"func":"WRITE_SINGLE_REGISTER","pdu_type":"RESP"}
+{"ts":1796133316.066052,"uid":"C341juho5gigHNjT2","id.orig_h":"192.0.2.11","id.orig_p":32975,"id.resp_h":"192.0.2.50","id.resp_p":502,"tid":2,"unit":1,"func":"READ_HOLDING_REGISTERS","pdu_type":"REQ"}
+{"ts":1796133316.066183,"uid":"C341juho5gigHNjT2","id.orig_h":"192.0.2.11","id.orig_p":32975,"id.resp_h":"192.0.2.50","id.resp_p":502,"tid":2,"unit":1,"func":"READ_HOLDING_REGISTERS","pdu_type":"RESP"}

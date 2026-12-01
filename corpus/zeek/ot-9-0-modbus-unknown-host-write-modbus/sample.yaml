@@ -1,0 +1,21 @@
+integration: zeek
+description: 'Zeek 9.0.1 modbus records for generated modbus traffic: modbus-unknown-host-write.'
+format: lines
+files:
+- modbus.log
+labels:
+  protocol: modbus
+  truth: malicious
+  kind: ot-write
+  technique: T0836
+  tactic: impair-process-control
+provenance:
+  source: generated/ot
+  generator: scripts/ot_traffic.py, zeek 9.0.1
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  notes: Traffic generated between software endpoints on documentation addresses;
+    step modbus-unknown-host-write (198.51.100.66 to 192.0.2.50), so every record
+    carries the step's labels.
+product: zeek
+product_version: '9.0'

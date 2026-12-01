@@ -1,0 +1,21 @@
+integration: suricata
+description: 'Suricata 8.0.8 modbus records for generated modbus traffic: modbus-unknown-host-restart.'
+format: lines
+files:
+- eve.json
+labels:
+  protocol: modbus
+  truth: malicious
+  kind: ot-restart
+  technique: T0816
+  tactic: inhibit-response-function
+provenance:
+  source: generated/ot
+  generator: scripts/ot_traffic.py, suricata 8.0.8
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  notes: Traffic generated between software endpoints on documentation addresses;
+    step modbus-unknown-host-restart (198.51.100.66 to 192.0.2.50), so every record
+    carries the step's labels.
+product: suricata
+product_version: '8.0'
