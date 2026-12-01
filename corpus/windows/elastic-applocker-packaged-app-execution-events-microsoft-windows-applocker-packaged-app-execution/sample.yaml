@@ -23,3 +23,4 @@ message_field:
 - o365audit
 reference:
 - reference/test-events-microsoft-windows-applocker-packaged-app-execution.json-expected.json
+product: windows-server

@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-106023-iface-with-prefix.log-expected.json
+product: asa

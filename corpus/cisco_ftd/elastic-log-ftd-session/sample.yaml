@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-ftd-session.log-expected.json
+product: asa

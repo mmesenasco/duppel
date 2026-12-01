@@ -17,3 +17,4 @@ provenance:
     firmware.
 reference:
 - reference/test-dpd.log-expected.json
+product: zeek

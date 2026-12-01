@@ -18,3 +18,5 @@ provenance:
     firmware.
 reference:
 - reference/test-veeam-event-infrastructure-sample.log-expected.json
+product: veeam
+product_version: '13'

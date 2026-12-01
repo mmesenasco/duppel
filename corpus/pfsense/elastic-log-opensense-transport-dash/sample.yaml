@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-opensense-transport-dash.log-expected.json
+product: opnsense

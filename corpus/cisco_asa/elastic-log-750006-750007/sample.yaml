@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-750006-750007.log-expected.json
+product: asa

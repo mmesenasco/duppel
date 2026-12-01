@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-panw-panos-sctp-sample.log-expected.json
+product: panos

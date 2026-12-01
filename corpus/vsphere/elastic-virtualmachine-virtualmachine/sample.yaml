@@ -19,3 +19,4 @@ provenance:
     JSON.'
 reference:
 - reference/test-virtualmachine.json-expected.json
+product: esxi

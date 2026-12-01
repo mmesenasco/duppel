@@ -19,3 +19,4 @@ provenance:
     JSON.'
 reference:
 - reference/test-network.json-expected.json
+product: esxi

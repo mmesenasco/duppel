@@ -22,6 +22,9 @@ exactly what it sent. Whatever system receives them can then be checked against 
   contract with any receiver. See [docs/contract.md](docs/contract.md).
 - **Hard cases.** Sources that go quiet, floods, and malformed variants of real records (truncated,
   oversized, control characters, confusable Unicode, deep nesting).
+- **Vendor releases.** Every set declares the product version it represents where its source tells;
+  a weekly check compares that with the vendors' newest release cycles and, for FortiOS, with the
+  log fields Fortinet documents for the newest version.
 - **Coverage.** A receiver that reports what it made of each message (`results.jsonl`) gets a
   per-integration table from `duppel score`; `duppel scenario sweep` sends a whole integration.
 

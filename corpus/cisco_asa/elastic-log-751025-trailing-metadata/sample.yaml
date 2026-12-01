@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-751025-trailing-metadata.log-expected.json
+product: asa

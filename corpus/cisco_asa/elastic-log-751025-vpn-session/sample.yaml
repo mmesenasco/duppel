@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-751025-vpn-session.log-expected.json
+product: asa

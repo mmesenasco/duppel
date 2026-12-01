@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-pfsense-haproxy.log-expected.json
+product: pfsense

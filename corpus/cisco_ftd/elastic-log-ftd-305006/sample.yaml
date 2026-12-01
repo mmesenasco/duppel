@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-ftd-305006.log-expected.json
+product: asa

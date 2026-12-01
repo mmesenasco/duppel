@@ -19,3 +19,5 @@ provenance:
     JSON.'
 reference:
 - reference/test-security-windows2022-4768-certificate.json-expected.json
+product: windows-server
+product_version: '2022'

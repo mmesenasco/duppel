@@ -1,0 +1,111 @@
+# Products whose formats the corpus covers, where their releases are published, and how a set's
+# product version is read. See src/duppel/vendors.py and docs/corpus.md ("Vendor releases").
+#
+# - versions: rules tried in order; `set` is a regex on the set name, `reference` a dotted field of
+#   the reference documents read with `pattern`; `version` is the template (\1, \2 = groups).
+# - releases: exactly one of endoflife (endoflife.date product, optional `cycles` regex), github
+#   (repository and `tag` regex whose groups give the cycle) or manual (where to look).
+# - acknowledged: the newest cycle reviewed against the corpus. `duppel vendors check` fails when a
+#   cycle newer than both the corpus and this value appears; set it once the review is done.
+products:
+  fortios:
+    name: FortiOS (FortiGate)
+    integrations: [fortinet_fortigate]
+    versions:
+      - {set: 'fortinet-(\d+)-(\d+)', version: '\1.\2'}
+    releases: {endoflife: fortios}
+    schema: fortios
+    acknowledged: null
+  panos:
+    name: PAN-OS
+    integrations: [panw]
+    releases: {endoflife: panos}
+    acknowledged: null
+  opnsense:
+    name: OPNsense
+    integrations: [pfsense]
+    sets: 'opensense|opnsense'
+    releases: {endoflife: opnsense}
+    acknowledged: null
+  pfsense:
+    name: pfSense
+    integrations: [pfsense]
+    sets: 'pfsense'
+    releases: {manual: 'https://docs.netgate.com/pfsense/en/latest/releases/'}
+  esxi:
+    name: VMware ESXi
+    integrations: [vsphere]
+    releases: {endoflife: esxi}
+    acknowledged: null
+  veeam:
+    name: Veeam Backup & Replication
+    integrations: [veeam]
+    versions:
+      - {reference: observer.version, pattern: '^(\d+)\.', version: '\1'}
+    releases: {endoflife: veeam-backup-and-replication}
+    acknowledged: null
+  windows-server:
+    name: Windows Server
+    integrations: [windows]
+    versions:
+      - {set: 'windows(20\d\d)', version: '\1'}
+    releases: {endoflife: windows-server, cycles: '^\d{4}$'}
+    acknowledged: null
+  suricata:
+    name: Suricata
+    integrations: [suricata]
+    versions:
+      - {set: '(\d+)-(\d+)(?:-\d+)?$', version: '\1.\2'}
+    releases: {github: OISF/suricata, tag: '^suricata-(\d+)\.(\d+)\.\d+$'}
+    acknowledged: null
+  zeek:
+    name: Zeek
+    integrations: [zeek]
+    releases: {github: zeek/zeek, tag: '^v(\d+)\.(\d+)\.\d+$'}
+    acknowledged: null
+  wazuh:
+    name: Wazuh
+    integrations: [wazuh]
+    releases: {github: wazuh/wazuh, tag: '^v(\d+)\.(\d+)\.\d+$'}
+    acknowledged: null
+  crowdsec:
+    name: CrowdSec
+    integrations: [crowdsec]
+    releases: {github: crowdsecurity/crowdsec, tag: '^v(\d+)\.(\d+)\.\d+$'}
+    acknowledged: null
+  opencanary:
+    name: OpenCanary
+    integrations: [opencanary]
+    releases: {github: thinkst/opencanary, tag: '^v(\d+)\.(\d+)\.\d+$'}
+    acknowledged: null
+  sfos:
+    name: Sophos Firewall (SFOS)
+    integrations: [sophos]
+    sets: 'xg'
+    versions:
+      - {set: 'sophos-(\d+)-(\d+)', version: '\1.\2'}
+    releases: {manual: 'Sophos Firewall release notes (docs.sophos.com)'}
+  sonicos:
+    name: SonicOS
+    integrations: [sonicwall_firewall]
+    versions:
+      - {set: 'sonicos(\d)(\d)', version: '\1.\2'}
+    releases: {manual: 'SonicOS release notes (sonicwall.com/support)'}
+  gaia:
+    name: Check Point Gaia
+    integrations: [checkpoint]
+    versions:
+      - {set: 'r(8\d)x', version: 'R\1'}
+    releases: {manual: 'Check Point Gaia release map (support.checkpoint.com)'}
+  fireware:
+    name: WatchGuard Fireware
+    integrations: [watchguard_firebox]
+    releases: {manual: 'Fireware release notes (watchguard.com/help)'}
+  sns:
+    name: Stormshield Network Security
+    integrations: [stormshield]
+    releases: {manual: 'SNS release notes (documentation.stormshield.eu)'}
+  asa:
+    name: Cisco ASA and FTD
+    integrations: [cisco_asa, cisco_ftd]
+    releases: {manual: 'Cisco Secure Firewall release notes (cisco.com)'}

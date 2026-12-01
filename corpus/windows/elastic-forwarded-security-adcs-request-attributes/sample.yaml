@@ -19,3 +19,4 @@ provenance:
     JSON.'
 reference:
 - reference/test-security-adcs-request-attributes.json-expected.json
+product: windows-server

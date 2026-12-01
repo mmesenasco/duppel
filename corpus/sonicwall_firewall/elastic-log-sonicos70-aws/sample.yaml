@@ -18,3 +18,5 @@ provenance:
     firmware.
 reference:
 - reference/test-sonicos70-aws.log-expected.json
+product: sonicos
+product_version: '7.0'

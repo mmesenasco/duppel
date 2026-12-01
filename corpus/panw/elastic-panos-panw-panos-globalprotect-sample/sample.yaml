@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-panw-panos-globalprotect-sample.log-expected.json
+product: panos

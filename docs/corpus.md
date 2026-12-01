@@ -17,7 +17,8 @@ description: Elastic pipeline test samples, package fortinet_fortigate, data str
 format: lines                      # lines | json
 files: [test-fortinet-7-4.log]
 message_field: [event.original, message]   # json only: first present dotted path is the record
-product_version: FortiOS 7.4       # optional
+product: fortios                   # set by `duppel corpus versions --write` from corpus/vendors.yaml
+product_version: "7.4"             # likewise, when the set name or reference documents tell
 labels: {}                         # optional defaults merged into every message of the set
 provenance:                        # source, license and retrieved are required
   source: elastic/integrations
@@ -92,6 +93,33 @@ building a scenario on one.
   until someone decides. If the check itself fails, an issue labelled `upstream` is opened.
 - Files an importer cannot read (no records in a known shape) are recorded as `skipped` in the
   registry, so they are not reported as new every week. Files over 2 MB are never imported.
+
+## Vendor releases
+Samples age: a corpus that stops at FortiOS 7.4 says nothing about 8.0. `corpus/vendors.yaml` lists the
+products the corpus covers, how to read a set's product version (from the set name, or from a field
+of its reference documents), where the vendor's release cycles are published, and the newest cycle
+someone has `acknowledged`.
+
+- `duppel corpus versions --write` stamps `product` and `product_version` into each matching set;
+  both importers do it after every import. Sets whose source does not tell the version stay
+  undeclared, and are counted as such.
+- `duppel vendors check` compares, per product, the newest covered version with the newest release
+  cycle. Sources: [endoflife.date](https://endoflife.date) (FortiOS, PAN-OS, OPNsense, ESXi, Veeam,
+  Windows Server) and release tags read with `git ls-remote` (Suricata, Zeek, Wazuh, CrowdSec,
+  OpenCanary). Sophos, SonicWall, Check Point, WatchGuard, Stormshield and Cisco publish release notes
+  only: they are listed as `manual`. An unreachable source is reported as such and never read as
+  "current". The command exits 1 when a cycle newer than both the corpus and `acknowledged` appears.
+- With `--fortios-schema`, or `duppel vendors fortios-schema --baseline 7.4 --target 8.0`, every
+  logid found in the FortiGate sets and the scenarios is looked up in Fortinet's Log Message
+  Reference for both versions: logids removed, fields added or removed, type or length changes.
+  Fortinet documents fields, not complete example messages, so this tells what to capture, not the
+  captures themselves. Nothing from those pages is stored.
+- **Weekly:** the `Vendor releases` workflow runs the check every Monday after the sample check and
+  opens or updates one issue labelled `vendor-release`. After reviewing a new cycle (and adding
+  samples if its format changed), set `acknowledged` to it in `corpus/vendors.yaml`.
+
+Only samples from the new version close the gap: lab captures through `duppel sanitize`, or a
+public source that publishes them.
 
 ## Sanitising lab captures
 Before a capture enters the corpus:

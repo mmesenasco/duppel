@@ -18,3 +18,5 @@ provenance:
     firmware.
 reference:
 - reference/test-r80x.log-expected.json
+product: gaia
+product_version: R80

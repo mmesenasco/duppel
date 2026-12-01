@@ -1,0 +1,60 @@
+name: Vendor releases
+
+# Weekly comparison of the product versions the corpus covers with the vendors' newest release
+# cycles (endoflife.date, release tags). When FortiOS is behind, the log fields of every corpus logid
+# are compared between the newest covered version and the newest release in Fortinet's Log Message
+# Reference. A cycle newer than both the corpus and `acknowledged` in corpus/vendors.yaml opens (or
+# updates) one issue labelled `vendor-release`; nothing in the repository changes.
+
+on:
+  schedule:
+    - cron: "41 5 * * 1"   # Mondays 05:41 UTC, after the upstream sample check
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: vendor-releases
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -e ".[dev]"
+
+      - name: Compare with vendor releases
+        id: check
+        run: |
+          set +e
+          duppel vendors check --fortios-schema --report vendors.md
+          code=$?
+          set -e
+          cat vendors.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -eq 1 ]; then echo "new=true" >> "$GITHUB_OUTPUT"; elif [ "$code" -ne 0 ]; then exit "$code"; fi
+
+      - name: Open or update the issue
+        if: steps.check.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create vendor-release --color 1d76db --description "Vendor release newer than the corpus" --force
+          {
+            echo "Weekly run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            cat vendors.md
+          } > body.md
+          number=$(gh issue list --label vendor-release --state open --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file body.md
+          else
+            gh issue create --title "Vendor releases newer than the corpus" --label vendor-release --body-file body.md
+          fi

@@ -17,3 +17,4 @@ provenance:
     firmware.
 reference:
 - reference/test-ntp.log-expected.json
+product: zeek

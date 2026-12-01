@@ -19,3 +19,4 @@ provenance:
     JSON.'
 reference:
 - reference/test-system-channel-events.json-expected.json
+product: windows-server

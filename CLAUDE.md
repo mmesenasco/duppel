@@ -34,5 +34,6 @@ uv venv -p 3.13 .venv && uv pip install -p .venv/bin/python -e ".[dev]"
 .venv/bin/duppel corpus validate
 .venv/bin/duppel corpus check-upstream            # drift against upstream samples (exit 1 on drift)
 .venv/bin/duppel import elastic --registered --update && .venv/bin/duppel mock o365
+.venv/bin/duppel corpus versions --write && .venv/bin/duppel vendors check   # exit 1 on a new vendor release
 DUPPEL_FORBIDDEN=... .venv/bin/duppel check-forbidden --require
 ```

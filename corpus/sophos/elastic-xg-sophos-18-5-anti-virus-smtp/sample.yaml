@@ -17,3 +17,5 @@ provenance:
     firmware.
 reference:
 - reference/test-sophos-18-5-anti-virus-smtp.log-expected.json
+product: sfos
+product_version: '18.5'

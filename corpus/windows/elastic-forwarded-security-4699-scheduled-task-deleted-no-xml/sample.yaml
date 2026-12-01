@@ -19,3 +19,4 @@ provenance:
     JSON.'
 reference:
 - reference/test-security-4699-scheduled-task-deleted-no-xml.json-expected.json
+product: windows-server

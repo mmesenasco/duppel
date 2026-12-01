@@ -19,3 +19,4 @@ provenance:
     JSON.'
 reference:
 - reference/test-security-4698-scheduled-task-malformed-xml.json-expected.json
+product: windows-server

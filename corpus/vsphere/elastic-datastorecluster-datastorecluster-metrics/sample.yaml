@@ -19,3 +19,4 @@ provenance:
     JSON.'
 reference:
 - reference/test-datastorecluster-metrics.json-expected.json
+product: esxi

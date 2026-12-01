@@ -17,3 +17,4 @@ provenance:
     firmware.
 reference:
 - reference/test-ssh.log-expected.json
+product: zeek
