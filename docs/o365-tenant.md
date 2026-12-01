@@ -84,8 +84,8 @@ duppel capture o365 "$CAP" --hours 48      # at most 168 (the API keeps seven da
 3. Read `$CAP/review.txt` (the distinct values of the fields that most often carry names) and open
    a few of the new `corpus/o365/tenant-*` sets. If anything real is left, add it to
    `sanitize.local.yaml` and import again.
-4. `DUPPEL_FORBIDDEN=… duppel check-forbidden --require`, `duppel corpus validate`, then commit on
-   a branch and open a pull request.
+4. `duppel check-secrets`, `DUPPEL_FORBIDDEN=… duppel check-forbidden --require`,
+   `duppel corpus validate`, then commit on a branch and open a pull request.
 
 ## 8. Afterwards
 Delete the client secret (or the whole app registration). Let the trial expire, or keep the tenant

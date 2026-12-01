@@ -176,6 +176,23 @@ def cmd_import_windows_runner(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_check_secrets(args: argparse.Namespace) -> int:
+    from .secrets import fix, scan
+
+    roots = [Path(p) for p in args.path] if args.path else [ROOT / "corpus", ROOT / "mocks"]
+    if args.fix:
+        changed = fix(roots)
+        for path, n in changed.items():
+            print(f"masked {n} in {path}")
+        return 0
+    findings = scan(roots)
+    for f in findings:
+        print(f"{f.path}:{f.line}: {f.kind}")  # never the value
+    if findings:
+        print(f"{len(findings)} credential-shaped strings; mask them with `duppel check-secrets --fix`", file=sys.stderr)
+    return 1 if findings else 0
+
+
 def cmd_capture_o365(args: argparse.Namespace) -> int:
     from .capture_o365 import pull
 
@@ -594,6 +611,11 @@ def build_parser() -> argparse.ArgumentParser:
     x.add_argument("--report")
     x.add_argument("--corpus")
     x.set_defaults(func=cmd_vendors_fortios_schema)
+
+    x = sub.add_parser("check-secrets", help="credential-shaped strings in corpus and mocks (exit 1 on a hit)")
+    x.add_argument("path", nargs="*", help="files or directories (default corpus/ and mocks/)")
+    x.add_argument("--fix", action="store_true", help="replace every match with REDACTED-<kind>")
+    x.set_defaults(func=cmd_check_secrets)
 
     cap = sub.add_parser("capture", help="pull records from a test system you control").add_subparsers(
         dest="capture_cmd", required=True

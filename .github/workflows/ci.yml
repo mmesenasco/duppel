@@ -28,6 +28,8 @@ jobs:
       - run: ruff check src tests
       - run: pytest -q
       - run: duppel corpus validate
+      - name: No credentials in corpus or mocks
+        run: duppel check-secrets
       - name: Forbidden terms
         # The secret is not available to pull requests from forks; there the check is skipped.
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository

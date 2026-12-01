@@ -16,6 +16,8 @@ writes a ground-truth manifest of what it sent. See `README.md` and `docs/`.
 - **Nothing private goes in.** Lab captures enter the corpus only through `duppel sanitize` plus a
   read-through: no real public IPs, device names, serial numbers, domains, account names or tokens.
   `sanitize.local.yaml` (the real values) is git-ignored and must stay so.
+- **No credentials in the corpus or mocks,** not even public or dead ones: `duppel check-secrets`
+  must pass; importers' output goes through `duppel check-secrets --fix`.
 - **Every corpus set has provenance:** `source`, `license`, `retrieved` (and `url`, `commit` when
   imported). Any licence is acceptable; it must be recorded. Packet captures are never committed.
 
@@ -36,5 +38,6 @@ uv venv -p 3.13 .venv && uv pip install -p .venv/bin/python -e ".[dev]"
 .venv/bin/duppel import elastic --registered --update && .venv/bin/duppel mock o365
 .venv/bin/duppel corpus versions --write && .venv/bin/duppel vendors check   # exit 1 on a new vendor release
 .venv/bin/duppel vendors o365-schema               # Office 365 record types vs corpus/o365-record-types.yaml
+.venv/bin/duppel check-secrets                     # credential-shaped strings (exit 1); --fix masks them
 DUPPEL_FORBIDDEN=... .venv/bin/duppel check-forbidden --require
 ```

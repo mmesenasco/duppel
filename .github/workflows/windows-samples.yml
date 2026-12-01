@@ -62,6 +62,7 @@ jobs:
           REPOSITORY_OWNER: ${{ github.repository_owner }}
         run: |
           duppel import windows-runner .upstream/windows-out --redact-env REPOSITORY_OWNER
+          duppel check-secrets --fix   # tokens that real traffic carries (a browser key in a URL, …)
           duppel corpus validate
           ruff format --check src tests
           ruff check src tests

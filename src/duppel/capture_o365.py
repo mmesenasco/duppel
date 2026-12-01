@@ -17,8 +17,9 @@ Three commands, run in this order (see docs/o365-tenant.md):
     documentation ranges (and the literals of ``sanitize.local.yaml``), every ``*.onmicrosoft.com``
     and listed custom domain to example domains, every e-mail address to ``userN@…``, the tenant id
     and every other GUID to a stable fake GUID (Microsoft's well-known first-party application ids,
-    ``…-0000-0ff1-ce00-…``, are kept). Writes ``DIR/review.txt`` with the distinct values of the
-    fields that most often carry names, for the read-through no tool replaces.
+    ``…-0000-0ff1-ce00-…``, are kept), and credential-shaped strings to ``REDACTED-<kind>``.
+    Writes ``DIR/review.txt`` with the distinct values of the fields that most often carry names,
+    for the read-through no tool replaces.
 """
 
 from __future__ import annotations
@@ -42,6 +43,7 @@ import yaml
 
 from .importers.elastic import _save_registry, load_registry
 from .sanitize import Sanitizer
+from .secrets import redact
 
 CONTENT_TYPES = ("Audit.AzureActiveDirectory", "Audit.Exchange", "Audit.SharePoint", "Audit.General", "DLP.All")
 LOGIN = "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token"
@@ -177,7 +179,7 @@ class O365Sanitizer:
         return self.domain_map[key]
 
     def line(self, text: str) -> str:
-        text = self.base.line(text)
+        text = redact(self.base.line(text))[0]
 
         def email(m: re.Match[str]) -> str:
             local, _, domain = m.group(0).rpartition("@")

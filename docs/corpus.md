@@ -157,6 +157,16 @@ building a scenario on one.
 - Files an importer cannot read (no records in a known shape) are recorded as `skipped` in the
   registry, so they are not reported as new every week. Files over 2 MB are never imported.
 
+## Credentials in samples
+Real traffic carries tokens: Chrome's built-in suggestion key in a search URL, a webhook URL, an
+access key in a command line. Public or dead, they still trip secret scanners and add nothing a
+placeholder would not. `duppel check-secrets` looks for shapes that identify a credential by
+themselves (Google API keys, AWS access keys, GitHub and Slack tokens, Slack webhooks, Stripe live
+keys, private key headers, Azure storage keys) in `corpus/` and `mocks/`, and reports file and line,
+never the value. CI fails on a hit; every workflow that imports runs `duppel check-secrets --fix`,
+which replaces each match with `REDACTED-<kind>` and leaves the rest of the record intact. JWTs and
+high-entropy strings are not matched: samples are full of hashes, ids and example tokens.
+
 ## Vendor releases
 Samples age: a corpus that stops at FortiOS 7.4 says nothing about 8.0. `corpus/vendors.yaml` lists the
 products the corpus covers, how to read a set's product version (from the set name, or from a field
