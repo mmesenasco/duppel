@@ -291,10 +291,101 @@ splunk/attack_data:
   commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
   license: Apache-2.0
   since: '2025-01-01'
+  o365_since: '2020-01-01'
   max_sets: 60
   per_set: 200
   retrieved: '2026-12-01'
   files:
+  - path: /datasets/attack_techniques/T1078.004/o365_security_and_compliance_alert_triggered/o365_security_and_compliance_alert_triggered.log
+    sha256: 0c8ffc8ceab5460e5c33382d727ef988564937c11d8069fb3f9745275d46413e
+  - path: /datasets/attack_techniques/T1098.001/o365_service_principal_credentials/o365_service_principal_credentials.log
+    sha256: 2350c20284ee8b53609b0176dca1764018a1357be00498b890fa36198d57b2d3
+  - path: /datasets/attack_techniques/T1098.002/o365_full_access_as_app_permission_assigned/o365_full_access_as_app_permission_assigned.log
+    sha256: bc4d95da2b4090786cf1b65b24f2b19b2a9d32c64bf6a6434ad8cf7fb68202ff
+  - path: /datasets/attack_techniques/T1098.002/o365_mailbox_folder_read_granted/o365_mailbox_folder_read_granted.log
+    sha256: 883ba62eda80ecb6df9d88d3d1041c4dc88b04e9cd98f86460077b10dae08e7c
+  - path: /datasets/attack_techniques/T1098.003/o365_admin_consent/o365_admin_consent.log
+    sha256: 865fb664283b162535ef27b3cf817c19cf989c15c55d7a6a4c8d0efa296da606
+  - path: /datasets/attack_techniques/T1098.003/o365_bypass_admin_consent/o365_bypass_admin_consent.log
+    sha256: ce1c9c60c5abd6de4859940ceb07cac0dc66a10c1e619ff3cf7abd81944a1449
+  - path: /datasets/attack_techniques/T1098.003/o365_grant_mail_read/o365_grant_mail_read.log
+    sha256: 349758242945634dc12750d61f4ac6b8977aa2a21d1d26899e244926c1f029b9
+  - path: /datasets/attack_techniques/T1098.003/o365_high_priv_role_assigned/o365_high_priv_role_assigned.log
+    sha256: bf1dd93cef69ae323407fc710174a4b8ef77d42dc3bb9fc081847c96d518621c
+  - path: /datasets/attack_techniques/T1098.003/o365_privileged_graph_perm_assigned/o365_privileged_graph_perm_assigned.log
+    sha256: 54cfe81e08be3c9d04af3f9bfd41aa340b15d7c7a83fd0083797facc7c9287e0
+  - path: /datasets/attack_techniques/T1098.003/o365_spn_privesc/o365_spn_privesc.log
+    sha256: 5fd853a800b09b75856ea305dbeb1db5516cce45a3dde9352a85548375322255
+  - path: /datasets/attack_techniques/T1098.005/o365_register_new_mfa_method/o365_register_new_mfa_method.log
+    sha256: 3deea3fc8ceddc544a273e10edf2ff3ca2b5d131b5d4ae8eef256279a154b9ba
+  - path: /datasets/attack_techniques/T1098/o365_add_app_registration_owner/o365_add_app_registration_owner.log
+    sha256: 210640d342031983ffc198280139663955e8178acab96b5c0d008b61acf0c042
+  - path: /datasets/attack_techniques/T1110.003/o365_distributed_spray/o365_distributed_spray.log
+    sha256: 3dbc91981ffc50b1aba5db9c5a164fa36837648674d36e4da4b1391b322a08aa
+  - path: /datasets/attack_techniques/T1110.003/o365_multiple_users_from_ip/o365_multiple_users_from_ip.log
+    sha256: 6851da671a8a97adbe394ac1cafca01c013e93bc34844679f69c572f9a6fe70e
+  - path: /datasets/attack_techniques/T1110/o365_brute_force_login/o365_brute_force_login.json
+    sha256: 922f890f21279e6dcec8ec0f765e3451cb0715ba0640f014267c5d582998a16b
+  - path: /datasets/attack_techniques/T1114.002/o365_compliance_content_search_exported/o365_compliance_content_search_exported.log
+    sha256: bbfeff2da7167647a25e1379c2b689638bcb59eb9383f094e204e30d67f7530c
+  - path: /datasets/attack_techniques/T1114.002/o365_compliance_content_search_started/o365_compliance_content_search_started.log
+    sha256: 192e7df641dc2ae704140c8791de6d1071f20aca900166e4db456f44b1234ad4
+  - path: /datasets/attack_techniques/T1114.002/o365_inbox_shared_with_all_users/o365_inbox_shared_with_all_users.log
+    sha256: 740962df734bd3a56243c025cfaa769993a11096d1f18eefb2fc0ae3a7632de3
+  - path: /datasets/attack_techniques/T1114.002/o365_multiple_mailboxes_accessed_via_api/o365_multiple_mailboxes_accessed_via_api.log
+    sha256: cb3acfebbf05a2db04cc4edc1d2657612951c4e1792bcf6a001b259c9a831d5e
+  - path: /datasets/attack_techniques/T1114.003/o365_email_forwarding_rule_created/o365_email_forwarding_rule_created.log
+    sha256: c21fa4251644f131001ac50b39401afaa3d128f39f9fc7f3c657ccd8b0641cdf
+  - path: /datasets/attack_techniques/T1114.003/o365_mailbox_forwarding_enabled/o365_mailbox_forwarding_enabled.json
+    sha256: 912220b794ed21d33f9dc4cb5d2fdd0ccbcdd9e974c513c005c394e49f9942f4
+  - path: /datasets/attack_techniques/T1114/o365_export_pst_file/o365_export_pst_file.json
+    sha256: 922f890f21279e6dcec8ec0f765e3451cb0715ba0640f014267c5d582998a16b
+  - path: /datasets/attack_techniques/T1114/o365_new_forwarding_mailflow_rule_created/o365_new_forwarding_mailflow_rule_created.log
+    sha256: f5261f21a4f6cfe3274cd11ea667c25a674867cc617a241286092f4839156abf
+  - path: /datasets/attack_techniques/T1114/o365_suspect_email_actions/o365_exchange_suspect_events.log
+    sha256: 34a11765788b8f38d9a7d499eeeac5f5ea8acd6e5a81af7cf3ebf8bd4a3e01c9
+  - path: /datasets/attack_techniques/T1136.003/o365_add_service_principal/o365_add_service_principal.json
+    sha256: 5a21ac5d331f6f6d61daac45936434be3513a5aae4a5d89c9455502fac01daa2
+  - path: /datasets/attack_techniques/T1136.003/o365_added_service_principal/o365_add_service_principal.log
+    sha256: 9c4201dc70e59f59da00d4d21e4a5eca34244ffdc1399ec89acb07857f668a46
+  - path: /datasets/attack_techniques/T1136.003/o365_multiple_service_principals_created/o365_multiple_service_principals_created.log
+    sha256: a30e6b7451bc9a11168f34ce9d9b2ebd5e651293c6ac829dc51f08d17e33b61e
+  - path: /datasets/attack_techniques/T1136.003/o365_new_federated_domain/o365_new_federated_domain.json
+    sha256: a7bccae4755a2e5acff93fdd12b143f0556b3be4d90784d8166af2daa644d2ab
+  - path: /datasets/attack_techniques/T1136.003/o365_new_federated_domain_added/o365_add_federated_domain.log
+    sha256: 869657dfd6c84e3760c6e95d3c81a3160c3127143a76999835398abc6be9c820
+  - path: /datasets/attack_techniques/T1136.003/o365_new_federation/o365_new_federation.json
+    sha256: d28750ced64d812af55e2da1c03041bd6938e5ecc3f18a4699094099682a875a
+  - path: /datasets/attack_techniques/T1185/o365_concurrent_sessions_from_different_ips/o365_concurrent_sessions_from_different_ips.log
+    sha256: c57fce846b29486a9a6ca1cecd2b7004bf4662ff171f6a63e8c3e02aa416bafd
+  - path: /datasets/attack_techniques/T1213.002/o365_sus_sharepoint_search/o365_sus_sharepoint_search.log
+    sha256: 1b55de42ceedaf4f7849337db406a7bfffeaa2d723f88b1f601e5e9278b97e4b
+  - path: /datasets/attack_techniques/T1528/o365_user_consent_blocked/o365_user_consent_blocked.log
+    sha256: 514b26b4d42f751aad42275bc8508dd53566c7db2820dfaa126743b24bf43554
+  - path: /datasets/attack_techniques/T1528/o365_user_consent_file_permissions/o365_user_consent_file_permissions.log
+    sha256: e5bb3d9eddf498a8330fb18fd977d6cb99c233ef1098f94fa8e6918ac0429ab8
+  - path: /datasets/attack_techniques/T1528/o365_user_consent_mail_permissions/o365_user_consent_mail_permissions.log
+    sha256: 10a1faf829525b46b4ae20dac9dabe966b0bdad873f110d2988eac5a0e7d3120
+  - path: /datasets/attack_techniques/T1556/o365_disable_mfa/o365_disable_mfa.json
+    sha256: d96b48fb0feb8b89f49647c7ccd82791321cdf8aa4328f684affeca23aca5881
+  - path: /datasets/attack_techniques/T1556/o365_sso_logon_errors/o365_sso_logon_errors.json
+    sha256: fe53b2270b951921e26bf7f34e51912e915d363b76ba2a965304276bb64f2aa8
+  - path: /datasets/attack_techniques/T1556/o365_sso_logon_errors/o365_sso_logon_errors2.json
+    sha256: 7963b07efacf18e3301b0657f98df19832169f40184ef6c486d15b7a07fd5663
+  - path: /datasets/attack_techniques/T1562.007/o365_bypass_mfa_via_trusted_ip/o365_bypass_mfa_via_trusted_ip.json
+    sha256: 3e2a4a78e1ceb4ec7e7848e08be5bb68dee392fe0c6577076db48d3612c69217
+  - path: /datasets/attack_techniques/T1562.008/o365_advanced_audit_disabled/o365_advanced_audit_disabled.log
+    sha256: 351ae63e42a4533080f2411bcbf345b2439f933fd1800e31996f06a3f6efb50c
+  - path: /datasets/attack_techniques/T1562/o365_disable_blockconsent_for_riskapps/o365_disable_blockconsent_for_riskapps.log
+    sha256: 38f565b683e63d66de110e6c99623d47e865ed52860a3e6dc5d788eb4e4d3c4e
+  - path: /datasets/attack_techniques/T1564.008/o365/o365_suspicious_mailbox_rule.log
+    sha256: d379909545e2d03fd0334e1c498f15189b999dd0722d032028ec0fc34567f075
+  - path: /datasets/attack_techniques/T1566/o365_various_alerts/o365_various_alerts.log
+    sha256: e669b123a43b1ca7f707e7ac69e3edb32fe0f7631ced09e5a55e1e93d2aea57a
+  - path: /datasets/attack_techniques/T1567/o365_sus_file_activity/o365_sus_file_activity.log
+    sha256: 84cadf859c9cb840d348faa598b81f8a664e0061c5854f727ff10f1540c5b4f2
+  - path: /datasets/attack_techniques/T1621/o365_multiple_failed_mfa_requests/o365_multiple_failed_mfa_requests.log
+    sha256: 0d04e336cbc59a39bfa8a267938fe6b229f4f7c69e8ad98351765725458d27e1
   - path: /datasets/emerging_threats/php_cve_2026_115560/web_server_spawning_shell_windows.log
     sha256: db2cdf02e353a6f1b0d2402b594c5d288a4333740c8f062be0e0c7b97bb4b34a
   - path: /datasets/attack_techniques/T1176.001/windows_native_messaging_registry/windows_native_messaging_registry.log
@@ -457,3 +548,18 @@ generated/windows-runner:
   - clear-application-log
   - delete-local-account
   generated: '2026-12-01'
+panther-labs/panther-analysis:
+  license: Apache-2.0
+  imports:
+  - prefix: Microsoft365.Audit
+    integration: o365
+    require:
+    - CreationTime
+    - Operation
+    rules:
+    - Microsoft365.Brute.Force.Login.by.User
+    - Microsoft365.External.Document.Sharing
+    - Microsoft365.MFA.Disabled
+    - Microsoft365.Exchange.External.Forwarding
+  commit: 3556cec1e6c81fabdf3c14cd036ab5c71fda82cb
+  retrieved: '2026-12-01'

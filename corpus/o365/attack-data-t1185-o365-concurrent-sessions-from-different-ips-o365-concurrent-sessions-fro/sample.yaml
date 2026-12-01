@@ -1,0 +1,23 @@
+integration: o365
+description: Office 365 audit records recorded during the attack_data test o365_concurrent_sessions_from_different_ips,
+  2023-12-04.
+format: lines
+files:
+- audit.json
+labels:
+  truth: unknown
+  kind: cloud-audit
+  simulation: T1185
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1185/o365_concurrent_sessions_from_different_ips
+  file: /datasets/attack_techniques/T1185/o365_concurrent_sessions_from_different_ips/o365_concurrent_sessions_from_different_ips.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: c57fce846b29486a9a6ca1cecd2b7004bf4662ff171f6a63e8c3e02aa416bafd
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2023-12-04'
+  environment: attack_range
+  author: Mauricio Velazco
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

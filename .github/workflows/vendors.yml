@@ -3,7 +3,9 @@ name: Vendor releases
 # Weekly comparison of the product versions the corpus covers with the vendors' newest release
 # cycles (endoflife.date, release tags). When FortiOS is behind, the log fields of every corpus logid
 # are compared between the newest covered version and the newest release in Fortinet's Log Message
-# Reference. A cycle newer than both the corpus and `acknowledged` in corpus/vendors.yaml opens (or
+# Reference, and Office 365 audit record types are compared with corpus/o365-record-types.yaml.
+# A cycle newer than both the corpus and `acknowledged` in corpus/vendors.yaml, or a new record
+# type, opens (or
 # updates) one issue labelled `vendor-release`; nothing in the repository changes.
 
 on:
@@ -35,7 +37,7 @@ jobs:
         id: check
         run: |
           set +e
-          duppel vendors check --fortios-schema --report vendors.md
+          duppel vendors check --fortios-schema --o365-schema --report vendors.md
           code=$?
           set -e
           cat vendors.md >> "$GITHUB_STEP_SUMMARY"

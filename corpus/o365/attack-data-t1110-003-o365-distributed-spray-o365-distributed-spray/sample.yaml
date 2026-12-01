@@ -1,0 +1,23 @@
+integration: o365
+description: Office 365 audit records recorded during the attack_data test o365_distributed_spray,
+  2023-11-06.
+format: lines
+files:
+- audit.json
+labels:
+  truth: unknown
+  kind: cloud-audit
+  simulation: T1110.003
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1110.003/o365_distributed_spray
+  file: /datasets/attack_techniques/T1110.003/o365_distributed_spray/o365_distributed_spray.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 3dbc91981ffc50b1aba5db9c5a164fa36837648674d36e4da4b1391b322a08aa
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2023-11-06'
+  environment: attack_range
+  author: Mauricio Velazco
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

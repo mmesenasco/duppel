@@ -1,0 +1,23 @@
+integration: o365
+description: Office 365 audit records recorded during the attack_data test o365_spn_privesc,
+  2025-01-07.
+format: lines
+files:
+- audit.json
+labels:
+  truth: unknown
+  kind: cloud-audit
+  simulation: T1098.003
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1098.003/o365_spn_privesc
+  file: /datasets/attack_techniques/T1098.003/o365_spn_privesc/o365_spn_privesc.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 5fd853a800b09b75856ea305dbeb1db5516cce45a3dde9352a85548375322255
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2025-01-07'
+  environment: attack_range
+  author: Dean Luxton
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

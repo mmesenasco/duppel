@@ -1,0 +1,23 @@
+integration: o365
+description: Office 365 audit records recorded during the attack_data test o365_grant_mail_read,
+  2023-09-04.
+format: lines
+files:
+- audit.json
+labels:
+  truth: unknown
+  kind: cloud-audit
+  simulation: T1098.003
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1098.003/o365_grant_mail_read
+  file: /datasets/attack_techniques/T1098.003/o365_grant_mail_read/o365_grant_mail_read.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 349758242945634dc12750d61f4ac6b8977aa2a21d1d26899e244926c1f029b9
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2023-09-04'
+  environment: attack_range
+  author: Mauricio Velazco
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

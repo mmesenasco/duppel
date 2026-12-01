@@ -1,0 +1,23 @@
+integration: o365
+description: Office 365 audit records recorded during the attack_data test o365_new_forwarding_mailflow_rule_created,
+  2023-04-10.
+format: lines
+files:
+- audit.json
+labels:
+  truth: unknown
+  kind: cloud-audit
+  simulation: T1114
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1114/o365_new_forwarding_mailflow_rule_created
+  file: /datasets/attack_techniques/T1114/o365_new_forwarding_mailflow_rule_created/o365_new_forwarding_mailflow_rule_created.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: f5261f21a4f6cfe3274cd11ea667c25a674867cc617a241286092f4839156abf
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2023-04-10'
+  environment: attack_range
+  author: Mauricio Velazco
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

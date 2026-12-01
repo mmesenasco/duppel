@@ -1,0 +1,20 @@
+integration: o365
+description: 'Test events of the Panther rule Microsoft365.External.Document.Sharing
+  (Microsoft365 External Document Sharing) that the rule should match. Written by
+  hand: real structure, invented values.'
+format: lines
+files:
+- events.json
+labels:
+  truth: malicious
+  kind: cloud-audit
+  synthetic: true
+provenance:
+  source: panther-labs/panther-analysis
+  url: https://github.com/panther-labs/panther-analysis/blob/3556cec1e6c81fabdf3c14cd036ab5c71fda82cb/rules/microsoft_rules/microsoft365_external_sharing.yml
+  commit: 3556cec1e6c81fabdf3c14cd036ab5c71fda82cb
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  log_types:
+  - Microsoft365.Audit.SharePoint
+  notes: Panther enrichment fields (p_*) removed.

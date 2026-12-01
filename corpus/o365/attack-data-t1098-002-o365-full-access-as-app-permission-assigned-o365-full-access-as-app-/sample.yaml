@@ -1,0 +1,23 @@
+integration: o365
+description: Office 365 audit records recorded during the attack_data test o365_full_access_as_app_permission_assigned,
+  2024-01-29.
+format: lines
+files:
+- audit.json
+labels:
+  truth: unknown
+  kind: cloud-audit
+  simulation: T1098.002
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1098.002/o365_full_access_as_app_permission_assigned
+  file: /datasets/attack_techniques/T1098.002/o365_full_access_as_app_permission_assigned/o365_full_access_as_app_permission_assigned.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: bc4d95da2b4090786cf1b65b24f2b19b2a9d32c64bf6a6434ad8cf7fb68202ff
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2024-01-29'
+  environment: attack_range
+  author: Mauricio Velazco
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.
