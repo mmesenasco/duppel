@@ -409,3 +409,11 @@ splunk/attack_data:
     sha256: 80cbcd002d88bf75a9bb9064ab7fb3faf16b8aed1cf60c5631190f24dad7f605
   - path: /datasets/attack_techniques/T1562.004/snapattack/snapattack.log
     sha256: 74d58573599a41866de63b7cc892d922523b12440082bf9042b6f73862ba75f3
+generated/engines:
+  inputs: OISF/suricata-verify
+  inputs_commit: 098275d9e7f4edd0b057156cdd92aa72b6ca19ec
+  suricata: 8.0.8
+  zeek: 9.0.1
+  rules: ET Open via suricata-update, 2026-12-01
+  per_type: 200
+  generated: '2026-12-01'
