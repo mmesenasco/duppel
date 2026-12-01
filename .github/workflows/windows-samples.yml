@@ -1,0 +1,92 @@
+name: Windows samples
+
+# Records Windows Server events on a throwaway GitHub-hosted runner (windows-2025): full auditing,
+# Sysmon and PowerShell logging, then the scripted steps of scripts/windows_activity.ps1. A Linux
+# job imports them (corpus/windows_xml/runner-*). Manual, and monthly so that the samples follow the
+# runner image's Windows builds; on a pull request that changes the generator it runs too and only
+# uploads the result as an artifact.
+#
+# Needs: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 3 * *"   # the 3rd of every month, 04:23 UTC
+  pull_request:
+    paths:
+      - scripts/windows_activity.ps1
+      - src/duppel/importers/windows_runner.py
+      - .github/workflows/windows-samples.yml
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: windows-samples-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  record:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run the steps and export the events
+        shell: pwsh
+        run: ./scripts/windows_activity.ps1 -Out windows-out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-events
+          path: windows-out
+
+  import:
+    needs: record
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-events
+          path: .upstream/windows-out
+
+      - name: Import, validate and test
+        env:
+          DUPPEL_FORBIDDEN: ${{ secrets.DUPPEL_FORBIDDEN }}
+          REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: |
+          duppel import windows-runner .upstream/windows-out --redact-env REPOSITORY_OWNER
+          duppel corpus validate
+          ruff format --check src tests
+          ruff check src tests
+          pytest -q
+          if [ -n "$DUPPEL_FORBIDDEN" ]; then duppel check-forbidden --require; fi
+          duppel corpus list --integration windows_xml | grep ' runner-' >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Upload the imported sets
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-samples
+          path: |
+            corpus/windows_xml/runner-*
+            corpus/imports.yaml
+
+      - name: Open or update the pull request
+        if: github.event_name != 'pull_request'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/windows-samples
+          add-paths: corpus
+          commit-message: "chore: regenerate Windows Server samples"
+          title: "Regenerate Windows Server samples"
+          body: |
+            Windows Server events recorded on a GitHub-hosted runner by the `Windows samples`
+            workflow (run ${{ github.run_id }}). OS build and Sysmon version are in
+            `corpus/imports.yaml` under `generated/windows-runner`.
+          labels: upstream

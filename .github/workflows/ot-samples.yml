@@ -1,0 +1,91 @@
+name: OT samples
+
+# Generates industrial traffic between software endpoints (Modbus/TCP with pymodbus, EtherNet/IP
+# with cpppo) on documentation addresses, captures it, runs Suricata and Zeek over the capture and
+# imports their records labelled by step (corpus/suricata/ot-*, corpus/zeek/ot-*). Manual; on a pull
+# request that changes the generator it runs too and only uploads the result as an artifact.
+#
+# Needs: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/ot_traffic.py
+      - scripts/run-engines.sh
+      - src/duppel/importers/labelled.py
+      - .github/workflows/ot-samples.yml
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: ot-samples-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install duppel and the traffic generators
+        run: pip install -e ".[dev]" pymodbus cpppo
+
+      - name: Generate and capture the traffic
+        run: |
+          for ip in 192.0.2.50 192.0.2.10 192.0.2.11 198.51.100.66; do sudo ip addr add "$ip/32" dev lo; done
+          mkdir -p .upstream/ot/pcaps
+          sudo tcpdump -i lo -w .upstream/ot/pcaps/ot.pcap -U 'net 192.0.2.0/24 or net 198.51.100.0/24' &
+          sleep 2
+          sudo "$(which python)" scripts/ot_traffic.py .upstream/ot
+          sleep 2
+          sudo pkill -INT tcpdump
+          sleep 1
+          sudo chown -R "$(id -u)" .upstream/ot
+          ls -l .upstream/ot/pcaps
+
+      - name: Run Suricata and Zeek
+        run: scripts/run-engines.sh .upstream/ot
+
+      - name: Import, validate and test
+        env:
+          DUPPEL_FORBIDDEN: ${{ secrets.DUPPEL_FORBIDDEN }}
+        run: |
+          sudo chown -R "$(id -u)" .upstream/ot
+          duppel import labelled .upstream/ot
+          duppel corpus validate
+          ruff format --check src tests
+          ruff check src tests
+          pytest -q
+          if [ -n "$DUPPEL_FORBIDDEN" ]; then duppel check-forbidden --require; fi
+          duppel corpus list --integration zeek | grep ' ot-' >> "$GITHUB_STEP_SUMMARY" || true
+          duppel corpus list --integration suricata | grep ' ot-' >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Upload the generated sets
+        uses: actions/upload-artifact@v4
+        with:
+          name: ot-samples
+          path: |
+            corpus/suricata/ot-*
+            corpus/zeek/ot-*
+            corpus/imports.yaml
+            .upstream/ot/timeline.jsonl
+
+      - name: Open or update the pull request
+        if: github.event_name == 'workflow_dispatch'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/ot-samples
+          add-paths: corpus
+          commit-message: "chore: regenerate OT samples"
+          title: "Regenerate OT samples"
+          body: |
+            Modbus and EtherNet/IP traffic regenerated and read by Suricata and Zeek by the
+            `OT samples` workflow (run ${{ github.run_id }}).
+          labels: upstream

@@ -152,6 +152,29 @@ def cmd_import_engines(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_import_labelled(args: argparse.Namespace) -> int:
+    from .importers.labelled import import_labelled
+    from .vendors import apply_versions
+
+    corpus = _corpus_dir(args)
+    for ref in import_labelled(Path(args.output), corpus, prefix=args.prefix, source=args.source):
+        print(ref)
+    apply_versions(corpus)
+    return 0
+
+
+def cmd_import_windows_runner(args: argparse.Namespace) -> int:
+    from .importers.windows_runner import import_windows_runner
+    from .vendors import apply_versions
+
+    corpus = _corpus_dir(args)
+    redact = [v for name in args.redact_env or [] for v in [os.environ.get(name, "")] if v]
+    for ref in import_windows_runner(Path(args.output), corpus, per_set=args.per_set, redact=redact):
+        print(ref)
+    apply_versions(corpus)
+    return 0
+
+
 def cmd_import_attack_data(args: argparse.Namespace) -> int:
     from .importers import attackdata
     from .vendors import apply_versions
@@ -386,6 +409,18 @@ def build_parser() -> argparse.ArgumentParser:
     x.add_argument("--per-type", type=int, default=200, help="at most this many records per event type or log")
     x.add_argument("--corpus")
     x.set_defaults(func=cmd_import_engines)
+    x = i.add_parser("labelled", help="engine output for generated traffic, labelled per timeline step")
+    x.add_argument("output", help="directory with timeline.jsonl and the engines' output")
+    x.add_argument("--prefix", default="ot", help="set name prefix")
+    x.add_argument("--source", default="generated/ot", help="provenance source and registry key")
+    x.add_argument("--corpus")
+    x.set_defaults(func=cmd_import_labelled)
+    x = i.add_parser("windows-runner", help="Windows events from scripts/windows_activity.ps1 on a runner")
+    x.add_argument("output", help="the script's output directory")
+    x.add_argument("--per-set", type=int, default=200)
+    x.add_argument("--redact-env", action="append", help="environment variable whose value is replaced with 'redacted'")
+    x.add_argument("--corpus")
+    x.set_defaults(func=cmd_import_windows_runner)
     x = i.add_parser("attack-data", help="recent Windows XML event logs from splunk/attack_data (Apache-2.0)")
     x.add_argument("--checkout", help="tree-only checkout of splunk/attack_data with the YAML files")
     x.add_argument("--since", default="2025-01-01", help="tests dated on or after this day")
