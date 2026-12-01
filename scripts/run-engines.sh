@@ -17,9 +17,13 @@ docker run --rm -v "$dir:/work" --entrypoint /bin/sh "$suricata_image" -c '
   set -e
   suricata-update --no-test --no-reload -q >/dev/null 2>&1 || suricata-update --no-test --no-reload
   suricata -V | head -1 > /work/suricata.version
+  # the default EVE output leaves out the industrial protocols: add them next to smb
+  awk "{print} /^        - smb\$/ {print \"        - modbus\"; print \"        - dnp3\"; print \"        - enip\"}" \
+    /etc/suricata/suricata.yaml > /tmp/suricata.yaml
+  grep -q "^        - modbus$" /tmp/suricata.yaml || { echo "cannot add industrial EVE types" >&2; exit 1; }
   # one run over the whole directory: the rule set is loaded once
   mkdir -p /work/suricata/all
-  suricata -r /work/pcaps -l /work/suricata/all -k none \
+  suricata -c /tmp/suricata.yaml -r /work/pcaps -l /work/suricata/all -k none \
     --set app-layer.protocols.modbus.enabled=yes \
     --set app-layer.protocols.dnp3.enabled=yes \
     --set app-layer.protocols.enip.enabled=yes \

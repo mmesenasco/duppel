@@ -67,7 +67,8 @@ $password = 'Dp-' + [guid]::NewGuid().ToString('N').Substring(0, 12) + '!'
 
 function Step([string]$Name, [hashtable]$Labels, [scriptblock]$Body) {
     $start = [DateTime]::UtcNow
-    try { & $Body *> $null } catch { Write-Warning "$Name : $_" }
+    "=== $Name" | Add-Content -Path "$Out/steps.log"
+    try { & $Body *>&1 | Out-String | Add-Content -Path "$Out/steps.log" } catch { "ERROR $_" | Add-Content -Path "$Out/steps.log" }
     Start-Sleep -Seconds 2   # let audit and Sysmon events land inside the window
     $end = [DateTime]::UtcNow
     @{ step = $Name; start = $start.ToString('o'); end = $end.ToString('o'); labels = $Labels } |
@@ -86,6 +87,7 @@ Step 'system-discovery' @{ simulation = 'T1082,T1016'; tactic = 'discovery' } {
 }
 Step 'create-local-account' @{ simulation = 'T1136.001'; tactic = 'persistence' } {
     net user $user $password /add
+    net user $user
 }
 Step 'add-to-administrators' @{ simulation = 'T1098'; tactic = 'privilege-escalation' } {
     net localgroup administrators $user /add
@@ -121,6 +123,8 @@ Step 'clear-application-log' @{ simulation = 'T1070.001'; tactic = 'defense-evas
 Step 'delete-local-account' @{ simulation = 'T1531'; tactic = 'impact' } {
     net localgroup administrators $user /delete; net user $user /delete
 }
+
+auditpol /get /category:"Account Management" | Add-Content -Path "$Out/steps.log"
 
 # --- export -----------------------------------------------------------------------------------
 $since = $first.AddSeconds(-1).ToString('o')

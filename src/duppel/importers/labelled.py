@@ -78,6 +78,8 @@ def _records(out: Path) -> list[tuple[str, str, float, str, str, str]]:
             except (ValueError, KeyError, TypeError):
                 continue
             kind = str(e.get("event_type", ""))
+            if kind == "alert" and "invalid checksum" in str((e.get("alert") or {}).get("signature", "")):
+                continue  # captured on loopback, where checksums are left to the network card
             if kind and kind != "stats" and e.get("src_ip") and e.get("dest_ip"):
                 found.append(("suricata", kind, when, e["src_ip"], e["dest_ip"], json.dumps(e, separators=(",", ":"))))
     for log in sorted((out / "zeek").glob("*/*.log")):

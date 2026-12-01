@@ -47,6 +47,13 @@ def _out(tmp_path: Path) -> Path:
         {"timestamp": _iso(T + 1), "event_type": "modbus", "src_ip": HMI, "dest_ip": PLC},
         {"timestamp": _iso(T + 10.5), "event_type": "modbus", "src_ip": PLC, "dest_ip": ROGUE},  # reply direction
         {"timestamp": _iso(T + 10.5), "event_type": "alert", "src_ip": ROGUE, "dest_ip": PLC},
+        {
+            "timestamp": _iso(T + 1),
+            "event_type": "alert",
+            "src_ip": HMI,
+            "dest_ip": PLC,
+            "alert": {"signature": "SURICATA TCPv4 invalid checksum"},
+        },
         {"timestamp": _iso(T + 30), "event_type": "modbus", "src_ip": ROGUE, "dest_ip": PLC},  # outside every step
         {"timestamp": _iso(T + 1), "event_type": "stats"},
     ]
