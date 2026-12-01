@@ -1,0 +1,23 @@
+integration: wazuh
+description: Wazuh alerts raised during the dirb phase of AIT-ADS scenario shaw.
+format: lines
+files:
+- alerts.jsonl
+labels:
+  truth: malicious
+  kind: detection
+  phase: dirb
+  technique: T1595.003
+  tactic: reconnaissance
+provenance:
+  source: zenodo/ait-ads
+  url: https://doi.org/10.5281/zenodo.8263181
+  record: '8263181'
+  file: ait_ads.zip!shaw_wazuh.json
+  sha256: 9f0595c4ebe56ac9223763881f55369dd4f249a8108064e4ae108eb3309aeeb9
+  license: CC-BY-4.0
+  attribution: Landauer, M., Skopik, F., Wurzenberger, M. (2023). AIT Alert Data Set.
+    AIT Austrian Institute of Technology. https://doi.org/10.5281/zenodo.8263181
+  retrieved: '2026-11-30'
+  notes: Wazuh 4.x alerts from the AIT-LDSv2 testbeds (private testbed addresses);
+    attack windows from labels.csv.

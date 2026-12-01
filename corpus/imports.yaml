@@ -111,6 +111,18 @@ elastic/integrations:
     license: Elastic-2.0
     commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
     retrieved: '2026-11-30'
+  - package: fortinet_fortimanager
+    integration: fortinet_fortimanager
+    package_version: 2.18.1
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-11-30'
+  - package: fortinet_fortiproxy
+    integration: fortinet_fortiproxy
+    package_version: 1.4.2
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-11-30'
   - package: google_workspace
     integration: google_workspace
     package_version: 3.15.0
@@ -219,6 +231,12 @@ elastic/integrations:
     license: Elastic-2.0
     commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
     retrieved: '2026-11-30'
+  - package: sysmon_linux
+    integration: sysmon_linux
+    package_version: 1.9.1
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-11-30'
   - package: trend_micro_vision_one
     integration: trend_micro_vision_one
     package_version: 2.14.0
@@ -231,9 +249,21 @@ elastic/integrations:
     license: Elastic-2.0
     commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
     retrieved: '2026-11-30'
+  - package: vsphere
+    integration: vsphere
+    package_version: 1.26.0
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-11-30'
   - package: watchguard_firebox
     integration: watchguard_firebox
     package_version: 1.6.4
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-11-30'
+  - package: windows
+    integration: windows
+    package_version: 3.13.1
     license: Elastic-2.0
     commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
     retrieved: '2026-11-30'
@@ -243,3 +273,17 @@ elastic/integrations:
     license: Elastic-2.0
     commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
     retrieved: '2026-11-30'
+zenodo/ait-ads:
+  record: '8263181'
+  doi: 10.5281/zenodo.8263181
+  license: CC-BY-4.0
+  scenarios:
+  - scenario: russellmitchell
+    per_phase: 300
+    per_rule: 3
+  - scenario: shaw
+    per_phase: 300
+    per_rule: 3
+  sha256: 9f0595c4ebe56ac9223763881f55369dd4f249a8108064e4ae108eb3309aeeb9
+  md5: 43db6b1f0996e0024befd617706c50e9
+  retrieved: '2026-11-30'

@@ -1,0 +1,25 @@
+integration: windows
+description: Elastic pipeline test samples, package windows, data stream applocker_packaged_app_deployment,
+  file test-events-applocker-packaged-app-deployment-fqbn-variants.json.
+format: json
+files:
+- test-events-applocker-packaged-app-deployment-fqbn-variants.json
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/windows/data_stream/applocker_packaged_app_deployment/_dev/test/pipeline/test-events-applocker-packaged-app-deployment-fqbn-variants.json
+  package: windows
+  package_version: 3.13.1
+  data_stream: applocker_packaged_app_deployment
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: ab50226e897df9b1e647df3b8140f41ba224d6f93dbc4047e38a91f7269485eb
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+message_field:
+- event.original
+- message
+- json
+- o365audit
+reference:
+- reference/test-events-applocker-packaged-app-deployment-fqbn-variants.json-expected.json

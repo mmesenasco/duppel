@@ -1,0 +1,25 @@
+integration: windows
+description: Elastic pipeline test samples, package windows, data stream applocker_packaged_app_deployment,
+  file test-events-microsoft-windows-applocker-packaged-app-deployment.json.
+format: json
+files:
+- test-events-microsoft-windows-applocker-packaged-app-deployment.json
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/windows/data_stream/applocker_packaged_app_deployment/_dev/test/pipeline/test-events-microsoft-windows-applocker-packaged-app-deployment.json
+  package: windows
+  package_version: 3.13.1
+  data_stream: applocker_packaged_app_deployment
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: c0431ae5d6d4626e8a7fb944744348bce1713f09ea9cf153d79a730bf21ed6c1
+  license: Elastic-2.0
+  retrieved: '2026-11-30'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+message_field:
+- event.original
+- message
+- json
+- o365audit
+reference:
+- reference/test-events-microsoft-windows-applocker-packaged-app-deployment.json-expected.json

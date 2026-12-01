@@ -49,6 +49,7 @@ jobs:
           DUPPEL_FORBIDDEN: ${{ secrets.DUPPEL_FORBIDDEN }}
         run: |
           duppel import elastic --registered --update
+          duppel import ait-ads --registered
           duppel mock o365
           duppel corpus validate
           ruff format --check src tests

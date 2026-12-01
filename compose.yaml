@@ -32,7 +32,7 @@ services:
     command:
       - >-
         sleep 2 &&
-        for s in smoke fortigate-ips-and-noise fortigate-sslvpn-bruteforce canary-touch; do
+        for s in smoke fortigate-ips-and-noise fortigate-sslvpn-bruteforce canary-touch source-goes-quiet ait-ads-russellmitchell; do
           duppel run $$s --target /duppel/targets/compose-sink.yaml --runs /runs --speed 0 || exit 1;
         done
     volumes: [./runs:/runs]

@@ -8,8 +8,9 @@ exactly what it sent. Whatever system receives them can then be checked against 
 
 ## What it does
 - **Corpus.** Vendor-format samples with their provenance and licence, one set per source file
-  (`corpus/<integration>/<set>/`): 495 sets, about 9,000 records, from 40 integrations, checked every
-  week against their upstream sources. See [docs/corpus.md](docs/corpus.md) for the list.
+  (`corpus/<integration>/<set>/`): 641 sets, about 11,500 records, from 46 integrations, checked every
+  week against their upstream sources. Includes labelled Wazuh alerts from a public attack data set.
+  See [docs/corpus.md](docs/corpus.md) for the list and `duppel corpus stats` for the numbers.
 - **Scenarios.** Timelines of records sent to named endpoints, with ground-truth labels (malicious,
   benign, ATT&CK technique, synthetic or captured). See [docs/scenarios.md](docs/scenarios.md).
 - **Transports.** Syslog over UDP, TCP and TLS (RFC 3164 or RFC 5424 headers, newline or
@@ -19,6 +20,10 @@ exactly what it sent. Whatever system receives them can then be checked against 
 - **Real engines in containers.** Suricata reading pcaps produces genuine EVE JSON to replay.
 - **Manifest.** Every run writes `manifest.jsonl`, one line per message sent, with its labels: the
   contract with any receiver. See [docs/contract.md](docs/contract.md).
+- **Hard cases.** Sources that go quiet, floods, and malformed variants of real records (truncated,
+  oversized, control characters, confusable Unicode, deep nesting).
+- **Coverage.** A receiver that reports what it made of each message (`results.jsonl`) gets a
+  per-integration table from `duppel score`; `duppel scenario sweep` sends a whole integration.
 
 duppel never states how a receiver should react. Expectations belong to whoever tests a receiver,
 in their own repository, through the target file and hooks ([docs/connecting.md](docs/connecting.md)).

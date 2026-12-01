@@ -37,7 +37,8 @@ record.
 | [elastic/integrations](https://github.com/elastic/integrations) pipeline tests | `duppel import elastic --package <name>` | Elastic License 2.0 (some packages Apache-2.0, recorded per set) | Vendor-format samples plus Elastic's expected documents in `reference/`. Some are synthetic or from old firmware |
 | Lab captures | `duppel sanitize` first, then a hand-written `sample.yaml` with `source: lab` | CC0-1.0 or Apache-2.0 | Only after sanitising (below) |
 | Vendor documentation | copied examples, `source: vendor-docs` with the page URL | the vendor's terms | Short examples only |
-| Public datasets ([Splunk attack_data](https://github.com/splunk/attack_data), Apache-2.0; others) | importer to be written | per dataset | Office 365 Management Activity records, Windows, Sysmon |
+| [AIT Alert Data Set](https://doi.org/10.5281/zenodo.8263181) (Zenodo) | `duppel import ait-ads --scenario <name>` | CC BY 4.0 (attribution in NOTICE) | Wazuh alerts (with the Suricata alerts Wazuh read) from eight attacked testbeds, labelled by attack phase |
+| Other public datasets ([Splunk attack_data](https://github.com/splunk/attack_data), Apache-2.0; others) | importer to be written | per dataset | |
 
 Re-importing replaces the sets of a package; commit the result with the commit it came from.
 
@@ -53,6 +54,23 @@ Imported from elastic/integrations (`corpus/imports.yaml` lists package, version
 | Identity and SaaS | `o365`, `google_workspace`, `cisco_duo`, `jumpcloud`, `bitwarden`, `1password`, `cloudflare_logpush` |
 | Email security | `mimecast`, `proofpoint_tap`, `proofpoint_essentials`, `fortinet_fortimail` |
 | Backup and storage | `veeam`, `qnap_nas` |
+| Hypervisor | `vsphere` (ESXi and vCenter syslog; a few pre-parsed metric documents) |
+| Windows | `windows` (Security, Sysmon, PowerShell, AppLocker, Defender), `sysmon_linux` |
+| Fortinet management | `fortinet_fortimanager`, `fortinet_fortiproxy` |
+
+From the AIT Alert Data Set: `wazuh` (scenarios `russellmitchell` and `shaw`).
+
+### Labelled Wazuh alerts (AIT-ADS)
+The data set labels attack phases by time window, not alerts. `duppel import ait-ads` puts an alert in
+a phase set (`truth: malicious`, phase, ATT&CK technique and tactic) only when its rule (Wazuh rule id
+and description, so that Suricata signatures stay apart) fires at least ten times more often per hour
+inside the attack windows than outside them. Antivirus updates or mail logins that happen to fall in a
+window stay out. A phase that raised no such alert gets no set: offline password cracking and DNS
+exfiltration were invisible to Wazuh on these testbeds, which is itself ground truth. Alerts outside
+every window are kept as `background` (`truth: unknown`), a few per rule.
+
+Pre-parsed JSON documents with no original text (Windows event forwarding, Sysmon for Linux, vSphere
+metrics) are sent whole, as compact JSON, as an agent would ship them.
 
 Some packages are thin (a handful of records): check `duppel corpus list --integration <name>` before
 building a scenario on one.
@@ -63,6 +81,10 @@ building a scenario on one.
   removed). It modifies nothing and exits 1 on drift.
 - `duppel import elastic --registered --update` refreshes every registered package; then
   `duppel mock o365` regenerates the mock from the new records.
+- For AIT-ADS the check compares the archive's checksum with the one Zenodo serves;
+  `duppel import ait-ads --registered` re-imports every registered scenario.
+- `duppel corpus stats` lists, per integration, sets, records, size, sources, licences, retrieval
+  dates and declared product versions.
 - **Weekly:** the `Upstream samples` workflow runs the check every Monday. On drift it re-imports,
   regenerates the mocks, validates the corpus, runs the tests and the forbidden-term check, then
   opens or updates the pull request `chore/upstream-samples` with the report. A licence change or a

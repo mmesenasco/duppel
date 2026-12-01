@@ -48,7 +48,44 @@ Receivers that accept syslog only from listed senders need that address listed.
 | `error` | present only if sending failed |
 
 `run.json` in the same directory records the scenario, the endpoints used, start and end times,
-counts and hook exit codes. Labels are free-form; the conventions are in [scenarios.md](scenarios.md).
+counts, hook exit codes and `markers`. Labels are free-form; the conventions are in
+[scenarios.md](scenarios.md).
+
+### Markers
+A `silence` step sends nothing; `run.json` lists it under `markers`, so a receiver can check how it
+treated the quiet stretch:
+
+| Field | Meaning |
+|---|---|
+| `kind` | `silence` |
+| `endpoint`, `step` | which endpoint stays quiet, from which scenario step |
+| `planned_start_offset_s`, `planned_end_offset_s` | the stretch on the scenario timeline |
+| `start`, `end` | the same stretch in UTC, at the run's speed |
+| `labels` | from the step, e.g. `{condition: source-silent}` |
+
+The run does not end before the last silence does.
+
+## Results (optional)
+The `collect` hook may write `results.jsonl` in the run directory (`$DUPPEL_RUN_DIR`), one line per
+message the receiver can account for:
+
+```json
+{"n": 12, "outcome": "accepted"}
+{"n": 13, "outcome": "rejected", "detail": "unknown_format"}
+```
+
+| `outcome` | Meaning |
+|---|---|
+| `accepted` | understood and used |
+| `ignored` | understood, deliberately not used |
+| `rejected` | could not be read: parse error, refused, quarantined |
+| `missing` | no trace of it |
+
+`n` is the manifest position; `detail` is an optional short code. Messages with no line count as
+`unreported`. `duppel score <run dir>` turns the file into a table per integration, per corpus set
+(`--sets`) and per mutation; `--json` gives the same as JSON. `--fail-on rejected,unreported` exits
+4 when any message has one of those outcomes. duppel gives the outcomes no meaning beyond counting
+them.
 
 ## Hooks
 Shell commands from the target file. Environment: `DUPPEL_RUN_DIR`, `DUPPEL_MANIFEST`,
@@ -61,6 +98,6 @@ Shell commands from the target file. Environment: `DUPPEL_RUN_DIR`, `DUPPEL_MANI
 
 Hooks belong to the receiver and live in its repository.
 
-## Exit codes of `duppel run`
-`0` all sent and `collect` passed (or absent); `1` invalid input; `2` some messages could not be sent;
-`3` `collect` failed.
+## Exit codes
+`duppel run`: `0` all sent and `collect` passed (or absent); `1` invalid input; `2` some messages could
+not be sent; `3` `collect` failed. `duppel score`: `0`, or `4` when `--fail-on` matched.

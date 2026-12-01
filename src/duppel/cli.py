@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import json
 import os
 import sys
@@ -17,6 +18,7 @@ from .corpus import load_corpus, validate_corpus
 from .run import RunError, run
 from .sanitize import Sanitizer, find_forbidden
 from .scenario import ScenarioError, load_scenario, render
+from .score import ScoreError
 from .sink import Sink
 from .target import TargetError, load_target
 
@@ -83,24 +85,93 @@ def cmd_import_elastic(args: argparse.Namespace) -> int:
 
 
 def cmd_check_upstream(args: argparse.Namespace) -> int:
+    from .importers import aitads
     from .importers.elastic import check_upstream, checkout_commit, drift_markdown, ensure_checkout, registered_packages
 
     corpus = _corpus_dir(args)
     packages = registered_packages(corpus)
-    if not packages:
-        print("no registered packages", file=sys.stderr)
-        return 0
-    checkout = (
-        Path(args.checkout)
-        if args.checkout
-        else ensure_checkout(ROOT / ".upstream" / "elastic-integrations", packages, update=True)
-    )
-    drifts = check_upstream(checkout, corpus)
-    report = drift_markdown(drifts, checkout_commit(checkout))
+    parts: list[str] = []
+    drifted = False
+    if packages:
+        checkout = (
+            Path(args.checkout)
+            if args.checkout
+            else ensure_checkout(ROOT / ".upstream" / "elastic-integrations", packages, update=True)
+        )
+        drifts = check_upstream(checkout, corpus)
+        parts.append(drift_markdown(drifts, checkout_commit(checkout)))
+        drifted = any(d.any for d in drifts)
+    if not args.skip_records:
+        line = aitads.check_record(corpus)
+        if line:
+            parts.append("## Other sources\n\n" + line)
+            drifted = True
+    report = "\n\n".join(parts) or "no registered sources"
     if args.report:
         Path(args.report).write_text(report + "\n")
     print(report)
-    return 1 if any(d.any for d in drifts) else 0
+    return 1 if drifted else 0
+
+
+def cmd_import_ait_ads(args: argparse.Namespace) -> int:
+    from .importers import aitads
+
+    corpus = _corpus_dir(args)
+    if args.archive and args.labels:
+        archive, labels = Path(args.archive), Path(args.labels)
+    else:
+        archive, labels = aitads.fetch(ROOT / ".upstream" / "ait-ads")
+    scenarios = list(args.scenario or [])
+    if args.registered:
+        registered = aitads.load_registry(corpus).get(aitads.SOURCE, {}).get("scenarios", [])
+        scenarios = sorted(set(scenarios) | {s["scenario"] for s in registered})
+    if not scenarios:
+        print("error: name at least one --scenario, or use --registered", file=sys.stderr)
+        return 1
+    for name in scenarios:
+        for ref in aitads.import_scenario(archive, labels, corpus, name, per_phase=args.per_phase, per_rule=args.per_rule):
+            print(ref)
+    return 0
+
+
+def cmd_corpus_stats(args: argparse.Namespace) -> int:
+    from .stats import corpus_stats, stats_markdown
+
+    stats = corpus_stats(load_corpus(_corpus_dir(args)))
+    print(json.dumps([s.as_dict() for s in stats], indent=2) if args.json else stats_markdown(stats))
+    return 0
+
+
+def cmd_score(args: argparse.Namespace) -> int:
+    from .score import OUTCOMES, score_markdown, score_run
+
+    result = score_run(Path(args.run_dir), Path(args.results) if args.results else None)
+    print(json.dumps(result.as_dict(), indent=2) if args.json else score_markdown(result, sets=args.sets))
+    fail_on = [o for o in (args.fail_on or "").split(",") if o]
+    unknown = [o for o in fail_on if o not in OUTCOMES]
+    if unknown:
+        print(f"error: unknown outcome {', '.join(unknown)}", file=sys.stderr)
+        return 1
+    return 4 if any(result.total.counts.get(o, 0) for o in fail_on) else 0
+
+
+def cmd_scenario_sweep(args: argparse.Namespace) -> int:
+    corpus = load_corpus(_corpus_dir(args))
+    refs = sorted(r for r in corpus if fnmatch.fnmatchcase(r, args.pattern))
+    if not refs:
+        print(f"error: no corpus set matches {args.pattern}", file=sys.stderr)
+        return 1
+    name = args.name or "sweep-" + args.pattern.split("/")[0].replace("*", "all")
+    step: dict[str, object] = {"at": "0s", "to": args.to, "sample": args.pattern, "every": args.every}
+    if args.mutate:
+        step["mutate"] = args.mutate.split(",")
+    scenario = {
+        "name": name,
+        "description": f"Every record of {len(refs)} corpus sets matching {args.pattern}, for coverage runs.",
+        "steps": [step],
+    }
+    print(yaml.safe_dump(scenario, sort_keys=False), end="")
+    return 0
 
 
 def cmd_sanitize(args: argparse.Namespace) -> int:
@@ -195,8 +266,13 @@ def build_parser() -> argparse.ArgumentParser:
     x = c.add_parser("validate")
     x.add_argument("--corpus")
     x.set_defaults(func=cmd_corpus_validate)
+    x = c.add_parser("stats", help="sets, records, sources and licences per integration")
+    x.add_argument("--json", action="store_true")
+    x.add_argument("--corpus")
+    x.set_defaults(func=cmd_corpus_stats)
     x = c.add_parser("check-upstream", help="compare imported sets with the current upstream (exit 1 on drift)")
     x.add_argument("--checkout", help="up-to-date checkout of elastic/integrations")
+    x.add_argument("--skip-records", action="store_true", help="do not query data set records (Zenodo)")
     x.add_argument("--report", help="also write the Markdown report to this file")
     x.add_argument("--corpus")
     x.set_defaults(func=cmd_check_upstream)
@@ -216,6 +292,15 @@ def build_parser() -> argparse.ArgumentParser:
     x.add_argument("--no-reference", action="store_true", help="do not copy the expected documents")
     x.add_argument("--corpus")
     x.set_defaults(func=cmd_import_elastic)
+    x = i.add_parser("ait-ads", help="labelled Wazuh alerts from the AIT Alert Data Set (Zenodo, CC BY 4.0)")
+    x.add_argument("--scenario", action="append", help="testbed scenario, e.g. russellmitchell; repeat for several")
+    x.add_argument("--registered", action="store_true", help="also every scenario in corpus/imports.yaml")
+    x.add_argument("--per-phase", type=int, default=300, help="at most this many alerts per attack phase")
+    x.add_argument("--per-rule", type=int, default=3, help="background alerts kept per Wazuh rule")
+    x.add_argument("--archive", help="local ait_ads.zip (with --labels: no download)")
+    x.add_argument("--labels", help="local labels.csv")
+    x.add_argument("--corpus")
+    x.set_defaults(func=cmd_import_ait_ads)
 
     x = sub.add_parser("sanitize", help="make a capture safe to publish")
     x.add_argument("input")
@@ -233,6 +318,14 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("scenario", help="scenarios").add_subparsers(dest="sub", required=True)
     s.add_parser("list").set_defaults(func=cmd_scenario_list)
+    x = s.add_parser("sweep", help="print a scenario that sends every record of the matching sets")
+    x.add_argument("pattern", help="corpus set glob, e.g. 'fortinet_fortigate/*'")
+    x.add_argument("--to", required=True, help="endpoint name")
+    x.add_argument("--every", default="10ms", help="spacing between records")
+    x.add_argument("--mutate", help="comma-separated mutations, e.g. truncate,control")
+    x.add_argument("--name")
+    x.add_argument("--corpus")
+    x.set_defaults(func=cmd_scenario_sweep)
     x = s.add_parser("render", help="print the messages a scenario would send")
     x.add_argument("scenario")
     x.add_argument("--corpus")
@@ -246,6 +339,14 @@ def build_parser() -> argparse.ArgumentParser:
     x.add_argument("--dry-run", action="store_true")
     x.add_argument("--corpus")
     x.set_defaults(func=cmd_run)
+
+    x = sub.add_parser("score", help="coverage of a run from the receiver's results.jsonl (exit 4 on --fail-on)")
+    x.add_argument("run_dir")
+    x.add_argument("--results", help="results file (default <run_dir>/results.jsonl)")
+    x.add_argument("--sets", action="store_true", help="also one row per corpus set")
+    x.add_argument("--json", action="store_true")
+    x.add_argument("--fail-on", help="comma-separated outcomes that fail the command, e.g. rejected,unreported")
+    x.set_defaults(func=cmd_score)
 
     x = sub.add_parser("sink", help="neutral receiver that records everything")
     x.add_argument("--out", default="sink.jsonl")
@@ -269,7 +370,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         return int(args.func(args))
-    except (ScenarioError, TargetError, RunError, KeyError, FileNotFoundError) as exc:
+    except (ScenarioError, TargetError, RunError, ScoreError, KeyError, FileNotFoundError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
 

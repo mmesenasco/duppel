@@ -18,6 +18,7 @@ given. Licence: per package ``LICENSE.txt`` when present, otherwise the reposito
 from __future__ import annotations
 
 import hashlib
+import json
 import shutil
 import subprocess
 from dataclasses import dataclass, field
@@ -139,6 +140,16 @@ def _has_records(corpus: Path, ref: str) -> bool:
         return False
 
 
+def _has_documents(sample: Path) -> bool:
+    """True when a JSON test file holds a non-empty list of objects."""
+    try:
+        doc = json.loads(sample.read_text(encoding="utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        return False
+    items = doc.get("events", []) if isinstance(doc, dict) else doc
+    return isinstance(items, list) and bool(items) and all(isinstance(i, dict) for i in items)
+
+
 def import_packages(
     checkout: Path,
     packages: list[str],
@@ -214,6 +225,12 @@ def import_packages(
             (set_dir / "sample.yaml").write_text(yaml.safe_dump(meta, sort_keys=False, allow_unicode=True))
 
             ref = f"{integration}/{set_dir.name}"
+            if is_json and not _has_records(corpus, ref) and _has_documents(sample):
+                # pre-parsed documents with no original text (Windows event forwarding, Sysmon):
+                # the whole document is the record, as an agent would ship it
+                del meta["message_field"]
+                meta["provenance"]["notes"] += " Pre-parsed documents with no original text: each is sent as compact JSON."
+                (set_dir / "sample.yaml").write_text(yaml.safe_dump(meta, sort_keys=False, allow_unicode=True))
             if not _has_records(corpus, ref):
                 shutil.rmtree(set_dir)
                 report.skipped.append(f"{pkg}/{stream}/{name}: no records in a known shape")

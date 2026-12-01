@@ -8,11 +8,16 @@ traffic, the mocks and the manifest; the receiver provides a target file, hooks 
 <receiver repo>/range/
   target.yaml        endpoints of the receiver, with ${VARS} for addresses and tokens
   provision.sh       creates sources and tokens through the receiver's API, exports them
-  collect.sh         reads the receiver's results, compares them with $DUPPEL_MANIFEST
+  collect.sh         reads the receiver's results, compares them with $DUPPEL_MANIFEST,
+                     optionally writes $DUPPEL_RUN_DIR/results.jsonl for `duppel score`
   expectations/      per scenario: what the receiver must produce for those labels
   compose.yaml       the receiver plus duppel (image or checkout), on the duppel-range network
 ```
 Pin duppel by tag or commit: a scenario change is then an explicit update on the receiver's side.
+
+Read the corpus from that pinned checkout at test time rather than copying sets into the receiver's
+repository: each set keeps its own licence (Elastic License 2.0, CC BY 4.0, …), which the receiver's
+own licence may not accommodate.
 
 ## Three ways to use it
 1. **Parser tests in the receiver's own test suite.** Read the corpus directly (files plus
