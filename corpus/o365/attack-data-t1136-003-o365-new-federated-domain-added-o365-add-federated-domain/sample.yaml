@@ -1,0 +1,23 @@
+integration: o365
+description: Office 365 audit records recorded during the attack_data test o365_new_federated_domain_added,
+  2021-01-26.
+format: lines
+files:
+- audit.json
+labels:
+  truth: unknown
+  kind: cloud-audit
+  simulation: T1136.003
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1136.003/o365_new_federated_domain_added
+  file: /datasets/attack_techniques/T1136.003/o365_new_federated_domain_added/o365_add_federated_domain.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 869657dfd6c84e3760c6e95d3c81a3160c3127143a76999835398abc6be9c820
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2021-01-26'
+  environment: attack_range
+  author: Rod Soto
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

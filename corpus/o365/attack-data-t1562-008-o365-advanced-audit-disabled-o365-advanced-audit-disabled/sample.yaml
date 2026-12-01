@@ -1,0 +1,23 @@
+integration: o365
+description: Office 365 audit records recorded during the attack_data test o365_advanced_audit_disabled,
+  2023-09-19.
+format: lines
+files:
+- audit.json
+labels:
+  truth: unknown
+  kind: cloud-audit
+  simulation: T1562.008
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1562.008/o365_advanced_audit_disabled
+  file: /datasets/attack_techniques/T1562.008/o365_advanced_audit_disabled/o365_advanced_audit_disabled.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 351ae63e42a4533080f2411bcbf345b2439f933fd1800e31996f06a3f6efb50c
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2023-09-19'
+  environment: attack_range
+  author: Mauricio Velazco, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

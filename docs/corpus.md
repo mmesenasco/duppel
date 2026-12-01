@@ -39,7 +39,9 @@ record.
 | Lab captures | `duppel sanitize` first, then a hand-written `sample.yaml` with `source: lab` | CC0-1.0 or Apache-2.0 | Only after sanitising (below) |
 | Vendor documentation | copied examples, `source: vendor-docs` with the page URL | the vendor's terms | Short examples only |
 | [AIT Alert Data Set](https://doi.org/10.5281/zenodo.8263181) (Zenodo) | `duppel import ait-ads --scenario <name>` | CC BY 4.0 (attribution in NOTICE) | Wazuh alerts (with the Suricata alerts Wazuh read) from eight attacked testbeds, labelled by attack phase |
-| [splunk/attack_data](https://github.com/splunk/attack_data) | `duppel import attack-data [--since 2025-01-01]` | Apache-2.0 | Windows Security, Sysmon, PowerShell and System events as XML, one per line, from recent attack simulations |
+| [splunk/attack_data](https://github.com/splunk/attack_data) | `duppel import attack-data [--since 2025-01-01]` | Apache-2.0 | Windows Security, Sysmon, PowerShell and System events as XML, one per line, from recent attack simulations; Office 365 Management Activity records from Splunk's test tenant (2020–2025) |
+| [panther-labs/panther-analysis](https://github.com/panther-labs/panther-analysis) | `duppel import panther [--log-type-prefix Microsoft365.Audit]` | Apache-2.0 | Test events of detection rules, written by hand: real structure, invented values (`synthetic: true`) |
+| A test Office 365 tenant you control | `duppel capture o365`, `duppel import o365-capture` ([o365-tenant.md](o365-tenant.md)) | duppel's own capture | Current audit records for the actions you choose, labelled by step |
 | Generated industrial traffic (`scripts/ot_traffic.py`), read by Suricata and Zeek | the `OT samples` workflow, or `duppel import labelled <dir>` | Apache-2.0 (duppel's own output) | Modbus/TCP and EtherNet/IP between an HMI, an engineering station and an unknown host, labelled per record |
 | Windows Server events recorded on a GitHub-hosted runner (`scripts/windows_activity.ps1`) | the `Windows samples` workflow, or `duppel import windows-runner <dir>` | Apache-2.0 (duppel's own output) | Security, System, Sysmon and PowerShell events of the runner image's Windows Server build |
 | Engine output: Suricata and Zeek over [OISF/suricata-verify](https://github.com/OISF/suricata-verify) captures | `scripts/generate-engines.sh` (Docker), then `duppel import engines <dir>`; or the `Engine samples` workflow | captures MIT; alert messages from ET Open rules | Genuine output of the current engine versions; the captures are never committed |
@@ -71,6 +73,23 @@ event logs in XML form from tests dated on or after `--since`, newest first, one
 and channel (at most 60), and downloads them from Git LFS (files over 3 MB are skipped). Each set
 keeps at most 200 events. A lab host logs its own background during a simulation, so sets carry
 `truth: unknown` and the simulated technique as `simulation`, not as a verdict on each event.
+
+### Office 365
+Four sources feed `corpus/o365/`, and through it the Management Activity API mock:
+- Elastic's pipeline tests (`elastic-*`): many record types, few records each.
+- splunk/attack_data (`attack-data-*`): real records from Splunk's test tenant, one set per attack
+  simulation (inbox rules, forwarding, consent grants, MFA changes, eDiscovery…), labelled
+  `truth: unknown` with the technique as `simulation`. Splunk search exports and Graph records in the
+  same data set are left out: they are not Management Activity records.
+- panther-analysis (`panther-*`): hand-written test events, `synthetic: true`. Tests written in
+  Panther's normalised form (lower-case field names) are left out. The mock serves no synthetic set.
+- your own tenant (`tenant-*`): see [o365-tenant.md](o365-tenant.md).
+
+Microsoft lists every audit record type in the schema's `AuditLogRecordType` table and adds rows as
+services add audit events (Copilot, AI agents…). `corpus/o365-record-types.yaml` keeps the list as
+last reviewed; `duppel vendors o365-schema` (and the weekly vendor check) reports types added or
+removed since then and how many of them the corpus holds. After a review,
+`duppel vendors o365-schema --write-snapshot` saves the current list.
 
 ### Industrial traffic (generated)
 Industrial protocols have one message format for every vendor (Modbus: unit id, function code,

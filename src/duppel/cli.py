@@ -14,6 +14,7 @@ from pathlib import Path
 import yaml
 
 from . import __version__
+from .capture_o365 import CaptureError
 from .corpus import load_corpus, validate_corpus
 from .run import RunError, run
 from .sanitize import Sanitizer, find_forbidden
@@ -175,6 +176,49 @@ def cmd_import_windows_runner(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_capture_o365(args: argparse.Namespace) -> int:
+    from .capture_o365 import pull
+
+    counts = pull(Path(args.dir), hours=args.hours)
+    for content_type, n in counts.items():
+        print(f"{content_type}: {n}")
+    print(f"raw records in {args.dir}/raw: real names inside, never commit them", file=sys.stderr)
+    return 0
+
+
+def cmd_capture_o365_mark(args: argparse.Namespace) -> int:
+    from .capture_o365 import mark
+
+    labels = {k: v for k, v in (("simulation", args.technique), ("tactic", args.tactic), ("truth", args.truth)) if v}
+    entry = mark(Path(args.dir), args.step, labels)
+    print(f"{entry['start']}  {args.step}")
+    return 0
+
+
+def cmd_import_o365_capture(args: argparse.Namespace) -> int:
+    from .capture_o365 import import_capture
+
+    corpus = _corpus_dir(args)
+    rules = Path(args.rules) if args.rules else ROOT / "sanitize.local.yaml"
+    for ref in import_capture(Path(args.dir), corpus, rules=rules, domains=args.domain, per_set=args.per_set):
+        print(ref)
+    print(f"read {args.dir}/review.txt and the new sets before committing them", file=sys.stderr)
+    return 0
+
+
+def cmd_import_panther(args: argparse.Namespace) -> int:
+    from .importers import panther
+
+    corpus = _corpus_dir(args)
+    checkout = Path(args.checkout) if args.checkout else panther.ensure_checkout(ROOT / ".upstream" / "panther-analysis")
+    require = args.require or (["CreationTime", "Operation"] if args.log_type_prefix.startswith("Microsoft365.Audit") else [])
+    for ref in panther.import_panther(
+        checkout, corpus, prefix=args.log_type_prefix, integration=args.integration, require=require
+    ):
+        print(ref)
+    return 0
+
+
 def cmd_import_attack_data(args: argparse.Namespace) -> int:
     from .importers import attackdata
     from .vendors import apply_versions
@@ -182,7 +226,7 @@ def cmd_import_attack_data(args: argparse.Namespace) -> int:
     corpus = _corpus_dir(args)
     checkout = Path(args.checkout) if args.checkout else attackdata.ensure_checkout(ROOT / ".upstream" / "attack_data")
     written, skipped = attackdata.import_attack_data(
-        checkout, corpus, since=args.since, max_sets=args.max_sets, per_set=args.per_set
+        checkout, corpus, since=args.since, o365_since=args.o365_since, max_sets=args.max_sets, per_set=args.per_set
     )
     for ref in written:
         print(ref)
@@ -227,11 +271,43 @@ def cmd_vendors_check(args: argparse.Namespace) -> int:
         fortios = next((s for s in statuses if s.product.schema == "fortios"), None)
         if fortios and fortios.latest and fortios.newest_covered and fortios.behind:
             parts.append(_fortios_schema_report(corpus, fortios.newest_covered, fortios.latest.cycle))
+    o365_changed = False
+    if args.o365_schema:
+        try:
+            o365_report, o365_changed = _o365_schema(corpus)
+        except Exception as exc:  # noqa: BLE001 (an unreachable page is reported, never read as unchanged)
+            o365_report = f"## Office 365 audit record types\n\nUnreachable: {type(exc).__name__}: {exc}"[:400]
+        parts.append(o365_report)
     report = "\n\n".join(parts)
     if args.report:
         Path(args.report).write_text(report + "\n")
     print(report)
-    return 1 if any(s.new_release for s in statuses) else 0
+    return 1 if any(s.new_release for s in statuses) or o365_changed else 0
+
+
+def _o365_schema(corpus: Path) -> tuple[str, bool]:
+    from . import o365_schema
+
+    status = o365_schema.check(corpus, load_corpus(corpus).values())
+    return o365_schema.markdown(status), status.changed
+
+
+def cmd_vendors_o365_schema(args: argparse.Namespace) -> int:
+    from datetime import UTC, datetime
+
+    from . import o365_schema
+
+    corpus = _corpus_dir(args)
+    if args.write_snapshot:
+        types = o365_schema.parse_record_types(o365_schema.http_text(o365_schema.URL))
+        o365_schema.write_snapshot(corpus, types, datetime.now(UTC).date().isoformat())
+        print(f"snapshot written: {len(types)} record types")
+        return 0
+    report, changed = _o365_schema(corpus)
+    if args.report:
+        Path(args.report).write_text(report + "\n")
+    print(report)
+    return 1 if changed else 0
 
 
 def cmd_vendors_fortios_schema(args: argparse.Namespace) -> int:
@@ -353,7 +429,12 @@ def cmd_mock_o365(args: argparse.Namespace) -> int:
     from .mocks import o365
 
     corpus = load_corpus(_corpus_dir(args))
-    sets = [corpus[ref] for ref in args.set] if args.set else [s for s in corpus.values() if s.integration == "o365"]
+    # real records only: synthetic sets show a format, not what a tenant serves
+    sets = (
+        [corpus[ref] for ref in args.set]
+        if args.set
+        else [s for s in corpus.values() if s.integration == "o365" and not s.labels.get("synthetic")]
+    )
     config = o365.build_config(sets, tenant=args.tenant)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(yaml.safe_dump(config, sort_keys=False, allow_unicode=True, width=1_000_000))
@@ -421,9 +502,28 @@ def build_parser() -> argparse.ArgumentParser:
     x.add_argument("--redact-env", action="append", help="environment variable whose value is replaced with 'redacted'")
     x.add_argument("--corpus")
     x.set_defaults(func=cmd_import_windows_runner)
+    x = i.add_parser("o365-capture", help="sanitise a tenant capture (duppel capture o365) into corpus sets")
+    x.add_argument("dir")
+    x.add_argument("--rules", help="sanitizer rules (default sanitize.local.yaml)")
+    x.add_argument("--domain", action="append", help="custom tenant domain to replace (the onmicrosoft.com one is automatic)")
+    x.add_argument("--per-set", type=int, default=500)
+    x.add_argument("--corpus")
+    x.set_defaults(func=cmd_import_o365_capture)
+    x = i.add_parser("panther", help="test events of panther-analysis rules (Apache-2.0), labelled synthetic")
+    x.add_argument("--log-type-prefix", default="Microsoft365.Audit", help="rules whose LogTypes start with this")
+    x.add_argument("--integration", default="o365", help="corpus integration to write into")
+    x.add_argument(
+        "--require",
+        action="append",
+        help="field every kept event must have, exact case (default for Office 365: CreationTime, Operation)",
+    )
+    x.add_argument("--checkout", help="checkout of panther-labs/panther-analysis with the rule YAML files")
+    x.add_argument("--corpus")
+    x.set_defaults(func=cmd_import_panther)
     x = i.add_parser("attack-data", help="recent Windows XML event logs from splunk/attack_data (Apache-2.0)")
     x.add_argument("--checkout", help="tree-only checkout of splunk/attack_data with the YAML files")
-    x.add_argument("--since", default="2025-01-01", help="tests dated on or after this day")
+    x.add_argument("--since", default="2025-01-01", help="Windows: tests dated on or after this day")
+    x.add_argument("--o365-since", default="2020-01-01", help="Office 365: tests dated on or after this day")
     x.add_argument("--max-sets", type=int, default=60)
     x.add_argument("--per-set", type=int, default=200)
     x.add_argument("--corpus")
@@ -479,15 +579,36 @@ def build_parser() -> argparse.ArgumentParser:
     v = sub.add_parser("vendors", help="vendor releases against the corpus").add_subparsers(dest="vendors_cmd", required=True)
     x = v.add_parser("check", help="newest covered version vs newest release cycle (exit 1 on a new release)")
     x.add_argument("--fortios-schema", action="store_true", help="also compare FortiOS log fields when the corpus is behind")
+    x.add_argument("--o365-schema", action="store_true", help="also compare Office 365 audit record types with the snapshot")
     x.add_argument("--report", help="also write the Markdown report to this file")
     x.add_argument("--corpus")
     x.set_defaults(func=cmd_vendors_check)
+    x = v.add_parser("o365-schema", help="Office 365 audit record types: Microsoft's list vs snapshot and corpus")
+    x.add_argument("--write-snapshot", action="store_true", help="save Microsoft's current list as reviewed")
+    x.add_argument("--report")
+    x.add_argument("--corpus")
+    x.set_defaults(func=cmd_vendors_o365_schema)
     x = v.add_parser("fortios-schema", help="FortiOS log fields of the corpus logids, documented in two versions")
     x.add_argument("--baseline", required=True, help="e.g. 7.4 or 7.4.0")
     x.add_argument("--target", required=True, help="e.g. 8.0")
     x.add_argument("--report")
     x.add_argument("--corpus")
     x.set_defaults(func=cmd_vendors_fortios_schema)
+
+    cap = sub.add_parser("capture", help="pull records from a test system you control").add_subparsers(
+        dest="capture_cmd", required=True
+    )
+    x = cap.add_parser("o365", help="Office 365 Management Activity API records of the last hours (credentials from env)")
+    x.add_argument("dir", help="output directory, outside the repository or under .upstream/")
+    x.add_argument("--hours", type=int, default=24, help="how far back, at most 168")
+    x.set_defaults(func=cmd_capture_o365)
+    x = cap.add_parser("o365-mark", help="note the start of an action in the tenant, to label its records")
+    x.add_argument("dir")
+    x.add_argument("step", help="short name, e.g. inbox-forward-rule")
+    x.add_argument("--technique", help="ATT&CK technique, e.g. T1114.003")
+    x.add_argument("--tactic")
+    x.add_argument("--truth", choices=["malicious", "suspicious", "benign", "unknown"])
+    x.set_defaults(func=cmd_capture_o365_mark)
 
     x = sub.add_parser("score", help="coverage of a run from the receiver's results.jsonl (exit 4 on --fail-on)")
     x.add_argument("run_dir")
@@ -519,7 +640,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         return int(args.func(args))
-    except (ScenarioError, TargetError, RunError, ScoreError, VendorError, KeyError, FileNotFoundError) as exc:
+    except (ScenarioError, TargetError, RunError, ScoreError, VendorError, CaptureError, KeyError, FileNotFoundError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
 

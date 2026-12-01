@@ -1,0 +1,23 @@
+integration: o365
+description: Office 365 audit records recorded during the attack_data test o365_sus_file_activity,
+  2025-01-28.
+format: lines
+files:
+- audit.json
+labels:
+  truth: unknown
+  kind: cloud-audit
+  simulation: T1567
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1567/o365_sus_file_activity
+  file: /datasets/attack_techniques/T1567/o365_sus_file_activity/o365_sus_file_activity.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 84cadf859c9cb840d348faa598b81f8a664e0061c5854f727ff10f1540c5b4f2
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2025-01-28'
+  environment: attack_range
+  author: Steven Dick
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

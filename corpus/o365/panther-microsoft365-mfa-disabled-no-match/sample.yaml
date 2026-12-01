@@ -1,0 +1,20 @@
+integration: o365
+description: 'Test events of the Panther rule Microsoft365.MFA.Disabled (Microsoft365
+  MFA Disabled) that the rule should not match. Written by hand: real structure, invented
+  values.'
+format: lines
+files:
+- events.json
+labels:
+  truth: benign
+  kind: cloud-audit
+  synthetic: true
+provenance:
+  source: panther-labs/panther-analysis
+  url: https://github.com/panther-labs/panther-analysis/blob/3556cec1e6c81fabdf3c14cd036ab5c71fda82cb/rules/microsoft_rules/microsoft365_mfa_disabled.yml
+  commit: 3556cec1e6c81fabdf3c14cd036ab5c71fda82cb
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  log_types:
+  - Microsoft365.Audit.AzureActiveDirectory
+  notes: Panther enrichment fields (p_*) removed.

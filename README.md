@@ -27,6 +27,8 @@ exactly what it sent. Whatever system receives them can then be checked against 
 - **Vendor releases.** Every set declares the product version it represents where its source tells;
   a weekly check compares that with the vendors' newest release cycles and, for FortiOS, with the
   log fields Fortinet documents for the newest version.
+- **Your own captures.** `duppel capture o365` pulls audit records from a test tenant you control,
+  `duppel import o365-capture` sanitises and labels them ([docs/o365-tenant.md](docs/o365-tenant.md)).
 - **Coverage.** A receiver that reports what it made of each message (`results.jsonl`) gets a
   per-integration table from `duppel score`; `duppel scenario sweep` sends a whole integration.
 
