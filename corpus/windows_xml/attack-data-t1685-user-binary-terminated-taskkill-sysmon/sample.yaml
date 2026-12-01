@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows sysmon events (XML) recorded during the attack_data test user_binary_terminated_taskkill,
+  2026-10-19.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: sysmon
+  simulation: T1685
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1685/user_binary_terminated_taskkill
+  file: /datasets/attack_techniques/T1685/user_binary_terminated_taskkill/user_binary_terminated_taskkill.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: b21771f75598a2ef37eaf0ad823bf9a789013febefbea561bfc7f14abd69d104
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-10-19'
+  environment: attack_range
+  author: Onur Mustafa Erdogan
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

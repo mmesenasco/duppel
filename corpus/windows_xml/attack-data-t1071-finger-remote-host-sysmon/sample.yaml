@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows sysmon events (XML) recorded during the attack_data test finger_remote_host,
+  2026-09-16.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: sysmon
+  simulation: T1071
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1071/finger_remote_host
+  file: /datasets/attack_techniques/T1071/finger_remote_host/finger_remote_host.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 87748425b33f587badd8c1e10305ca32ad843b9e59063beb18037c6ef3bec4f3
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-09-16'
+  environment: attack_range
+  author: Onur Mustafa Erdogan, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows sysmon events (XML) recorded during the attack_data test windows_native_messaging_registry,
+  2026-11-16.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: sysmon
+  simulation: T1176.001
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1176.001/windows_native_messaging_registry
+  file: /datasets/attack_techniques/T1176.001/windows_native_messaging_registry/windows_native_messaging_registry.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 4d5113cf64b4023c5a4c5714b383b0b697ff572a9d5cb7a789b47ec33c2b91e7
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-11-16'
+  environment: attack_range
+  author: Onur Mustafa Erdogan, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

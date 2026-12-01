@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows sysmon events (XML) recorded during the attack_data test windows_email_files_outside_email_dir,
+  2026-07-01.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: sysmon
+  simulation: T1114.001
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1114.001/windows_email_files_outside_email_dir
+  file: /datasets/attack_techniques/T1114.001/windows_email_files_outside_email_dir/sysmon.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 621fefb35d002eeab9143d4aab0207ddb0908fb71be99be9d18b382659b19271
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-07-01'
+  environment: custom
+  author: Nasreddine Bencherchali
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

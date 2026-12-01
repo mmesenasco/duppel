@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows powershell events (XML) recorded during the attack_data test
+  windows_powershell_commands_from_dns_txt, 2026-07-22.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: powershell
+  simulation: T1071.004
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1071.004/windows_powershell_commands_from_dns_txt
+  file: /datasets/attack_techniques/T1071.004/windows_powershell_commands_from_dns_txt/snapattack_windows.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: fe06dd683cbce9ef0b6b7d9d3c3fd6f6cbd2b7918d9364226e889a51d41f6af9
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-07-22'
+  environment: attack_range
+  author: Raven Tait, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

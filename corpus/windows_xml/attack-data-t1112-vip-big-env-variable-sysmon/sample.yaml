@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows sysmon events (XML) recorded during the attack_data test vip_big_env_variable,
+  2026-04-16.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: sysmon
+  simulation: T1112
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1112/vip_big_env_variable
+  file: /datasets/attack_techniques/T1112/vip_big_env_variable/vip_INTERNAL_DB_CACHE.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: b7b7a92f504ec7af15951bb2de90ed91f35499909331de3f70a8bfd7ea6d12cf
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-04-16'
+  environment: attack_range
+  author: Teoderick Contreras, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

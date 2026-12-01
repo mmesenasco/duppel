@@ -1,0 +1,82 @@
+name: Engine samples
+
+# Runs the current Suricata and Zeek over test captures of OISF/suricata-verify and imports their
+# output into the corpus (corpus/suricata/engine-*, corpus/zeek/engine-*). Manual: run it when the
+# weekly vendor check reports a new Suricata or Zeek release. On a pull request that changes the
+# generator it runs too, and only uploads the result as an artifact.
+#
+# Needs: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
+
+on:
+  workflow_dispatch:
+    inputs:
+      per_type:
+        description: "At most this many records per event type or log"
+        default: "200"
+  pull_request:
+    paths:
+      - scripts/generate-engines.sh
+      - src/duppel/importers/engines.py
+      - .github/workflows/engines.yml
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: engine-samples-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -e ".[dev]"
+
+      - name: Fetch the captures
+        run: git clone --depth 1 https://github.com/OISF/suricata-verify.git .upstream/suricata-verify
+
+      - name: Run Suricata and Zeek
+        run: scripts/generate-engines.sh .upstream/suricata-verify .upstream/engines
+
+      - name: Import, validate and test
+        env:
+          DUPPEL_FORBIDDEN: ${{ secrets.DUPPEL_FORBIDDEN }}
+        run: |
+          duppel import engines .upstream/engines --per-type "${{ inputs.per_type || '200' }}"
+          duppel corpus versions --write
+          duppel corpus validate
+          ruff format --check src tests
+          ruff check src tests
+          pytest -q
+          if [ -n "$DUPPEL_FORBIDDEN" ]; then duppel check-forbidden --require; fi
+          duppel corpus stats | grep -E '^\| (suricata|zeek) ' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the generated sets
+        uses: actions/upload-artifact@v4
+        with:
+          name: engine-samples
+          path: |
+            corpus/suricata/engine-*
+            corpus/zeek/engine-*
+            corpus/imports.yaml
+
+      - name: Open or update the pull request
+        if: github.event_name == 'workflow_dispatch'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/engine-samples
+          add-paths: corpus
+          commit-message: "chore: regenerate Suricata and Zeek samples"
+          title: "Regenerate Suricata and Zeek samples"
+          body: |
+            Suricata and Zeek output regenerated from OISF/suricata-verify captures by the
+            `Engine samples` workflow (run ${{ github.run_id }}). Versions and input commit are in
+            `corpus/imports.yaml` under `generated/engines`.
+          labels: upstream

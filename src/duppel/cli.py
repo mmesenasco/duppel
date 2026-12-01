@@ -141,6 +141,34 @@ def cmd_import_ait_ads(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_import_engines(args: argparse.Namespace) -> int:
+    from .importers.engines import import_engines
+    from .vendors import apply_versions
+
+    corpus = _corpus_dir(args)
+    for ref in import_engines(Path(args.output), corpus, per_type=args.per_type):
+        print(ref)
+    apply_versions(corpus)
+    return 0
+
+
+def cmd_import_attack_data(args: argparse.Namespace) -> int:
+    from .importers import attackdata
+    from .vendors import apply_versions
+
+    corpus = _corpus_dir(args)
+    checkout = Path(args.checkout) if args.checkout else attackdata.ensure_checkout(ROOT / ".upstream" / "attack_data")
+    written, skipped = attackdata.import_attack_data(
+        checkout, corpus, since=args.since, max_sets=args.max_sets, per_set=args.per_set
+    )
+    for ref in written:
+        print(ref)
+    for item in skipped:
+        print(f"skipped: {item}", file=sys.stderr)
+    apply_versions(corpus)
+    return 0
+
+
 def cmd_corpus_versions(args: argparse.Namespace) -> int:
     from .vendors import apply_versions, load_vendors
 
@@ -353,6 +381,18 @@ def build_parser() -> argparse.ArgumentParser:
     x.add_argument("--no-reference", action="store_true", help="do not copy the expected documents")
     x.add_argument("--corpus")
     x.set_defaults(func=cmd_import_elastic)
+    x = i.add_parser("engines", help="Suricata and Zeek output from scripts/generate-engines.sh")
+    x.add_argument("output", help="the script's output directory")
+    x.add_argument("--per-type", type=int, default=200, help="at most this many records per event type or log")
+    x.add_argument("--corpus")
+    x.set_defaults(func=cmd_import_engines)
+    x = i.add_parser("attack-data", help="recent Windows XML event logs from splunk/attack_data (Apache-2.0)")
+    x.add_argument("--checkout", help="tree-only checkout of splunk/attack_data with the YAML files")
+    x.add_argument("--since", default="2025-01-01", help="tests dated on or after this day")
+    x.add_argument("--max-sets", type=int, default=60)
+    x.add_argument("--per-set", type=int, default=200)
+    x.add_argument("--corpus")
+    x.set_defaults(func=cmd_import_attack_data)
     x = i.add_parser("ait-ads", help="labelled Wazuh alerts from the AIT Alert Data Set (Zenodo, CC BY 4.0)")
     x.add_argument("--scenario", action="append", help="testbed scenario, e.g. russellmitchell; repeat for several")
     x.add_argument("--registered", action="store_true", help="also every scenario in corpus/imports.yaml")

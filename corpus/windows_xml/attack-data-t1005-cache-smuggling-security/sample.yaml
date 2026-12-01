@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows security events (XML) recorded during the attack_data test cache_smuggling,
+  2026-11-02.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: security
+  simulation: T1005
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1005/cache_smuggling
+  file: /datasets/attack_techniques/T1005/cache_smuggling/windows-security.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 4847e63277e963b028ae8310c3e3c0d1e1dca45e79884b3fb085ea11b156c490
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-11-02'
+  environment: lab
+  author: Raven Tait, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

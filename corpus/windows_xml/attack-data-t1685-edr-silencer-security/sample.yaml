@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows security events (XML) recorded during the attack_data test edr_silencer,
+  2026-08-23.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: security
+  simulation: T1685
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1685/edr_silencer
+  file: /datasets/attack_techniques/T1685/edr_silencer/windows-security-xml.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: e8bb642e285e88378fee955afd4136dda049f8b4c07f7042357a71de571e62cd
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-08-23'
+  environment: attack_range
+  author: Nasreddine Bencherchali, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

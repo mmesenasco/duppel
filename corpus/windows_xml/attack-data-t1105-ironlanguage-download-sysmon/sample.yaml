@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows sysmon events (XML) recorded during the attack_data test ironlanguage_download,
+  2026-09-16.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: sysmon
+  simulation: T1105
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1105/ironlanguage_download
+  file: /datasets/attack_techniques/T1105/ironlanguage_download/ironlanguage_download.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: ab6f5f1ff33682e764a019c4fd81b852021ef0f4762cb282286b44585dcf7a56
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-09-16'
+  environment: attack_range
+  author: Onur Mustafa Erdogan, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

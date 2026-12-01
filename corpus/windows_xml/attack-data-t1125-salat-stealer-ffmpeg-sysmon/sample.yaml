@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows sysmon events (XML) recorded during the attack_data test salat_stealer_ffmpeg,
+  2026-05-20.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: sysmon
+  simulation: T1125
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1125/salat_stealer_ffmpeg
+  file: /datasets/attack_techniques/T1125/salat_stealer_ffmpeg/ffmpeg_event.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 5fb7a2ffd73e1c363363d4178785ffc17685af82b70ff3f513582b376e0a9ca7
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-05-20'
+  environment: attack_range
+  author: Teoderick Contreras, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

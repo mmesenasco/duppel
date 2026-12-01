@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows sysmon events (XML) recorded during the attack_data test winrm_spawned_processes,
+  2026-10-27.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: sysmon
+  simulation: T1021.006
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1021.006/winrm_spawned_processes
+  file: /datasets/attack_techniques/T1021.006/winrm_spawned_processes/winrm_spawned_processes_sysmon.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 1bf58c58377b2a1febf12fd552b660faa989f5d08b3881c69f2cd83564e47d51
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-10-27'
+  environment: attack_range
+  author: Maria Jose Erquiaga, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

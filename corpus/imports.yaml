@@ -287,3 +287,125 @@ zenodo/ait-ads:
   sha256: 9f0595c4ebe56ac9223763881f55369dd4f249a8108064e4ae108eb3309aeeb9
   md5: 43db6b1f0996e0024befd617706c50e9
   retrieved: '2026-11-30'
+splunk/attack_data:
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  license: Apache-2.0
+  since: '2025-01-01'
+  max_sets: 60
+  per_set: 200
+  retrieved: '2026-12-01'
+  files:
+  - path: /datasets/emerging_threats/php_cve_2026_115560/web_server_spawning_shell_windows.log
+    sha256: db2cdf02e353a6f1b0d2402b594c5d288a4333740c8f062be0e0c7b97bb4b34a
+  - path: /datasets/attack_techniques/T1176.001/windows_native_messaging_registry/windows_native_messaging_registry.log
+    sha256: 4d5113cf64b4023c5a4c5714b383b0b697ff572a9d5cb7a789b47ec33c2b91e7
+  - path: /datasets/attack_techniques/T1547.001/windows_self_persistence/windows_self_persistence.log
+    sha256: f676658cdb74526aaa20e110c80032d403c78b5935ed5ef069b0c12eff80fe48
+  - path: /datasets/attack_techniques/T1027.010/windows_superscript_obfuscation/windows_superscript_obfuscation.log
+    sha256: 95b6d15f92b8580571d2827dd782c57293416707e52f3f9a06388efb8734f946
+  - path: /datasets/attack_techniques/T1059.001/powershell_browser_cache_access/windows-powershell.log
+    sha256: 5fb8370d5cf210037a875e170dbeb20980ee983c2b97a77016431351fc923a45
+  - path: /datasets/attack_techniques/T1005/cache_smuggling/windows-security.log
+    sha256: 4847e63277e963b028ae8310c3e3c0d1e1dca45e79884b3fb085ea11b156c490
+  - path: /datasets/attack_techniques/T1021.006/winrm_spawned_processes/winrm_spawned_processes_sysmon.log
+    sha256: 1bf58c58377b2a1febf12fd552b660faa989f5d08b3881c69f2cd83564e47d51
+  - path: /datasets/attack_techniques/T1021.006/winrm_spawned_processes/winrm_spawned_processes_security.log
+    sha256: d0b9388261ffc18693304b8b24f3a6f35e341a3825807776c428ca5d0d0bf355
+  - path: /datasets/emerging_threats/php2shell/inline_php_exec_windows.log
+    sha256: 42d2407098516b802399dc4afdf6bc361bd697908a2129cdc85fb185d83e1c31
+  - path: /datasets/attack_techniques/T1685/user_binary_terminated_taskkill/user_binary_terminated_taskkill.log
+    sha256: b21771f75598a2ef37eaf0ad823bf9a789013febefbea561bfc7f14abd69d104
+  - path: /datasets/attack_techniques/T1053.005/scheduled_task_on_console/scheduled_task_on_console.log
+    sha256: ddae693ab57a5a81cc71a6161c88f3729e90d6da42a9109a68b780fdb230bd81
+  - path: /datasets/attack_techniques/T1586.001/python_fb/python_facebook.log
+    sha256: 8453c7a5403be7e1e60d070e617224790d4942ae4c6e945ee7b2d6ac97638334
+  - path: /datasets/attack_techniques/T1546.003/atomic_red_team_wmi_subscription/sysmon.log
+    sha256: 7f66b34f1761618e97f20d0f9050ed7d2adff3fc6db700d97c6737533fd8856d
+  - path: /datasets/attack_techniques/T1562.010/kerberloss/windows-xml.log
+    sha256: 4d31d4efb282a413ac90da31323b2a7bffbe32a069c7bac5580c4a6a98dda947
+  - path: /datasets/attack_techniques/T1078.002/resetnightmare/windows-xml.log
+    sha256: bcc0c1da4dbb79b04e5e905a854226ad33ab050e3480589317c0d0c37189aab4
+  - path: /datasets/attack_techniques/T1105/ironlanguage_download/ironlanguage_download.log
+    sha256: ab6f5f1ff33682e764a019c4fd81b852021ef0f4762cb282286b44585dcf7a56
+  - path: /datasets/attack_techniques/T1071/finger_remote_host/finger_remote_host.log
+    sha256: 87748425b33f587badd8c1e10305ca32ad843b9e59063beb18037c6ef3bec4f3
+  - path: /datasets/attack_techniques/T1059.007/node_execute_js_script/node_execute_js_script.log
+    sha256: 0003b303288f2949682a95125871c21bf7ea1e8205987125ee55f546152b47d6
+  - path: /datasets/attack_techniques/T1202/windows_browser_copy_paste/windows_browser_copy_paste.log
+    sha256: 70f6dd2204db574fb26bc24675b9672bc3b694cb54ab8a85d18d2125272d30cf
+  - path: /datasets/attack_techniques/T1078.003/builtin_account_rename/windows_security.log
+    sha256: 7b6ed1dc513afd19112b28f0e1eeecd1abffde37a1f2b5ef50671f217cad51c9
+  - path: /datasets/attack_techniques/T1685/edr_silencer/windows-security-xml.log
+    sha256: e8bb642e285e88378fee955afd4136dda049f8b4c07f7042357a71de571e62cd
+  - path: /datasets/attack_techniques/T1574.002/sccm_adsource_dll/sysmon.log
+    sha256: b99385cb4330754eb092a8929f1704d36f42f9105424527a5b0524b10c77b3f5
+  - path: /datasets/emerging_threats/ShieldBreak/wer_file_creation.log
+    sha256: 464af16d37e3ba0fb36fddb332e4126402dc3671354e7bf2cb0a4fd55274a8ce
+  - path: /datasets/emerging_threats/ShieldBreak/ads_over_local_share.log
+    sha256: d8d079236fe6f0c17783e309735d2368a0b3d6751840e1b453569be594cfc70c
+  - path: /datasets/attack_techniques/T1528/vidar_azure_file_access/azure_vidar_access.log
+    sha256: 00a05916d695967c3530d2f88ece174fbde2b8bff4a8fe634ba8ad8e8a9bf464
+  - path: /datasets/attack_techniques/T1574.007/python_pythonpath_modification/python_pythonpath_modification.log
+    sha256: 47dc6b9d011cfa1cb98f90d80b26ffd516d2fc75b52c3847a42e8ec014899529
+  - path: /datasets/attack_techniques/T1546/python_site_hooks_creation/python_site_hooks_creation.log
+    sha256: b24768a9c39885d507c9e3f6ca9fa4195e8aecc3d34ed27a7f23ddada306015d
+  - path: /datasets/attack_techniques/T1195.002/python_network_traffic/python_network_traffic.log
+    sha256: ea03885d7d0c3124f9ab1becec7261d4940af96b7ff11d0a0a77437328b1f627
+  - path: /datasets/attack_techniques/T1119/windows_dir_piped_to_findstr_activity/snapattack_windows.log
+    sha256: 7bf8c6b753d5aafaf99899421b96a7b0e377a2e2c75d1f7cbaaa167beb027ea6
+  - path: /datasets/attack_techniques/T1071.004/windows_powershell_commands_from_dns_txt/snapattack_windows.log
+    sha256: fe06dd683cbce9ef0b6b7d9d3c3fd6f6cbd2b7918d9364226e889a51d41f6af9
+  - path: /datasets/attack_techniques/T1040/windows_network_sniffing_tools/snapattack_windows.log
+    sha256: b197078de8c2c3c523df7c2e049178c30cf334621047a16e89f78a309295839a
+  - path: /datasets/attack_techniques/T1114.001/windows_email_files_outside_email_dir/sysmon.log
+    sha256: 621fefb35d002eeab9143d4aab0207ddb0908fb71be99be9d18b382659b19271
+  - path: /datasets/attack_techniques/T1552.001/winscp_access/winscp_phnatom.log
+    sha256: 8e0593b170c1b05f3cbdfe6dafbd68a0a3642582098c915d9768ae23c55e63b4
+  - path: /datasets/attack_techniques/T1564.004/rogueplanet/rogue_15.log
+    sha256: 89aa2565ead90416163985eedae61622f764ddbfc8f6de2c6df4d87c2f48a750
+  - path: /datasets/attack_techniques/T1125/salat_stealer_ffmpeg/ffmpeg_event.log
+    sha256: 5fb7a2ffd73e1c363363d4178785ffc17685af82b70ff3f513582b376e0a9ca7
+  - path: /datasets/attack_techniques/T1218/vip_aspnet_process/vip_aspnet_process.log
+    sha256: 9294f3a6b31ca36ad954bd65bf2ca2bbced303f79e1e68e3dfbdb8895eb1c990
+  - path: /datasets/attack_techniques/T1112/vip_big_env_variable/vip_INTERNAL_DB_CACHE.log
+    sha256: b7b7a92f504ec7af15951bb2de90ed91f35499909331de3f70a8bfd7ea6d12cf
+  - path: /datasets/attack_techniques/T1070.001/windows_event_log_cleared/windows-system.log
+    sha256: 5e5298e558860f09a89cf1a503e34d3412f2e4a6dbeb312ec44282f383d96e6f
+  - path: /datasets/attack_techniques/T1070.001/windows_event_log_cleared/windows-security.log
+    sha256: fd483a9c03b1cf5b10b4cc8b1500abd782da334647e93db61edee7f7040dce87
+  - path: /datasets/attack_techniques/T1608/snapattack/snapattack.log
+    sha256: fa5e1367dbf9c9b231a1c1051e17500ba33d691fff3ffed7fc7319bf05ae2895
+  - path: /datasets/attack_techniques/T1608.001/snapattack/snapattack.log
+    sha256: 123c8eee1e4362bc4e0ce347583529cade4aa0c77236e0b2ae25c83e9727f85f
+  - path: /datasets/attack_techniques/T1595/snapattack/snapattack.log
+    sha256: 7da0d8bbe67613cf223b0eb88eaf1627a989f9466430958adc9f84665cc91b8f
+  - path: /datasets/attack_techniques/T1595.001/snapattack/snapattack.log
+    sha256: 08655162ab12e6ff20c89409fafde95fe51cff1b58778de8125c33c8d5d93285
+  - path: /datasets/attack_techniques/T1590/snapattack/snapattack.log
+    sha256: 0516bdeaef61f4af32ebfec93f896f438ea4072a3486bb5dc6b2827c4b309980
+  - path: /datasets/attack_techniques/T1589.001/snapattack/snapattack.log
+    sha256: 55255e00600a5f11e2a58f2beffcdbd43552c4337c5638c0635cae8eb458a54f
+  - path: /datasets/attack_techniques/T1574/snapattack/snapattack.log
+    sha256: 93b32c2e28f04ace8425adaf8ec020311986e604ba5658f02de61c3b5bef1ae3
+  - path: /datasets/attack_techniques/T1574.008/snapattack/snapattack.log
+    sha256: fdfe503aeef8c8efddb363efd4bc3c53c64490dc4687aa691c0a03d09260bcb2
+  - path: /datasets/attack_techniques/T1572/snapattack/snapattack.log
+    sha256: 73d824363d407e73fdaa283a30641580911af3d1c3e895b561d02a113ee006fb
+  - path: /datasets/attack_techniques/T1570/snapattack/snapattack.log
+    sha256: 2636df36ce2f1c17915cb5dbe6b4d57339763c7499f6f39defd5555201fa45fe
+  - path: /datasets/attack_techniques/T1569/snapattack/snapattack.log
+    sha256: 8833e9f362b7ddf8289f94b6b3b9507df96763bed7e2a8d7d7e542306a1199ca
+  - path: /datasets/attack_techniques/T1567/snapattack/snapattack.log
+    sha256: 1c28427bd1b9908377ba0a85654af7dcc240de93eeff6cc3d29c56a7c071298d
+  - path: /datasets/attack_techniques/T1567.002/snapattack/snapattack.log
+    sha256: a2abc3f9c9498036a5b6718b15a669032b1c68852a892420763c24286debab1d
+  - path: /datasets/attack_techniques/T1566/snapattack/snapattack.log
+    sha256: 68822466aa8d1d1ea667bd23dbc9e1b1934155bc494e44d62ad2d8b0cfa3dce9
+  - path: /datasets/attack_techniques/T1564/snapattack/snapattack.log
+    sha256: b3af5a7d517c5253a7e80933d049778771700a946bf7abbcf2db5ae45929ce80
+  - path: /datasets/attack_techniques/T1562/snapattack/snapattack.log
+    sha256: 2927bab62cef3c2cb4465d94620dd16294debe1e0ef207b9462bf25ed407c6b7
+  - path: /datasets/attack_techniques/T1562.009/snapattack/snapattack.log
+    sha256: 80cbcd002d88bf75a9bb9064ab7fb3faf16b8aed1cf60c5631190f24dad7f605
+  - path: /datasets/attack_techniques/T1562.004/snapattack/snapattack.log
+    sha256: 74d58573599a41866de63b7cc892d922523b12440082bf9042b6f73862ba75f3

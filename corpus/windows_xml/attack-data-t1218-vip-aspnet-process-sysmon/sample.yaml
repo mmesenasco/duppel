@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows sysmon events (XML) recorded during the attack_data test vip_aspnet_process,
+  2026-04-16.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: sysmon
+  simulation: T1218
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1218/vip_aspnet_process
+  file: /datasets/attack_techniques/T1218/vip_aspnet_process/vip_aspnet_process.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 9294f3a6b31ca36ad954bd65bf2ca2bbced303f79e1e68e3dfbdb8895eb1c990
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-04-16'
+  environment: attack_range
+  author: Teoderick Contreras, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.
