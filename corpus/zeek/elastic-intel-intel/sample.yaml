@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-intel.log-expected.json
+product: zeek

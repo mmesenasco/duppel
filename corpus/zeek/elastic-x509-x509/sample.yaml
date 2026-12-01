@@ -17,3 +17,4 @@ provenance:
     firmware.
 reference:
 - reference/test-x509.log-expected.json
+product: zeek

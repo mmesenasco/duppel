@@ -19,3 +19,4 @@ provenance:
     JSON.'
 reference:
 - reference/test-security-4702-scheduled-task-updated.json-expected.json
+product: windows-server

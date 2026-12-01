@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-modbus.log-expected.json
+product: zeek

@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-not-ip.log-expected.json
+product: asa

@@ -18,3 +18,5 @@ provenance:
     firmware.
 reference:
 - reference/test-eve-6-0.log-expected.json
+product: suricata
+product_version: '6.0'

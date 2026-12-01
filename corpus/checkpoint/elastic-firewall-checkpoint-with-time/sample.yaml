@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-checkpoint-with-time.log-expected.json
+product: gaia

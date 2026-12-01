@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-alarm.log-expected.json
+product: fireware

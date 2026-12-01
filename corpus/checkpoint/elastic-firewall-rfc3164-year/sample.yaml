@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-rfc3164-year.log-expected.json
+product: gaia

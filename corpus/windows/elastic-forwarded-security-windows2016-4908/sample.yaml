@@ -23,3 +23,5 @@ message_field:
 - o365audit
 reference:
 - reference/test-security-windows2016-4908.json-expected.json
+product: windows-server
+product_version: '2016'

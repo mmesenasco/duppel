@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-log-families.log-expected.json
+product: sns

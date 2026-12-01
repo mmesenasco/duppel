@@ -19,3 +19,5 @@ provenance:
     JSON.'
 reference:
 - reference/test-security-windows2012r2-logon.json-expected.json
+product: windows-server
+product_version: '2012'

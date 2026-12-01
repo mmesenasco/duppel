@@ -18,3 +18,5 @@ provenance:
     firmware.
 reference:
 - reference/test-eve-dns-4-1-4.log-expected.json
+product: suricata
+product_version: '4.1'

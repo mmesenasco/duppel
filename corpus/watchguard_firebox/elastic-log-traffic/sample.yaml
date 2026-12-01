@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-traffic.log-expected.json
+product: fireware

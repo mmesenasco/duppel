@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-firepower-management.log-expected.json
+product: asa

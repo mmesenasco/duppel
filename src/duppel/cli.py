@@ -21,6 +21,7 @@ from .scenario import ScenarioError, load_scenario, render
 from .score import ScoreError
 from .sink import Sink
 from .target import TargetError, load_target
+from .vendors import VendorError
 
 ROOT = Path(os.environ.get("DUPPEL_ROOT", Path.cwd()))
 
@@ -81,6 +82,9 @@ def cmd_import_elastic(args: argparse.Namespace) -> int:
     print(
         f"{len(report.written)} sets written from {len(packages)} packages, {len(report.skipped)} files skipped", file=sys.stderr
     )
+    from .vendors import apply_versions
+
+    apply_versions(corpus)
     return 0
 
 
@@ -131,6 +135,59 @@ def cmd_import_ait_ads(args: argparse.Namespace) -> int:
     for name in scenarios:
         for ref in aitads.import_scenario(archive, labels, corpus, name, per_phase=args.per_phase, per_rule=args.per_rule):
             print(ref)
+    from .vendors import apply_versions
+
+    apply_versions(corpus)
+    return 0
+
+
+def cmd_corpus_versions(args: argparse.Namespace) -> int:
+    from .vendors import apply_versions, load_vendors
+
+    corpus = _corpus_dir(args)
+    if args.write:
+        for ref in apply_versions(corpus):
+            print(f"updated {ref}")
+        return 0
+    products = load_vendors(corpus)
+    for ref, sample_set in load_corpus(corpus).items():
+        product = next((p for p in products.values() if p.matches(sample_set)), None)
+        if product:
+            print(f"{ref}\t{product.key}\t{sample_set.product_version or '-'}")
+    return 0
+
+
+def _fortios_schema_report(corpus: Path, baseline: str, target: str) -> str:
+    from .fortios_schema import compare, compare_markdown, corpus_logids
+
+    sets = [s for s in load_corpus(corpus).values() if s.product == "fortios"]
+    extra = [p.read_text(encoding="utf-8") for p in (ROOT / "scenarios").glob("*.yaml")]
+    full = [v if v.count(".") >= 2 else f"{v}.0" for v in (baseline, target)]
+    return compare_markdown(compare(corpus_logids(sets, extra), full[0], full[1]), full[0], full[1])
+
+
+def cmd_vendors_check(args: argparse.Namespace) -> int:
+    from .vendors import check, check_markdown
+
+    corpus = _corpus_dir(args)
+    statuses = check(corpus)
+    parts = [check_markdown(statuses)]
+    if args.fortios_schema:
+        fortios = next((s for s in statuses if s.product.schema == "fortios"), None)
+        if fortios and fortios.latest and fortios.newest_covered and fortios.behind:
+            parts.append(_fortios_schema_report(corpus, fortios.newest_covered, fortios.latest.cycle))
+    report = "\n\n".join(parts)
+    if args.report:
+        Path(args.report).write_text(report + "\n")
+    print(report)
+    return 1 if any(s.new_release for s in statuses) else 0
+
+
+def cmd_vendors_fortios_schema(args: argparse.Namespace) -> int:
+    report = _fortios_schema_report(_corpus_dir(args), args.baseline, args.target)
+    if args.report:
+        Path(args.report).write_text(report + "\n")
+    print(report)
     return 0
 
 
@@ -266,6 +323,10 @@ def build_parser() -> argparse.ArgumentParser:
     x = c.add_parser("validate")
     x.add_argument("--corpus")
     x.set_defaults(func=cmd_corpus_validate)
+    x = c.add_parser("versions", help="product and product version of each set, per corpus/vendors.yaml")
+    x.add_argument("--write", action="store_true", help="stamp them into sample.yaml")
+    x.add_argument("--corpus")
+    x.set_defaults(func=cmd_corpus_versions)
     x = c.add_parser("stats", help="sets, records, sources and licences per integration")
     x.add_argument("--json", action="store_true")
     x.add_argument("--corpus")
@@ -340,6 +401,19 @@ def build_parser() -> argparse.ArgumentParser:
     x.add_argument("--corpus")
     x.set_defaults(func=cmd_run)
 
+    v = sub.add_parser("vendors", help="vendor releases against the corpus").add_subparsers(dest="vendors_cmd", required=True)
+    x = v.add_parser("check", help="newest covered version vs newest release cycle (exit 1 on a new release)")
+    x.add_argument("--fortios-schema", action="store_true", help="also compare FortiOS log fields when the corpus is behind")
+    x.add_argument("--report", help="also write the Markdown report to this file")
+    x.add_argument("--corpus")
+    x.set_defaults(func=cmd_vendors_check)
+    x = v.add_parser("fortios-schema", help="FortiOS log fields of the corpus logids, documented in two versions")
+    x.add_argument("--baseline", required=True, help="e.g. 7.4 or 7.4.0")
+    x.add_argument("--target", required=True, help="e.g. 8.0")
+    x.add_argument("--report")
+    x.add_argument("--corpus")
+    x.set_defaults(func=cmd_vendors_fortios_schema)
+
     x = sub.add_parser("score", help="coverage of a run from the receiver's results.jsonl (exit 4 on --fail-on)")
     x.add_argument("run_dir")
     x.add_argument("--results", help="results file (default <run_dir>/results.jsonl)")
@@ -370,7 +444,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         return int(args.func(args))
-    except (ScenarioError, TargetError, RunError, ScoreError, KeyError, FileNotFoundError) as exc:
+    except (ScenarioError, TargetError, RunError, ScoreError, VendorError, KeyError, FileNotFoundError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
 

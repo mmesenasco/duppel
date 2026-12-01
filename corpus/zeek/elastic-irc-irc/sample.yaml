@@ -17,3 +17,4 @@ provenance:
     firmware.
 reference:
 - reference/test-irc.log-expected.json
+product: zeek

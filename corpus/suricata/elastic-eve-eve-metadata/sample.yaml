@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-eve-metadata.log-expected.json
+product: suricata

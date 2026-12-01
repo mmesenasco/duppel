@@ -19,3 +19,4 @@ provenance:
     JSON.'
 reference:
 - reference/test-security-4700-scheduled-task-trigger-defaults.json-expected.json
+product: windows-server

@@ -19,3 +19,4 @@ provenance:
     JSON.'
 reference:
 - reference/test-security-4738-malformed.json-expected.json
+product: windows-server

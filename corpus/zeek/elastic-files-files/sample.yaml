@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-files.log-expected.json
+product: zeek

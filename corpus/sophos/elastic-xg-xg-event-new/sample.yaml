@@ -17,3 +17,4 @@ provenance:
     firmware.
 reference:
 - reference/test-xg-event-new.log-expected.json
+product: sfos

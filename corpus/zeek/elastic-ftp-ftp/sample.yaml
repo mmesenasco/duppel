@@ -17,3 +17,4 @@ provenance:
     firmware.
 reference:
 - reference/test-ftp.log-expected.json
+product: zeek

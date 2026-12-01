@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-smb-files.log-expected.json
+product: zeek

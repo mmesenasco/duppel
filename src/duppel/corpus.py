@@ -43,6 +43,7 @@ class SampleSet:
     format: str
     files: list[str]
     provenance: dict[str, Any]
+    product: str | None = None
     product_version: str | None = None
     message_field: str | list[str] | None = None
     labels: dict[str, Any] = field(default_factory=dict)
@@ -107,7 +108,8 @@ def _load(path: Path, root: Path) -> SampleSet:
         format=fmt,
         files=list(files),
         provenance=prov,
-        product_version=meta.get("product_version"),
+        product=meta.get("product"),
+        product_version=None if meta.get("product_version") is None else str(meta["product_version"]),
         message_field=meta.get("message_field"),
         labels=meta.get("labels") or {},
         transport=meta.get("transport") or {},

@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-302303-302304.log-expected.json
+product: asa

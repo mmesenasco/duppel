@@ -17,3 +17,4 @@ provenance:
     firmware.
 reference:
 - reference/test-rdp.log-expected.json
+product: zeek

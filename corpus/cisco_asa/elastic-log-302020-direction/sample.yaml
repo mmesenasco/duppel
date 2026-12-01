@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-302020-direction.log-expected.json
+product: asa

@@ -19,3 +19,4 @@ provenance:
     JSON.'
 reference:
 - reference/test-security-5136.json-expected.json
+product: windows-server

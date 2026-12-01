@@ -18,3 +18,5 @@ provenance:
     firmware.
 reference:
 - reference/test-fortinet-6-2.log-expected.json
+product: fortios
+product_version: '6.2'

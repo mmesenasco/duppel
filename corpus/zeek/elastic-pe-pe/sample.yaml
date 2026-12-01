@@ -17,3 +17,4 @@ provenance:
     firmware.
 reference:
 - reference/test-pe.log-expected.json
+product: zeek

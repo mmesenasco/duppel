@@ -17,3 +17,4 @@ provenance:
     firmware.
 reference:
 - reference/test-ssl.log-expected.json
+product: zeek

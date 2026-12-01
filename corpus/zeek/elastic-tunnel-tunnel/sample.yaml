@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-tunnel.log-expected.json
+product: zeek

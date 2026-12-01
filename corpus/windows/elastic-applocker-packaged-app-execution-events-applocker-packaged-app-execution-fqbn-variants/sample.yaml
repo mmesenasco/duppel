@@ -23,3 +23,4 @@ message_field:
 - o365audit
 reference:
 - reference/test-events-applocker-packaged-app-execution-fqbn-variants.json-expected.json
+product: windows-server

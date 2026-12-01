@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-packet-drop.log-expected.json
+product: gaia

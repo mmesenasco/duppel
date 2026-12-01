@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-338301-port-types.log-expected.json
+product: asa

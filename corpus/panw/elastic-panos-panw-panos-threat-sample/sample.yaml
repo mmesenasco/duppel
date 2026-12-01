@@ -18,3 +18,4 @@ provenance:
     firmware.
 reference:
 - reference/test-panw-panos-threat-sample.log-expected.json
+product: panos
