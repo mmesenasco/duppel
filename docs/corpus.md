@@ -77,7 +77,8 @@ clones OISF/suricata-verify, picks up to 400 captures under 2 MB whose path name
 (including industrial ones: Modbus, DNP3, EtherNet/IP, BACnet), runs Suricata with the ET Open rules
 and Zeek with JSON logs, and opens a pull request with one set per EVE event type and per Zeek log
 (`engine-<major>-<minor>-<type>`, at most 200 records each). The traffic is test traffic: sets are
-`truth: unknown`, Suricata alerts `kind: detection`.
+`truth: unknown`, Suricata alerts `kind: detection`. Alerts on invalid checksums are dropped: the
+captures were recorded with checksum offloading, so those alerts describe the capture, not the traffic.
 
 ### Labelled Wazuh alerts (AIT-ADS)
 The data set labels attack phases by time window, not alerts. `duppel import ait-ads` puts an alert in

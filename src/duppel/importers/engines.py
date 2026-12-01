@@ -11,7 +11,8 @@ This importer groups the records by EVE ``event_type`` and by Zeek log, keeps at
 of each (evenly spaced, in pcap order) and writes one set per group:
 ``suricata/engine-<major>-<minor>-<event type>`` and ``zeek/engine-<major>-<minor>-<log>``. The
 records are genuine engine output; the traffic is test traffic, so every set is labelled
-``truth: unknown`` except Suricata alerts, which carry ``kind: detection``.
+``truth: unknown``; Suricata alerts carry ``kind: detection``. Alerts on invalid checksums are dropped:
+the test captures were recorded with checksum offloading, so those alerts describe the capture.
 
 Packet captures are never copied into the corpus.
 """
@@ -80,6 +81,8 @@ def _suricata_groups(root: Path) -> dict[str, list[str]]:
             except ValueError:
                 continue
             kind = event.get("event_type") if isinstance(event, dict) else None
+            if kind == "alert" and "invalid checksum" in str((event.get("alert") or {}).get("signature", "")):
+                continue  # test captures recorded with checksum offloading: noise, not traffic
             if kind and kind != "stats":  # engine counters, not traffic
                 groups.setdefault(str(kind), []).append(json.dumps(event, separators=(",", ":")))
     return groups

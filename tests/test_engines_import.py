@@ -18,6 +18,7 @@ def _output(tmp_path: Path) -> Path:
     (out / "zeek" / "a_dns").mkdir(parents=True)
     events = [{"event_type": "dns", "src_ip": "192.0.2.1", "n": i} for i in range(5)]
     events += [{"event_type": "stats"}, {"event_type": "alert", "alert": {"signature": "test"}}]
+    events += [{"event_type": "alert", "alert": {"signature": "SURICATA TCPv4 invalid checksum"}}]
     (out / "suricata" / "a_dns" / "eve.json").write_text("\n".join(json.dumps(e) for e in events) + "\nnot json\n")
     (out / "suricata" / "b_tls" / "eve.json").write_text(json.dumps({"event_type": "tls", "sni": "example.com"}) + "\n")
     (out / "zeek" / "a_dns" / "dns.log").write_text('{"ts":1,"query":"example.com"}\n{"ts":2,"query":"example.org"}\n')
@@ -40,6 +41,7 @@ def test_import_groups_by_event_type_and_log(tmp_path: Path) -> None:
     dns = [json.loads(r)["n"] for r in sets["suricata/engine-8-0-dns"].records()]
     assert dns == [0, 1, 3]  # capped, evenly spaced, in order
     assert sets["suricata/engine-8-0-alert"].labels == {"truth": "unknown", "kind": "detection"}
+    assert len(list(sets["suricata/engine-8-0-alert"].records())) == 1  # the checksum alert is dropped
     assert sets["zeek/engine-9-0-dns"].provenance["generator"] == "zeek 9.0.1"
     registry = yaml.safe_load((corpus / "imports.yaml").read_text())["generated/engines"]
     assert registry["inputs_commit"] == "abc123" and registry["suricata"] == "8.0.8"
