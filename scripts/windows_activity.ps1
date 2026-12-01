@@ -138,3 +138,6 @@ foreach ($key in $channels.Keys) {
     [IO.File]::WriteAllLines("$Out/channels/$key.xml", [string[]]$lines, $utf8)
     Write-Host "$key : $($events.Count) events"
 }
+
+# failed logons and the like leave a non-zero $LASTEXITCODE on purpose; the export succeeded
+exit 0
