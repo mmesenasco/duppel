@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows sysmon events (XML) recorded during the attack_data test atomic_red_team_wmi_subscription,
+  2026-10-05.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: sysmon
+  simulation: T1546.003
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1546.003/atomic_red_team_wmi_subscription
+  file: /datasets/attack_techniques/T1546.003/atomic_red_team_wmi_subscription/sysmon.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 7f66b34f1761618e97f20d0f9050ed7d2adff3fc6db700d97c6737533fd8856d
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-10-05'
+  environment: attack_range
+  author: Nasreddine Bencherchali, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

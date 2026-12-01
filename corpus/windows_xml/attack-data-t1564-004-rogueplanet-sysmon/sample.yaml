@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows sysmon events (XML) recorded during the attack_data test rogueplanet,
+  2026-06-11.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: sysmon
+  simulation: T1564.004
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1564.004/rogueplanet
+  file: /datasets/attack_techniques/T1564.004/rogueplanet/rogue_15.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 89aa2565ead90416163985eedae61622f764ddbfc8f6de2c6df4d87c2f48a750
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-06-11'
+  environment: attack_range
+  author: Teoderick Contreras, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

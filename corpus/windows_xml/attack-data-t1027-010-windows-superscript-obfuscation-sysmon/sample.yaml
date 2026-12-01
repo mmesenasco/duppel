@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows sysmon events (XML) recorded during the attack_data test windows_superscript_obfuscation,
+  2026-11-12.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: sysmon
+  simulation: T1027.010
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1027.010/windows_superscript_obfuscation
+  file: /datasets/attack_techniques/T1027.010/windows_superscript_obfuscation/windows_superscript_obfuscation.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 95b6d15f92b8580571d2827dd782c57293416707e52f3f9a06388efb8734f946
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-11-12'
+  environment: attack_range
+  author: Onur Mustafa Erdogan, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

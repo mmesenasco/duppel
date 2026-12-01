@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows sysmon events (XML) recorded during the attack_data test snapattack,
+  2026-04-01.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: sysmon
+  simulation: T1567.002
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1567.002/snapattack
+  file: /datasets/attack_techniques/T1567.002/snapattack/snapattack.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: a2abc3f9c9498036a5b6718b15a669032b1c68852a892420763c24286debab1d
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-04-01'
+  environment: attack_range
+  author: Raven Tait, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

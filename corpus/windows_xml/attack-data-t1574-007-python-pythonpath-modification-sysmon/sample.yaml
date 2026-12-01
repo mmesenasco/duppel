@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows sysmon events (XML) recorded during the attack_data test python_pythonpath_modification,
+  2026-07-23.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: sysmon
+  simulation: T1574.007
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1574.007/python_pythonpath_modification
+  file: /datasets/attack_techniques/T1574.007/python_pythonpath_modification/python_pythonpath_modification.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 47dc6b9d011cfa1cb98f90d80b26ffd516d2fc75b52c3847a42e8ec014899529
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-07-23'
+  environment: attack_range
+  author: Onur Mustafa Erdogan, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

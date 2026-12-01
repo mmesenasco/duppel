@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows security events (XML) recorded during the attack_data test windows_dir_piped_to_findstr_activity,
+  2026-07-22.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: security
+  simulation: T1119
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1119/windows_dir_piped_to_findstr_activity
+  file: /datasets/attack_techniques/T1119/windows_dir_piped_to_findstr_activity/snapattack_windows.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 7bf8c6b753d5aafaf99899421b96a7b0e377a2e2c75d1f7cbaaa167beb027ea6
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-07-22'
+  environment: attack_range
+  author: Raven Tait, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

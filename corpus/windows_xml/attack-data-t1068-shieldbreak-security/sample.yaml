@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows security events (XML) recorded during the attack_data test shieldbreak,
+  2026-08-17.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: security
+  simulation: T1068,T1134.001,T1053.005,T1574.001,T1211,T1564.004,T1021.002
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/emerging_threats/ShieldBreak
+  file: /datasets/emerging_threats/ShieldBreak/ads_over_local_share.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: d8d079236fe6f0c17783e309735d2368a0b3d6751840e1b453569be594cfc70c
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-08-17'
+  environment: NA
+  author: Onur Mustafa Erdogan, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows sysmon events (XML) recorded during the attack_data test windows_browser_copy_paste,
+  2026-09-07.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: sysmon
+  simulation: T1202
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1202/windows_browser_copy_paste
+  file: /datasets/attack_techniques/T1202/windows_browser_copy_paste/windows_browser_copy_paste.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 70f6dd2204db574fb26bc24675b9672bc3b694cb54ab8a85d18d2125272d30cf
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-09-07'
+  environment: attack_range
+  author: Onur Mustafa Erdogan, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

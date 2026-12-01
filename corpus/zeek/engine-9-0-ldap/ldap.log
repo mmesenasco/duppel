@@ -1,0 +1,4 @@
+{"ts":1700000000.003,"uid":"CJbyN61qhXyPhfWNch","id.orig_h":"192.0.2.10","id.orig_p":40000,"id.resp_h":"192.0.2.20","id.resp_p":389,"message_id":1,"version":3,"opcode":"bind simple","result":"success","object":"cn=SIMPLE-ONLY-MECH,dc=example,dc=com","argument":"REDACTED"}
+{"ts":1700000000.003,"uid":"CDZTVh4PPgqRQH6xfc","id.orig_h":"192.0.2.10","id.orig_p":40001,"id.resp_h":"192.0.2.20","id.resp_p":389,"message_id":1,"version":1,"opcode":"bind simple","result":"success"}
+{"ts":1700000000.111999,"uid":"CR1X6L2lbHbymaRDod","id.orig_h":"192.0.2.10","id.orig_p":40003,"id.resp_h":"192.0.2.20","id.resp_p":389,"message_id":2,"version":3,"opcode":"bind simple","result":"success"}
+{"ts":1700000000.220998,"uid":"CB0KUz1e9HzrM0R588","id.orig_h":"192.0.2.10","id.orig_p":40127,"id.resp_h":"192.0.2.20","id.resp_p":389,"message_id":3,"version":127,"opcode":"bind simple","result":"success"}

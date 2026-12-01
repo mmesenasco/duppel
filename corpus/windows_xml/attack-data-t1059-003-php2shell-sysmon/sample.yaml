@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows sysmon events (XML) recorded during the attack_data test php2shell,
+  2026-10-22.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: sysmon
+  simulation: T1059.003,T1059.004
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/emerging_threats/php2shell
+  file: /datasets/emerging_threats/php2shell/inline_php_exec_windows.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 42d2407098516b802399dc4afdf6bc361bd697908a2129cdc85fb185d83e1c31
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-10-22'
+  environment: NA
+  author: Nasreddine Bencherchali, Raven Tait, Onur Erdogan, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

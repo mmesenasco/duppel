@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows sysmon events (XML) recorded during the attack_data test python_fb,
+  2026-10-06.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: sysmon
+  simulation: T1586.001
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1586.001/python_fb
+  file: /datasets/attack_techniques/T1586.001/python_fb/python_facebook.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 8453c7a5403be7e1e60d070e617224790d4942ae4c6e945ee7b2d6ac97638334
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-10-06'
+  environment: attack_range
+  author: Teoderick Contreras, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

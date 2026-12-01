@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows sysmon events (XML) recorded during the attack_data test node_execute_js_script,
+  2026-09-16.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: sysmon
+  simulation: T1059.007
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1059.007/node_execute_js_script
+  file: /datasets/attack_techniques/T1059.007/node_execute_js_script/node_execute_js_script.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 0003b303288f2949682a95125871c21bf7ea1e8205987125ee55f546152b47d6
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-09-16'
+  environment: attack_range
+  author: Onur Mustafa Erdogan, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

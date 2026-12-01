@@ -8,8 +8,9 @@ exactly what it sent. Whatever system receives them can then be checked against 
 
 ## What it does
 - **Corpus.** Vendor-format samples with their provenance and licence, one set per source file
-  (`corpus/<integration>/<set>/`): 641 sets, about 11,500 records, from 46 integrations, checked every
-  week against their upstream sources. Includes labelled Wazuh alerts from a public attack data set.
+  (`corpus/<integration>/<set>/`): about 700 sets from over 45 integrations, checked every week
+  against their upstream sources. Includes labelled Wazuh alerts and recent Windows events from
+  public attack data sets, and output of the current Suricata and Zeek generated from public captures.
   See [docs/corpus.md](docs/corpus.md) for the list and `duppel corpus stats` for the numbers.
 - **Scenarios.** Timelines of records sent to named endpoints, with ground-truth labels (malicious,
   benign, ATT&CK technique, synthetic or captured). See [docs/scenarios.md](docs/scenarios.md).

@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows powershell events (XML) recorded during the attack_data test
+  snapattack, 2026-04-01.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: powershell
+  simulation: T1562
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1562/snapattack
+  file: /datasets/attack_techniques/T1562/snapattack/snapattack.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 2927bab62cef3c2cb4465d94620dd16294debe1e0ef207b9462bf25ed407c6b7
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-04-01'
+  environment: attack_range
+  author: Raven Tait, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

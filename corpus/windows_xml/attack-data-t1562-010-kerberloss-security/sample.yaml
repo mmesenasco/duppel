@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows security events (XML) recorded during the attack_data test kerberloss,
+  2026-09-28.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: security
+  simulation: T1562.010
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1562.010/kerberloss
+  file: /datasets/attack_techniques/T1562.010/kerberloss/windows-xml.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 4d31d4efb282a413ac90da31323b2a7bffbe32a069c7bac5580c4a6a98dda947
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-09-28'
+  environment: attack_range
+  author: Raven Tait
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

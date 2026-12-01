@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows security events (XML) recorded during the attack_data test winscp_access,
+  2026-06-24.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: security
+  simulation: T1552.001
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1552.001/winscp_access
+  file: /datasets/attack_techniques/T1552.001/winscp_access/winscp_phnatom.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 8e0593b170c1b05f3cbdfe6dafbd68a0a3642582098c915d9768ae23c55e63b4
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-06-24'
+  environment: attack_range
+  author: Teoderick Contreras, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

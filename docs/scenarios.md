@@ -77,6 +77,8 @@ affected, and templates carry current times.
 | `condition` | what makes the delivery unusual: `source-silent`, `flood`, `malformed` |
 | `mutation` | set by `mutate`: the mutation that produced the record |
 | `phase` | attack phase of a public data set, e.g. `webshell` |
+| `simulation` | ATT&CK technique(s) simulated while the records were captured; not a verdict on each record |
+| `channel` | Windows event channel: `security`, `sysmon`, `powershell`, `system` |
 
 ## Shipped scenarios
 | Scenario | Endpoints | What it sends |

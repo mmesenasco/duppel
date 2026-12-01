@@ -39,7 +39,8 @@ record.
 | Lab captures | `duppel sanitize` first, then a hand-written `sample.yaml` with `source: lab` | CC0-1.0 or Apache-2.0 | Only after sanitising (below) |
 | Vendor documentation | copied examples, `source: vendor-docs` with the page URL | the vendor's terms | Short examples only |
 | [AIT Alert Data Set](https://doi.org/10.5281/zenodo.8263181) (Zenodo) | `duppel import ait-ads --scenario <name>` | CC BY 4.0 (attribution in NOTICE) | Wazuh alerts (with the Suricata alerts Wazuh read) from eight attacked testbeds, labelled by attack phase |
-| Other public datasets ([Splunk attack_data](https://github.com/splunk/attack_data), Apache-2.0; others) | importer to be written | per dataset | |
+| [splunk/attack_data](https://github.com/splunk/attack_data) | `duppel import attack-data [--since 2025-01-01]` | Apache-2.0 | Windows Security, Sysmon, PowerShell and System events as XML, one per line, from recent attack simulations |
+| Engine output: Suricata and Zeek over [OISF/suricata-verify](https://github.com/OISF/suricata-verify) captures | `scripts/generate-engines.sh` (Docker), then `duppel import engines <dir>`; or the `Engine samples` workflow | captures MIT; alert messages from ET Open rules | Genuine output of the current engine versions; the captures are never committed |
 
 Re-importing replaces the sets of a package; commit the result with the commit it came from.
 
@@ -59,7 +60,25 @@ Imported from elastic/integrations (`corpus/imports.yaml` lists package, version
 | Windows | `windows` (Security, Sysmon, PowerShell, AppLocker, Defender), `sysmon_linux` |
 | Fortinet management | `fortinet_fortimanager`, `fortinet_fortiproxy` |
 
-From the AIT Alert Data Set: `wazuh` (scenarios `russellmitchell` and `shaw`).
+From the AIT Alert Data Set: `wazuh` (scenarios `russellmitchell` and `shaw`). From splunk/attack_data:
+`windows_xml` (57 sets of recent Windows events). Generated: `suricata/engine-*` and `zeek/engine-*`.
+
+### Recent Windows events (attack_data)
+`duppel import attack-data` reads the test descriptions of splunk/attack_data, keeps the Windows
+event logs in XML form from tests dated on or after `--since`, newest first, one set per technique
+and channel (at most 60), and downloads them from Git LFS (files over 3 MB are skipped). Each set
+keeps at most 200 events. A lab host logs its own background during a simulation, so sets carry
+`truth: unknown` and the simulated technique as `simulation`, not as a verdict on each event.
+
+### Engine output (Suricata, Zeek)
+Engines that read traffic can be refreshed without waiting for anyone's samples: the `Engine
+samples` workflow (run it by hand when the vendor check reports a new Suricata or Zeek release)
+clones OISF/suricata-verify, picks up to 400 captures under 2 MB whose path names a protocol of interest
+(including industrial ones: Modbus, DNP3, EtherNet/IP, BACnet), runs Suricata with the ET Open rules
+and Zeek with JSON logs, and opens a pull request with one set per EVE event type and per Zeek log
+(`engine-<major>-<minor>-<type>`, at most 200 records each). The traffic is test traffic: sets are
+`truth: unknown`, Suricata alerts `kind: detection`. Alerts on invalid checksums are dropped: the
+captures were recorded with checksum offloading, so those alerts describe the capture, not the traffic.
 
 ### Labelled Wazuh alerts (AIT-ADS)
 The data set labels attack phases by time window, not alerts. `duppel import ait-ads` puts an alert in

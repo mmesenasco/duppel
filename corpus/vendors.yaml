@@ -20,7 +20,7 @@ products:
     name: PAN-OS
     integrations: [panw]
     releases: {endoflife: panos}
-    acknowledged: null
+    acknowledged: '12.2'
   opnsense:
     name: OPNsense
     integrations: [pfsense]
@@ -36,7 +36,7 @@ products:
     name: VMware ESXi
     integrations: [vsphere]
     releases: {endoflife: esxi}
-    acknowledged: null
+    acknowledged: '9.1'
   veeam:
     name: Veeam Backup & Replication
     integrations: [veeam]
@@ -55,14 +55,17 @@ products:
     name: Suricata
     integrations: [suricata]
     versions:
+      - {set: '^engine-(\d+)-(\d+)-', version: '\1.\2'}
       - {set: '(\d+)-(\d+)(?:-\d+)?$', version: '\1.\2'}
     releases: {github: OISF/suricata, tag: '^suricata-(\d+)\.(\d+)\.\d+$'}
     acknowledged: null
   zeek:
     name: Zeek
     integrations: [zeek]
+    versions:
+      - {set: '^engine-(\d+)-(\d+)-', version: '\1.\2'}
     releases: {github: zeek/zeek, tag: '^v(\d+)\.(\d+)\.\d+$'}
-    acknowledged: null
+    acknowledged: '9.0'
   wazuh:
     name: Wazuh
     integrations: [wazuh]
@@ -72,12 +75,12 @@ products:
     name: CrowdSec
     integrations: [crowdsec]
     releases: {github: crowdsecurity/crowdsec, tag: '^v(\d+)\.(\d+)\.\d+$'}
-    acknowledged: null
+    acknowledged: '1.8'
   opencanary:
     name: OpenCanary
     integrations: [opencanary]
     releases: {github: thinkst/opencanary, tag: '^v(\d+)\.(\d+)\.\d+$'}
-    acknowledged: null
+    acknowledged: '0.9'
   sfos:
     name: Sophos Firewall (SFOS)
     integrations: [sophos]

@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows security events (XML) recorded during the attack_data test builtin_account_rename,
+  2026-08-24.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: security
+  simulation: T1078.003
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1078.003/builtin_account_rename
+  file: /datasets/attack_techniques/T1078.003/builtin_account_rename/windows_security.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: 7b6ed1dc513afd19112b28f0e1eeecd1abffde37a1f2b5ef50671f217cad51c9
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-08-24'
+  environment: attack_range
+  author: Raven Tait, Splunk
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.

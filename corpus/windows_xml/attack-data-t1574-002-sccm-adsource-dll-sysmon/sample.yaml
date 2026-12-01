@@ -1,0 +1,24 @@
+integration: windows_xml
+description: Windows sysmon events (XML) recorded during the attack_data test sccm_adsource_dll,
+  2026-08-20.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: sysmon
+  simulation: T1574.002
+provenance:
+  source: splunk/attack_data
+  url: https://github.com/splunk/attack_data/tree/683dcf2d57ef4ce095fd2687841385f5ba80735c/datasets/attack_techniques/T1574.002/sccm_adsource_dll
+  file: /datasets/attack_techniques/T1574.002/sccm_adsource_dll/sysmon.log
+  commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
+  sha256: b99385cb4330754eb092a8929f1704d36f42f9105424527a5b0524b10c77b3f5
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  dataset_date: '2026-08-20'
+  environment: attack_range
+  author: Raven Tait
+  notes: At most 200 events, evenly spaced. The simulated technique is not every event's
+    cause.
