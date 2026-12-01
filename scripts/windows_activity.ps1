@@ -63,7 +63,8 @@ Start-Sleep -Seconds 10
 $timeline = "$Out/timeline.jsonl"
 Set-Content -Path $timeline -Value $null
 $user = 'duppel_user'
-$password = 'Dp-' + [guid]::NewGuid().ToString('N').Substring(0, 12) + '!'
+# 14 characters: a longer password makes net user stop and ask for confirmation
+$password = 'Dp-' + [guid]::NewGuid().ToString('N').Substring(0, 10) + '!'
 
 function Step([string]$Name, [hashtable]$Labels, [scriptblock]$Body) {
     $start = [DateTime]::UtcNow
