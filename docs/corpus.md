@@ -40,6 +40,8 @@ record.
 | Vendor documentation | copied examples, `source: vendor-docs` with the page URL | the vendor's terms | Short examples only |
 | [AIT Alert Data Set](https://doi.org/10.5281/zenodo.8263181) (Zenodo) | `duppel import ait-ads --scenario <name>` | CC BY 4.0 (attribution in NOTICE) | Wazuh alerts (with the Suricata alerts Wazuh read) from eight attacked testbeds, labelled by attack phase |
 | [splunk/attack_data](https://github.com/splunk/attack_data) | `duppel import attack-data [--since 2025-01-01]` | Apache-2.0 | Windows Security, Sysmon, PowerShell and System events as XML, one per line, from recent attack simulations |
+| Generated industrial traffic (`scripts/ot_traffic.py`), read by Suricata and Zeek | the `OT samples` workflow, or `duppel import labelled <dir>` | Apache-2.0 (duppel's own output) | Modbus/TCP and EtherNet/IP between an HMI, an engineering station and an unknown host, labelled per record |
+| Windows Server events recorded on a GitHub-hosted runner (`scripts/windows_activity.ps1`) | the `Windows samples` workflow, or `duppel import windows-runner <dir>` | Apache-2.0 (duppel's own output) | Security, System, Sysmon and PowerShell events of the runner image's Windows Server build |
 | Engine output: Suricata and Zeek over [OISF/suricata-verify](https://github.com/OISF/suricata-verify) captures | `scripts/generate-engines.sh` (Docker), then `duppel import engines <dir>`; or the `Engine samples` workflow | captures MIT; alert messages from ET Open rules | Genuine output of the current engine versions; the captures are never committed |
 
 Re-importing replaces the sets of a package; commit the result with the commit it came from.
@@ -69,6 +71,29 @@ event logs in XML form from tests dated on or after `--since`, newest first, one
 and channel (at most 60), and downloads them from Git LFS (files over 3 MB are skipped). Each set
 keeps at most 200 events. A lab host logs its own background during a simulation, so sets carry
 `truth: unknown` and the simulated technique as `simulation`, not as a verdict on each event.
+
+### Industrial traffic (generated)
+Industrial protocols have one message format for every vendor (Modbus: unit id, function code,
+address, exception code) and vendor-specific meanings (which register is a setpoint). Engines report
+the first, so the corpus needs the protocol functions, not a vendor's device. The `OT samples`
+workflow adds documentation addresses to the loopback interface, runs a Modbus/TCP server (pymodbus)
+and an EtherNet/IP server (cpppo, with a neutral identity) on 192.0.2.50, and drives them from an HMI
+that polls (192.0.2.10), an engineering station that writes (192.0.2.11) and an unknown host
+(198.51.100.66) that asks for device identity, sweeps unit ids, writes registers and coils, restarts
+communications and reads beyond the register map. It captures the traffic, runs Suricata (with its
+Modbus, DNP3 and EtherNet/IP parsers on) and Zeek over it, and `duppel import labelled` gives each
+record the labels of the step whose time window and address pair it matches: `ot-<major>-<minor>-<step>-<type>`.
+Here the labels describe every record, not a window: the generator is the only traffic.
+
+### Windows Server (generated on a runner)
+GitHub-hosted `windows-2025` runners run a current Windows Server 2025 build. The `Windows samples`
+workflow (monthly, so the samples follow the image) turns on full auditing, command lines in process
+events, PowerShell script block logging and Sysmon, then runs scripted steps with built-in tools only:
+account and system discovery, creating a local administrator, failed logons, a scheduled task, a
+service, encoded PowerShell, a Run key, a web download, clearing a log and deleting the account. Each
+event goes to the step whose window holds it: `windows_xml/runner-<year>-<step>-<channel>`. The
+runner's own agent keeps working during a step, so sets carry `truth: unknown` with the step's
+technique as `simulation`; the repository owner's name is redacted from the events.
 
 ### Engine output (Suricata, Zeek)
 Engines that read traffic can be refreshed without waiting for anyone's samples: the `Engine

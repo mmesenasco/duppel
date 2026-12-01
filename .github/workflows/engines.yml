@@ -16,6 +16,7 @@ on:
   pull_request:
     paths:
       - scripts/generate-engines.sh
+      - scripts/run-engines.sh
       - src/duppel/importers/engines.py
       - .github/workflows/engines.yml
 

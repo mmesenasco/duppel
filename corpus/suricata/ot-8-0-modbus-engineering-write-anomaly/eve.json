@@ -1,0 +1,1 @@
+{"timestamp":"2026-12-01T13:55:16.066271+0000","flow_id":1405998786691367,"pcap_cnt":143,"event_type":"anomaly","src_ip":"192.0.2.11","src_port":32975,"dest_ip":"192.0.2.50","dest_port":502,"proto":"TCP","ip_v":4,"pkt_src":"wire/pcap","tx_id":1,"anomaly":{"app_proto":"modbus","type":"applayer","event":"value_mismatch","layer":"proto_parser"}}

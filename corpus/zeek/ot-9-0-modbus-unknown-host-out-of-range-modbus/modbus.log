@@ -1,0 +1,6 @@
+{"ts":1796133328.076742,"uid":"ClYvmbg5ntAKnw68e","id.orig_h":"198.51.100.66","id.orig_p":50969,"id.resp_h":"192.0.2.50","id.resp_p":502,"tid":1,"unit":1,"func":"READ_HOLDING_REGISTERS","pdu_type":"REQ"}
+{"ts":1796133328.077244,"uid":"ClYvmbg5ntAKnw68e","id.orig_h":"198.51.100.66","id.orig_p":50969,"id.resp_h":"192.0.2.50","id.resp_p":502,"tid":1,"unit":1,"func":"READ_HOLDING_REGISTERS_EXCEPTION","pdu_type":"RESP","exception":"ILLEGAL_DATA_ADDRESS"}
+{"ts":1796133328.07738,"uid":"ClYvmbg5ntAKnw68e","id.orig_h":"198.51.100.66","id.orig_p":50969,"id.resp_h":"192.0.2.50","id.resp_p":502,"tid":2,"unit":1,"func":"READ_HOLDING_REGISTERS","pdu_type":"REQ"}
+{"ts":1796133328.077532,"uid":"ClYvmbg5ntAKnw68e","id.orig_h":"198.51.100.66","id.orig_p":50969,"id.resp_h":"192.0.2.50","id.resp_p":502,"tid":2,"unit":1,"func":"READ_HOLDING_REGISTERS_EXCEPTION","pdu_type":"RESP","exception":"ILLEGAL_DATA_ADDRESS"}
+{"ts":1796133328.077608,"uid":"ClYvmbg5ntAKnw68e","id.orig_h":"198.51.100.66","id.orig_p":50969,"id.resp_h":"192.0.2.50","id.resp_p":502,"tid":3,"unit":1,"func":"READ_HOLDING_REGISTERS","pdu_type":"REQ"}
+{"ts":1796133328.07778,"uid":"ClYvmbg5ntAKnw68e","id.orig_h":"198.51.100.66","id.orig_p":50969,"id.resp_h":"192.0.2.50","id.resp_p":502,"tid":3,"unit":1,"func":"READ_HOLDING_REGISTERS_EXCEPTION","pdu_type":"RESP","exception":"ILLEGAL_DATA_ADDRESS"}

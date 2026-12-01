@@ -1,0 +1,28 @@
+integration: windows_xml
+description: Windows Server 2025 Datacenter (build 26100.33828) security events during
+  the step add-to-administrators on a GitHub Actions runner.
+format: lines
+files:
+- events.xml
+labels:
+  truth: unknown
+  kind: endpoint
+  channel: security
+  tactic: privilege-escalation
+  simulation: T1098
+provenance:
+  source: generated/windows-runner
+  generator: scripts/windows_activity.ps1
+  os:
+    product: Windows Server 2025 Datacenter
+    edition: ServerDatacenter
+    image: win25-vs2026
+    imageVersion: 20261123.321.1
+    display: 24H2
+    build: '26100.33828'
+  sysmon: '15.22'
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  notes: At most 200 events, evenly spaced; the runner's own activity shares the window.
+product: windows-server
+product_version: '2025'

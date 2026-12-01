@@ -9,7 +9,7 @@ labels:
 provenance:
   source: generated/engines
   generator: zeek 9.0.1
-  inputs: https://github.com/OISF/suricata-verify/tree/098275d9e7f4edd0b057156cdd92aa72b6ca19ec
+  inputs: https://github.com/OISF/suricata-verify/tree/1e03259d2c178bc87e6dfd7cdd4b6d29e8bc700d
   inputs_license: MIT
   license: MIT
   retrieved: '2026-12-01'

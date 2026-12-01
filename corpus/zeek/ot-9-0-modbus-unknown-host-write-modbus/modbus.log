@@ -1,0 +1,4 @@
+{"ts":1796133322.07372,"uid":"Cyhody1M0bHZpdKpec","id.orig_h":"198.51.100.66","id.orig_p":60155,"id.resp_h":"192.0.2.50","id.resp_p":502,"tid":1,"unit":1,"func":"WRITE_MULTIPLE_REGISTERS","pdu_type":"REQ"}
+{"ts":1796133322.074259,"uid":"Cyhody1M0bHZpdKpec","id.orig_h":"198.51.100.66","id.orig_p":60155,"id.resp_h":"192.0.2.50","id.resp_p":502,"tid":1,"unit":1,"func":"WRITE_MULTIPLE_REGISTERS","pdu_type":"RESP"}
+{"ts":1796133322.0744,"uid":"Cyhody1M0bHZpdKpec","id.orig_h":"198.51.100.66","id.orig_p":60155,"id.resp_h":"192.0.2.50","id.resp_p":502,"tid":2,"unit":1,"func":"WRITE_SINGLE_COIL","pdu_type":"REQ"}
+{"ts":1796133322.074569,"uid":"Cyhody1M0bHZpdKpec","id.orig_h":"198.51.100.66","id.orig_p":60155,"id.resp_h":"192.0.2.50","id.resp_p":502,"tid":2,"unit":1,"func":"WRITE_SINGLE_COIL","pdu_type":"RESP"}

@@ -1,0 +1,19 @@
+integration: zeek
+description: 'Zeek 9.0.1 conn records for generated enip traffic: enip-engineering-write.'
+format: lines
+files:
+- conn.log
+labels:
+  protocol: enip
+  truth: benign
+  kind: ot-write
+provenance:
+  source: generated/ot
+  generator: scripts/ot_traffic.py, zeek 9.0.1
+  license: Apache-2.0
+  retrieved: '2026-12-01'
+  notes: Traffic generated between software endpoints on documentation addresses;
+    step enip-engineering-write (192.0.2.11 to 192.0.2.50), so every record carries
+    the step's labels.
+product: zeek
+product_version: '9.0'

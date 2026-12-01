@@ -9,7 +9,7 @@ labels:
 provenance:
   source: generated/engines
   generator: suricata 8.0.8
-  inputs: https://github.com/OISF/suricata-verify/tree/098275d9e7f4edd0b057156cdd92aa72b6ca19ec
+  inputs: https://github.com/OISF/suricata-verify/tree/1e03259d2c178bc87e6dfd7cdd4b6d29e8bc700d
   inputs_license: MIT
   rules: ET Open via suricata-update, 2026-12-01
   license: MIT

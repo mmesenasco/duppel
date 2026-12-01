@@ -411,9 +411,49 @@ splunk/attack_data:
     sha256: 74d58573599a41866de63b7cc892d922523b12440082bf9042b6f73862ba75f3
 generated/engines:
   inputs: OISF/suricata-verify
-  inputs_commit: 098275d9e7f4edd0b057156cdd92aa72b6ca19ec
+  inputs_commit: 1e03259d2c178bc87e6dfd7cdd4b6d29e8bc700d
   suricata: 8.0.8
   zeek: 9.0.1
   rules: ET Open via suricata-update, 2026-12-01
   per_type: 200
+  generated: '2026-12-01'
+generated/ot:
+  generator: scripts/ot_traffic.py
+  suricata: 8.0.8
+  zeek: 9.0.1
+  steps:
+  - modbus-hmi-polling
+  - modbus-engineering-write
+  - modbus-unknown-host-discovery
+  - modbus-unknown-host-write
+  - modbus-unknown-host-restart
+  - modbus-unknown-host-out-of-range
+  - enip-hmi-polling
+  - enip-engineering-write
+  - enip-unknown-host-discovery
+  - enip-unknown-host-write
+  generated: '2026-12-01'
+generated/windows-runner:
+  os:
+    product: Windows Server 2025 Datacenter
+    edition: ServerDatacenter
+    image: win25-vs2026
+    imageVersion: 20261123.321.1
+    display: 24H2
+    build: '26100.33828'
+  sysmon: '15.22'
+  steps:
+  - baseline
+  - account-discovery
+  - system-discovery
+  - create-local-account
+  - add-to-administrators
+  - failed-logons
+  - scheduled-task
+  - service-install
+  - encoded-powershell
+  - run-key
+  - web-download
+  - clear-application-log
+  - delete-local-account
   generated: '2026-12-01'
