@@ -526,12 +526,12 @@ generated/ot:
   generated: '2026-12-01'
 generated/windows-runner:
   os:
-    product: Windows Server 2025 Datacenter
-    edition: ServerDatacenter
     image: win25-vs2026
-    imageVersion: 20261123.321.1
     display: 24H2
+    product: Windows Server 2025 Datacenter
     build: '26100.33828'
+    edition: ServerDatacenter
+    imageVersion: 20261123.321.1
   sysmon: '15.22'
   steps:
   - baseline
@@ -547,7 +547,7 @@ generated/windows-runner:
   - web-download
   - clear-application-log
   - delete-local-account
-  generated: '2026-12-01'
+  generated: '2026-12-04'
 panther-labs/panther-analysis:
   license: Apache-2.0
   imports:
