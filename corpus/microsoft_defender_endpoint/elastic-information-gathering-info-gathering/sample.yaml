@@ -6,14 +6,14 @@ files:
 - test-info-gathering.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/microsoft_defender_endpoint/data_stream/information_gathering/_dev/test/pipeline/test-info-gathering.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/microsoft_defender_endpoint/data_stream/information_gathering/_dev/test/pipeline/test-info-gathering.log
   package: microsoft_defender_endpoint
   package_version: 4.15.0
   data_stream: information_gathering
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: 6f375b9b4b33a25e6d0ebe3411a2d9c7407eec151d75dff4787758031a98abf3
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

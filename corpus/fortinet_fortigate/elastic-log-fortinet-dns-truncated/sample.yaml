@@ -1,0 +1,21 @@
+integration: fortinet_fortigate
+description: Elastic pipeline test samples, package fortinet_fortigate, data stream
+  log, file test-fortinet-dns-truncated.log.
+format: lines
+files:
+- test-fortinet-dns-truncated.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/fortinet_fortigate/data_stream/log/_dev/test/pipeline/test-fortinet-dns-truncated.log
+  package: fortinet_fortigate
+  package_version: 1.37.1
+  data_stream: log
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  sha256: 444a8f788ead70d5a29a677ea2bcd6cb6f68d1666287dab14b5270c92b76c99e
+  license: Elastic-2.0
+  retrieved: '2026-12-07'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-fortinet-dns-truncated.log-expected.json
+product: fortios

@@ -6,14 +6,14 @@ files:
 - test-eve-dns-4-1-4.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/suricata/data_stream/eve/_dev/test/pipeline/test-eve-dns-4-1-4.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/suricata/data_stream/eve/_dev/test/pipeline/test-eve-dns-4-1-4.log
   package: suricata
   package_version: 2.27.1
   data_stream: eve
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: 976c8df46922da787acecfd9b13ec62aa5dc9eebc62ef0faf234a0830c5cc7a1
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

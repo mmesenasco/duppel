@@ -6,14 +6,14 @@ files:
 - test-security-windows2016-4735.json
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/windows/data_stream/forwarded/_dev/test/pipeline/test-security-windows2016-4735.json
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/windows/data_stream/forwarded/_dev/test/pipeline/test-security-windows2016-4735.json
   package: windows
   package_version: 3.13.1
   data_stream: forwarded
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: 00c40aaacdeda58c53a88a5569a834b765ffae2041cca183cbbf7ee966c0288b
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: 'Test samples written or collected by Elastic; may be synthetic or from old
     firmware. Pre-parsed documents with no original text: each is sent as compact
     JSON.'

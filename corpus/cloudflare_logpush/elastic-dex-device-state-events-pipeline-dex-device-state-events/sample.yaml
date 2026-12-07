@@ -6,14 +6,14 @@ files:
 - test-pipeline-dex-device-state-events.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cloudflare_logpush/data_stream/dex_device_state_events/_dev/test/pipeline/test-pipeline-dex-device-state-events.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/cloudflare_logpush/data_stream/dex_device_state_events/_dev/test/pipeline/test-pipeline-dex-device-state-events.log
   package: cloudflare_logpush
-  package_version: 2.6.0
+  package_version: 2.7.1
   data_stream: dex_device_state_events
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: 56efdde2424e00de887f14bac2e0decbbdea6915e35fae4e65a5c84ce7df0840
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

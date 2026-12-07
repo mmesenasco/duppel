@@ -5,14 +5,14 @@ files:
 - test-dhcp.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/zeek/data_stream/dhcp/_dev/test/pipeline/test-dhcp.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/zeek/data_stream/dhcp/_dev/test/pipeline/test-dhcp.log
   package: zeek
   package_version: 5.0.2
   data_stream: dhcp
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: c0ed66f0db7b6f5a14643409b349b7c90863f3c51b0495317d826752f28daaf7
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

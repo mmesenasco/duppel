@@ -6,14 +6,14 @@ files:
 - test-alert.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/m365_defender/data_stream/event/_dev/test/pipeline/test-alert.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/m365_defender/data_stream/event/_dev/test/pipeline/test-alert.log
   package: m365_defender
   package_version: 5.23.0
   data_stream: event
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: 676e624eff83c73f7d0a2c79c1196a400d7e839b9d13f589320dfe6f8d367c22
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

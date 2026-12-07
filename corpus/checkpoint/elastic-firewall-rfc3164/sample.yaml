@@ -6,14 +6,14 @@ files:
 - test-rfc3164.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/checkpoint/data_stream/firewall/_dev/test/pipeline/test-rfc3164.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/checkpoint/data_stream/firewall/_dev/test/pipeline/test-rfc3164.log
   package: checkpoint
   package_version: 1.51.1
   data_stream: firewall
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: 677991b2928908f6495ce9dd2c3d640cfb0a23de02294515d5b141088aade691
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

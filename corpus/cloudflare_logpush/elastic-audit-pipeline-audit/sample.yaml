@@ -6,14 +6,14 @@ files:
 - test-pipeline-audit.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cloudflare_logpush/data_stream/audit/_dev/test/pipeline/test-pipeline-audit.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/cloudflare_logpush/data_stream/audit/_dev/test/pipeline/test-pipeline-audit.log
   package: cloudflare_logpush
-  package_version: 2.6.0
+  package_version: 2.7.1
   data_stream: audit
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: 35f9f500408af30ff89a1a4c3939d36e917ab824f925d91bd8165f7483187b3b
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

@@ -18,7 +18,7 @@ provenance:
   license: CC-BY-4.0
   attribution: Landauer, M., Skopik, F., Wurzenberger, M. (2023). AIT Alert Data Set.
     AIT Austrian Institute of Technology. https://doi.org/10.5281/zenodo.8263181
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Wazuh 4.x alerts from the AIT-LDSv2 testbeds (private testbed addresses);
     attack windows from labels.csv.
 product: wazuh

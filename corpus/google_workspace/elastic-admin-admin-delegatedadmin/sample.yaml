@@ -6,14 +6,14 @@ files:
 - test-admin-delegatedadmin.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/google_workspace/data_stream/admin/_dev/test/pipeline/test-admin-delegatedadmin.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/google_workspace/data_stream/admin/_dev/test/pipeline/test-admin-delegatedadmin.log
   package: google_workspace
   package_version: 3.15.0
   data_stream: admin
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: 050bb2a6ad46a9efd381b3bf69f379f9c203212a2991c53ae2847f9d416a4ef7
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

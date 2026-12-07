@@ -1,0 +1,20 @@
+integration: cloudflare_logpush
+description: Elastic pipeline test samples, package cloudflare_logpush, data stream
+  websocket_analytics, file test-pipeline-websocket-analytics.log.
+format: lines
+files:
+- test-pipeline-websocket-analytics.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/cloudflare_logpush/data_stream/websocket_analytics/_dev/test/pipeline/test-pipeline-websocket-analytics.log
+  package: cloudflare_logpush
+  package_version: 2.7.1
+  data_stream: websocket_analytics
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  sha256: 6d2a111cdc4ddbfc809dc4af4a704c38a9029890e78f115d554a3da37cb4f097
+  license: Elastic-2.0
+  retrieved: '2026-12-07'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-pipeline-websocket-analytics.log-expected.json

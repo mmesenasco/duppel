@@ -6,14 +6,14 @@ files:
 - test-pipeline-ssh-logs.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cloudflare_logpush/data_stream/ssh_logs/_dev/test/pipeline/test-pipeline-ssh-logs.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/cloudflare_logpush/data_stream/ssh_logs/_dev/test/pipeline/test-pipeline-ssh-logs.log
   package: cloudflare_logpush
-  package_version: 2.6.0
+  package_version: 2.7.1
   data_stream: ssh_logs
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: 5c09f5f90012d23d46c26ec799a458bf1711a221c207faa674179c9a0a82a4ab
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

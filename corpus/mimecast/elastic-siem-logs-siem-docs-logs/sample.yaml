@@ -6,14 +6,14 @@ files:
 - test-siem-docs-logs.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/mimecast/data_stream/siem_logs/_dev/test/pipeline/test-siem-docs-logs.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/mimecast/data_stream/siem_logs/_dev/test/pipeline/test-siem-docs-logs.log
   package: mimecast
   package_version: 3.9.0
   data_stream: siem_logs
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: 86dbc9497a246871cc8909a59c39139b9bb323f059430075704ad589da7cfdfb
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

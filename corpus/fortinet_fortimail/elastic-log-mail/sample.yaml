@@ -6,14 +6,14 @@ files:
 - test-mail.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/fortinet_fortimail/data_stream/log/_dev/test/pipeline/test-mail.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/fortinet_fortimail/data_stream/log/_dev/test/pipeline/test-mail.log
   package: fortinet_fortimail
   package_version: 2.19.1
   data_stream: log
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: fe14bdcbe3fcc105f3ad3f00d6155771e1b2fb99b7b9b79c48c86c0678c28817
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

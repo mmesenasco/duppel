@@ -7,272 +7,272 @@ elastic/integrations:
     integration: 1password
     package_version: 1.40.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: barracuda_cloudgen_firewall
     integration: barracuda_cloudgen_firewall
     package_version: 1.17.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: bitdefender
     integration: bitdefender
     package_version: 2.14.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: bitwarden
     integration: bitwarden
     package_version: 1.24.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: checkpoint
     integration: checkpoint
     package_version: 1.51.1
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: cisco_asa
     integration: cisco_asa
     package_version: 2.48.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: cisco_duo
     integration: cisco_duo
     package_version: 2.15.1
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: cisco_ftd
     integration: cisco_ftd
     package_version: 3.15.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: cisco_meraki
     integration: cisco_meraki
     package_version: 1.32.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: cisco_secure_endpoint
     integration: cisco_secure_endpoint
     package_version: 2.39.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: cloudflare_logpush
     integration: cloudflare_logpush
-    package_version: 2.6.0
+    package_version: 2.7.1
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: crowdsec
     integration: crowdsec
     package_version: 0.1.0
     license: Apache-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: crowdstrike
     integration: crowdstrike
     package_version: 5.0.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: eset_protect
     integration: eset_protect
     package_version: 2.9.1
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: fortinet_forticlient
     integration: fortinet_forticlient
     package_version: 1.12.1
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: fortinet_fortiedr
     integration: fortinet_fortiedr
     package_version: 1.22.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: fortinet_fortigate
     integration: fortinet_fortigate
-    package_version: 1.37.0
+    package_version: 1.37.1
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: fortinet_fortimail
     integration: fortinet_fortimail
     package_version: 2.19.1
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: fortinet_fortimanager
     integration: fortinet_fortimanager
     package_version: 2.18.1
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: fortinet_fortiproxy
     integration: fortinet_fortiproxy
     package_version: 1.4.2
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: google_workspace
     integration: google_workspace
     package_version: 3.15.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: jumpcloud
     integration: jumpcloud
     package_version: 1.25.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: m365_defender
     integration: m365_defender
     package_version: 5.23.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: microsoft_defender_endpoint
     integration: microsoft_defender_endpoint
     package_version: 4.15.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: mimecast
     integration: mimecast
     package_version: 3.9.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: o365
     integration: o365
     package_version: 4.1.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: opencanary
     integration: opencanary
     package_version: 1.1.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: panw
     integration: panw
     package_version: 5.5.3
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: pfsense
     integration: pfsense
     package_version: 1.25.4
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: proofpoint_essentials
     integration: proofpoint_essentials
     package_version: 1.3.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: proofpoint_tap
     integration: proofpoint_tap
     package_version: 1.34.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: qnap_nas
     integration: qnap_nas
     package_version: 1.26.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: sentinel_one
     integration: sentinel_one
     package_version: 2.15.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: sonicwall_firewall
     integration: sonicwall_firewall
     package_version: 1.22.1
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: sophos
     integration: sophos
     package_version: 3.17.2
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: sophos_central
     integration: sophos_central
     package_version: 1.26.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: stormshield
     integration: stormshield
     package_version: 1.6.1
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: suricata
     integration: suricata
     package_version: 2.27.1
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: sysmon_linux
     integration: sysmon_linux
     package_version: 1.9.1
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: trend_micro_vision_one
     integration: trend_micro_vision_one
     package_version: 2.14.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: veeam
     integration: veeam
     package_version: 0.1.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: vsphere
     integration: vsphere
     package_version: 1.26.0
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: watchguard_firebox
     integration: watchguard_firebox
     package_version: 1.6.4
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: windows
     integration: windows
     package_version: 3.13.1
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
   - package: zeek
     integration: zeek
     package_version: 5.0.2
     license: Elastic-2.0
-    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
-    retrieved: '2026-11-30'
+    commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+    retrieved: '2026-12-07'
 zenodo/ait-ads:
   record: '8263181'
   doi: 10.5281/zenodo.8263181
@@ -286,7 +286,7 @@ zenodo/ait-ads:
     per_rule: 3
   sha256: 9f0595c4ebe56ac9223763881f55369dd4f249a8108064e4ae108eb3309aeeb9
   md5: 43db6b1f0996e0024befd617706c50e9
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
 splunk/attack_data:
   commit: 683dcf2d57ef4ce095fd2687841385f5ba80735c
   license: Apache-2.0

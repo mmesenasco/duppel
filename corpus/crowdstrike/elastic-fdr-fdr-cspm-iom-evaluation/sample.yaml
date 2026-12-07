@@ -6,14 +6,14 @@ files:
 - test-fdr-cspm-iom-evaluation.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/crowdstrike/data_stream/fdr/_dev/test/pipeline/test-fdr-cspm-iom-evaluation.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/crowdstrike/data_stream/fdr/_dev/test/pipeline/test-fdr-cspm-iom-evaluation.log
   package: crowdstrike
   package_version: 5.0.0
   data_stream: fdr
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: 566795a79f25d0490904d68feaefc416bd3237c7bf8bba4caa6034387ff8d59c
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:
