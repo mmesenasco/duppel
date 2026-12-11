@@ -8,7 +8,7 @@ exactly what it sent. Whatever system receives them can then be checked against 
 
 ## What it does
 - **Corpus.** Vendor-format samples with their provenance and licence, one set per source file
-  (`corpus/<integration>/<set>/`): about 700 sets from over 45 integrations, checked every week
+  (`corpus/<integration>/<set>/`): about 1,100 sets from over 70 integrations, checked every week
   against their upstream sources. Includes labelled Wazuh alerts and recent Windows events from
   public attack data sets, output of the current Suricata and Zeek generated from public captures, labelled industrial
   traffic (Modbus, EtherNet/IP) and Windows Server 2025 events recorded on GitHub-hosted runners.

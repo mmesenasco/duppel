@@ -1,0 +1,20 @@
+integration: pulse_connect_secure
+description: Elastic pipeline test samples, package pulse_connect_secure, data stream
+  log, file test-log-admin.log.
+format: lines
+files:
+- test-log-admin.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/pulse_connect_secure/data_stream/log/_dev/test/pipeline/test-log-admin.log
+  package: pulse_connect_secure
+  package_version: 2.6.2
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 06dd6998626845f05b9956001e61e436c0fe2fccf4925a1a2b93e3de561ec748
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-log-admin.log-expected.json

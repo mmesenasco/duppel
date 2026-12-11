@@ -1,0 +1,20 @@
+integration: modsecurity
+description: Elastic pipeline test samples, package modsecurity, data stream auditlog,
+  file test-apache-audit.log.
+format: lines
+files:
+- test-apache-audit.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/modsecurity/data_stream/auditlog/_dev/test/pipeline/test-apache-audit.log
+  package: modsecurity
+  package_version: 1.24.0
+  data_stream: auditlog
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: dfd48cefa04ed48be20d8f5f86711d1060c0bc47085f821f1e8716f3fee89d81
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-apache-audit.log-expected.json

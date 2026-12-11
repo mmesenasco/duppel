@@ -1,0 +1,20 @@
+integration: f5_bigip
+description: Elastic pipeline test samples, package f5_bigip, data stream log, file
+  test-pipeline-bigip-asm.log.
+format: lines
+files:
+- test-pipeline-bigip-asm.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/f5_bigip/data_stream/log/_dev/test/pipeline/test-pipeline-bigip-asm.log
+  package: f5_bigip
+  package_version: 1.29.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 5fbfb18c9cd3ed1bbac7ffadf2b020120d7e27089d84480adfffd477f0cd5f89
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-pipeline-bigip-asm.log-expected.json

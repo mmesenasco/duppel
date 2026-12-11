@@ -1,0 +1,21 @@
+integration: ti_opencti
+description: Elastic pipeline test samples, package ti_opencti, data stream indicator,
+  file test-ipv4-addr-createdby-is-null.json.
+format: json
+files:
+- test-ipv4-addr-createdby-is-null.json
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/ti_opencti/data_stream/indicator/_dev/test/pipeline/test-ipv4-addr-createdby-is-null.json
+  package: ti_opencti
+  package_version: 2.19.0
+  data_stream: indicator
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 823a01ec8435a24094e340a0c1b3b4ae5d0412a0b86ce6368da71ba3ab1870f3
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: 'Test samples written or collected by Elastic; may be synthetic or from old
+    firmware. Pre-parsed documents with no original text: each is sent as compact
+    JSON.'
+reference:
+- reference/test-ipv4-addr-createdby-is-null.json-expected.json

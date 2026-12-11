@@ -1,0 +1,25 @@
+integration: citrix_adc
+description: Elastic pipeline test samples, package citrix_adc, data stream log, file
+  test-citrix-native.json.
+format: json
+files:
+- test-citrix-native.json
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/citrix_adc/data_stream/log/_dev/test/pipeline/test-citrix-native.json
+  package: citrix_adc
+  package_version: 1.22.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 085b2cf856471cd08477804c6501b2293a3b6fb7bacf7762a399e666bfbe0c2a
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+message_field:
+- event.original
+- message
+- json
+- o365audit
+reference:
+- reference/test-citrix-native.json-expected.json

@@ -1,0 +1,20 @@
+integration: haproxy
+description: Elastic pipeline test samples, package haproxy, data stream log, file
+  test-error.log.
+format: lines
+files:
+- test-error.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/haproxy/data_stream/log/_dev/test/pipeline/test-error.log
+  package: haproxy
+  package_version: 1.19.1
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 2c712eb405a53ff4025b4784ca277116b18c6ddd5a6e098bb5ad8a7ebb58eee9
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-error.log-expected.json

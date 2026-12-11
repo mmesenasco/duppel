@@ -9,6 +9,24 @@ elastic/integrations:
     license: Elastic-2.0
     commit: a521b39f947eef832b62d37bdb63c7b53f23383d
     retrieved: '2026-12-07'
+  - package: apache
+    integration: apache
+    package_version: 3.0.2
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
+  - package: authentik
+    integration: authentik
+    package_version: 1.14.1
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
+  - package: azure
+    integration: azure
+    package_version: 1.41.0
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
   - package: barracuda_cloudgen_firewall
     integration: barracuda_cloudgen_firewall
     package_version: 1.17.0
@@ -27,6 +45,12 @@ elastic/integrations:
     license: Elastic-2.0
     commit: a521b39f947eef832b62d37bdb63c7b53f23383d
     retrieved: '2026-12-07'
+  - package: cef
+    integration: cef
+    package_version: 2.24.0
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
   - package: checkpoint
     integration: checkpoint
     package_version: 1.51.1
@@ -51,6 +75,18 @@ elastic/integrations:
     license: Elastic-2.0
     commit: a521b39f947eef832b62d37bdb63c7b53f23383d
     retrieved: '2026-12-07'
+  - package: cisco_ios
+    integration: cisco_ios
+    package_version: 1.37.0
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
+  - package: cisco_ise
+    integration: cisco_ise
+    package_version: 1.35.0
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
   - package: cisco_meraki
     integration: cisco_meraki
     package_version: 1.32.0
@@ -63,6 +99,12 @@ elastic/integrations:
     license: Elastic-2.0
     commit: a521b39f947eef832b62d37bdb63c7b53f23383d
     retrieved: '2026-12-07'
+  - package: citrix_adc
+    integration: citrix_adc
+    package_version: 1.22.0
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
   - package: cloudflare_logpush
     integration: cloudflare_logpush
     package_version: 2.7.1
@@ -81,12 +123,24 @@ elastic/integrations:
     license: Elastic-2.0
     commit: a521b39f947eef832b62d37bdb63c7b53f23383d
     retrieved: '2026-12-07'
+  - package: entityanalytics_entra_id
+    integration: entityanalytics_entra_id
+    package_version: 1.15.1
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
   - package: eset_protect
     integration: eset_protect
     package_version: 2.9.1
     license: Elastic-2.0
     commit: a521b39f947eef832b62d37bdb63c7b53f23383d
     retrieved: '2026-12-07'
+  - package: f5_bigip
+    integration: f5_bigip
+    package_version: 1.29.0
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
   - package: fortinet_forticlient
     integration: fortinet_forticlient
     package_version: 1.12.1
@@ -129,12 +183,30 @@ elastic/integrations:
     license: Elastic-2.0
     commit: a521b39f947eef832b62d37bdb63c7b53f23383d
     retrieved: '2026-12-07'
+  - package: haproxy
+    integration: haproxy
+    package_version: 1.19.1
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
   - package: jumpcloud
     integration: jumpcloud
     package_version: 1.25.0
     license: Elastic-2.0
     commit: a521b39f947eef832b62d37bdb63c7b53f23383d
     retrieved: '2026-12-07'
+  - package: juniper_srx
+    integration: juniper_srx
+    package_version: 1.29.0
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
+  - package: keycloak
+    integration: keycloak
+    package_version: 1.33.0
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
   - package: m365_defender
     integration: m365_defender
     package_version: 5.23.0
@@ -153,12 +225,30 @@ elastic/integrations:
     license: Elastic-2.0
     commit: a521b39f947eef832b62d37bdb63c7b53f23383d
     retrieved: '2026-12-07'
+  - package: modsecurity
+    integration: modsecurity
+    package_version: 1.24.0
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
+  - package: nginx
+    integration: nginx
+    package_version: 3.2.3
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
   - package: o365
     integration: o365
     package_version: 4.1.0
     license: Elastic-2.0
     commit: a521b39f947eef832b62d37bdb63c7b53f23383d
     retrieved: '2026-12-07'
+  - package: okta
+    integration: okta
+    package_version: 3.20.1
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
   - package: opencanary
     integration: opencanary
     package_version: 1.1.0
@@ -189,12 +279,30 @@ elastic/integrations:
     license: Elastic-2.0
     commit: a521b39f947eef832b62d37bdb63c7b53f23383d
     retrieved: '2026-12-07'
+  - package: pulse_connect_secure
+    integration: pulse_connect_secure
+    package_version: 2.6.2
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
   - package: qnap_nas
     integration: qnap_nas
     package_version: 1.26.0
     license: Elastic-2.0
     commit: a521b39f947eef832b62d37bdb63c7b53f23383d
     retrieved: '2026-12-07'
+  - package: qualys_vmdr
+    integration: qualys_vmdr
+    package_version: 6.23.0
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
+  - package: rapid7_insightvm
+    integration: rapid7_insightvm
+    package_version: 2.14.0
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
   - package: sentinel_one
     integration: sentinel_one
     package_version: 2.15.0
@@ -237,6 +345,48 @@ elastic/integrations:
     license: Elastic-2.0
     commit: a521b39f947eef832b62d37bdb63c7b53f23383d
     retrieved: '2026-12-07'
+  - package: tenable_io
+    integration: tenable_io
+    package_version: 4.16.0
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
+  - package: tenable_sc
+    integration: tenable_sc
+    package_version: 3.0.1
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
+  - package: ti_abusech
+    integration: ti_abusech
+    package_version: 5.4.0
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
+  - package: ti_misp
+    integration: ti_misp
+    package_version: 1.50.0
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
+  - package: ti_opencti
+    integration: ti_opencti
+    package_version: 2.19.0
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
+  - package: ti_otx
+    integration: ti_otx
+    package_version: 1.37.0
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
+  - package: traefik
+    integration: traefik
+    package_version: 2.7.0
+    license: Elastic-2.0
+    commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+    retrieved: '2026-12-11'
   - package: trend_micro_vision_one
     integration: trend_micro_vision_one
     package_version: 2.14.0

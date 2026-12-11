@@ -1,0 +1,20 @@
+integration: apache
+description: Elastic pipeline test samples, package apache, data stream access, file
+  test-access-ssl-request.log.
+format: lines
+files:
+- test-access-ssl-request.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/apache/data_stream/access/_dev/test/pipeline/test-access-ssl-request.log
+  package: apache
+  package_version: 3.0.2
+  data_stream: access
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 50be7fb2c029c497e11ff11471297e41106a8e27462ac2a02a1ea49eae42a962
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-access-ssl-request.log-expected.json

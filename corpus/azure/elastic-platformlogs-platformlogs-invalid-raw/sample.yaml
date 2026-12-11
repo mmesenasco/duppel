@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream platformlogs,
+  file test-platformlogs-invalid-raw.log.
+format: lines
+files:
+- test-platformlogs-invalid-raw.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/platformlogs/_dev/test/pipeline/test-platformlogs-invalid-raw.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: platformlogs
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 66ee8d3f2e1ca3d75ddb9b7ef769717722de9a775f2c063f712bd594367fd493
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-platformlogs-invalid-raw.log-expected.json

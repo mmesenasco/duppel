@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream platformlogs,
+  file test-platformlogs-identity.log.
+format: lines
+files:
+- test-platformlogs-identity.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/platformlogs/_dev/test/pipeline/test-platformlogs-identity.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: platformlogs
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 59064dcde719dc15d3a5631b7beb6cd6f876f37ac5b26b50c875c0301819e91e
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-platformlogs-identity.log-expected.json

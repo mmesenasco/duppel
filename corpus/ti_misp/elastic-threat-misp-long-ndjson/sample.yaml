@@ -1,0 +1,20 @@
+integration: ti_misp
+description: Elastic pipeline test samples, package ti_misp, data stream threat, file
+  test-misp-long-ndjson.log.
+format: lines
+files:
+- test-misp-long-ndjson.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/ti_misp/data_stream/threat/_dev/test/pipeline/test-misp-long-ndjson.log
+  package: ti_misp
+  package_version: 1.50.0
+  data_stream: threat
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: dd84b3de4dc30410623290a9295523cd2f4762670dd953901fb6709327dc546e
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-misp-long-ndjson.log-expected.json

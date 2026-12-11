@@ -1,0 +1,20 @@
+integration: cisco_ios
+description: Elastic pipeline test samples, package cisco_ios, data stream log, file
+  test-letter-severity.log.
+format: lines
+files:
+- test-letter-severity.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cisco_ios/data_stream/log/_dev/test/pipeline/test-letter-severity.log
+  package: cisco_ios
+  package_version: 1.37.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: c7422d5151ab60fccad110a7b51571acb2336850f1b46dfd67ec78bbfcf6d002
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-letter-severity.log-expected.json

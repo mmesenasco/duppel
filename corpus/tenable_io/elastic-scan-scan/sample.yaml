@@ -1,0 +1,20 @@
+integration: tenable_io
+description: Elastic pipeline test samples, package tenable_io, data stream scan,
+  file test-scan.log.
+format: lines
+files:
+- test-scan.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/tenable_io/data_stream/scan/_dev/test/pipeline/test-scan.log
+  package: tenable_io
+  package_version: 4.16.0
+  data_stream: scan
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: ad2e822495ca4670afcd18cc5880356ff2919602b4d6bdce6b27e20ec9b2f7d3
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-scan.log-expected.json

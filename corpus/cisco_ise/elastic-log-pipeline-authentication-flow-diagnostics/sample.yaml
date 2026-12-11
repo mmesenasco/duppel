@@ -1,0 +1,20 @@
+integration: cisco_ise
+description: Elastic pipeline test samples, package cisco_ise, data stream log, file
+  test-pipeline-authentication-flow-diagnostics.log.
+format: lines
+files:
+- test-pipeline-authentication-flow-diagnostics.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cisco_ise/data_stream/log/_dev/test/pipeline/test-pipeline-authentication-flow-diagnostics.log
+  package: cisco_ise
+  package_version: 1.35.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: e4c2a8b7dc482c5a1eb9258f72e8eb1b4d3af98777fe0740b40f8c6e0939e0b1
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-pipeline-authentication-flow-diagnostics.log-expected.json

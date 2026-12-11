@@ -1,0 +1,20 @@
+integration: cisco_ise
+description: Elastic pipeline test samples, package cisco_ise, data stream log, file
+  test-pipeline-radius-diagnostics.log.
+format: lines
+files:
+- test-pipeline-radius-diagnostics.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cisco_ise/data_stream/log/_dev/test/pipeline/test-pipeline-radius-diagnostics.log
+  package: cisco_ise
+  package_version: 1.35.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 44c8639de63704e3c3a05640bddf66b4402c8f92f517ceb066451fa5c62072e4
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-pipeline-radius-diagnostics.log-expected.json

@@ -1,0 +1,20 @@
+integration: cisco_ise
+description: Elastic pipeline test samples, package cisco_ise, data stream log, file
+  test-pipeline-threat-centric-nac.log.
+format: lines
+files:
+- test-pipeline-threat-centric-nac.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cisco_ise/data_stream/log/_dev/test/pipeline/test-pipeline-threat-centric-nac.log
+  package: cisco_ise
+  package_version: 1.35.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 87d452c9600b5690fb0061f2a35d783721f6b632bc735a33f2317c1ef611eddc
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-pipeline-threat-centric-nac.log-expected.json

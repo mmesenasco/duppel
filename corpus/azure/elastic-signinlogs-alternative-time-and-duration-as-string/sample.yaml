@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream signinlogs,
+  file test-alternative-time-and-duration-as-string.log.
+format: lines
+files:
+- test-alternative-time-and-duration-as-string.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/signinlogs/_dev/test/pipeline/test-alternative-time-and-duration-as-string.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: signinlogs
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 570e7ee54145cdd28b82796681d3c42c5cbe14c6be7878c6efa6b732593e91a3
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-alternative-time-and-duration-as-string.log-expected.json

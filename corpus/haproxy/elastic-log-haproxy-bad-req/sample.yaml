@@ -1,0 +1,20 @@
+integration: haproxy
+description: Elastic pipeline test samples, package haproxy, data stream log, file
+  test-haproxy-bad-req.log.
+format: lines
+files:
+- test-haproxy-bad-req.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/haproxy/data_stream/log/_dev/test/pipeline/test-haproxy-bad-req.log
+  package: haproxy
+  package_version: 1.19.1
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: bc2a58caa6e8b8ffa79d01862f132d0dc81c36f841c2318765d10c2c073ac10d
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-haproxy-bad-req.log-expected.json

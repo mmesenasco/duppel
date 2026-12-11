@@ -1,0 +1,20 @@
+integration: haproxy
+description: Elastic pipeline test samples, package haproxy, data stream log, file
+  test-httplog-no-headers.log.
+format: lines
+files:
+- test-httplog-no-headers.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/haproxy/data_stream/log/_dev/test/pipeline/test-httplog-no-headers.log
+  package: haproxy
+  package_version: 1.19.1
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 3d97ec6fac660472c0aa4d2eda5f4dd063202dfac210f1886140ff9392520582
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-httplog-no-headers.log-expected.json

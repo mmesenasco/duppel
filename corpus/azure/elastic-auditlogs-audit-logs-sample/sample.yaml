@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream auditlogs,
+  file test-audit-logs-sample.log.
+format: lines
+files:
+- test-audit-logs-sample.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/auditlogs/_dev/test/pipeline/test-audit-logs-sample.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: auditlogs
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 7defa21a8888f6c68e43649d9d39656ae3d35e4dbf5076edcfc0835a2c17cdff
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-audit-logs-sample.log-expected.json

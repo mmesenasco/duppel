@@ -1,0 +1,25 @@
+integration: citrix_adc
+description: Elastic pipeline test samples, package citrix_adc, data stream log, file
+  test-citrix-native-local-time.json.
+format: json
+files:
+- test-citrix-native-local-time.json
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/citrix_adc/data_stream/log/_dev/test/pipeline/test-citrix-native-local-time.json
+  package: citrix_adc
+  package_version: 1.22.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: d5460f762f56e27d152cf02c43027a1054dec2d736e190d9b268804e998744d9
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+message_field:
+- event.original
+- message
+- json
+- o365audit
+reference:
+- reference/test-citrix-native-local-time.json-expected.json

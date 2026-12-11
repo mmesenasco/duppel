@@ -18,6 +18,7 @@ from pathlib import Path
 
 PATTERNS: dict[str, re.Pattern[str]] = {
     "google-api-key": re.compile(r"AIza[0-9A-Za-z_\-]{35}"),
+    "google-oauth-token": re.compile(r"\bya29\.[0-9A-Za-z_\-]{20,}"),
     "aws-access-key": re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"),
     "github-token": re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,})\b"),
     "slack-token": re.compile(r"\bxox[abposr]-[A-Za-z0-9-]{10,}\b"),

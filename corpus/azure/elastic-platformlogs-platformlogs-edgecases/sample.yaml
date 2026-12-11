@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream platformlogs,
+  file test-platformlogs-edgecases.log.
+format: lines
+files:
+- test-platformlogs-edgecases.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/platformlogs/_dev/test/pipeline/test-platformlogs-edgecases.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: platformlogs
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: b3f3158ab832d92e2a6af9ba0bfdb065c353372a21bd11c4a272983b0407050e
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-platformlogs-edgecases.log-expected.json

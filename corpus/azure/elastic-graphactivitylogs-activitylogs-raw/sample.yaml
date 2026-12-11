@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream graphactivitylogs,
+  file test-activitylogs-raw.log.
+format: lines
+files:
+- test-activitylogs-raw.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/graphactivitylogs/_dev/test/pipeline/test-activitylogs-raw.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: graphactivitylogs
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 8afe0500694b72a2f7057644fd2bf2f31c8873042178f3ce18aabbb106258772
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-activitylogs-raw.log-expected.json
