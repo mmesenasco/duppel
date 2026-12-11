@@ -47,6 +47,13 @@ regenerate that file before each test and do not commit it. Each content listing
 receiver that polls repeatedly sees the same records again: deduplication on its side is part of what
 gets tested.
 
+## Pull feeds
+Threat intelligence and vulnerability feeds (KEV, EPSS, RSS advisories, MISP, TAXII 2.1) and the
+CrowdSec Local API are served by duppel itself during a run, at the `feed` endpoints of the target
+file ([feeds.md](feeds.md)). Point the receiver's feed URLs at duppel's address and port; in compose,
+the duppel container on `duppel-range`. Set `linger` longer than the receiver's poll interval, and use
+`feed-requests.jsonl` to see what the receiver fetched and when.
+
 ## Network sources and sender addresses
 Receivers that accept syslog only from listed senders must list the address duppel sends from. In
 compose this is the duppel container's address on `duppel-range`; give it a fixed address in the

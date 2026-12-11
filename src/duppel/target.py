@@ -1,7 +1,10 @@
 """The target: where the receiving system listens, and optional hooks around a run.
 
 duppel knows nothing about the receiving system. A target file lists named endpoints; scenarios send
-to endpoint names, so the same scenario runs against any receiver.
+to endpoint names, so the same scenario runs against any receiver. An endpoint of kind ``feed`` is the
+other way round: duppel listens there during the run and the receiver polls it (``host`` and ``port``
+to listen on, optional ``api_key``, ``tls_cert``/``tls_key``, and ``linger``, how long to keep serving
+after the last message).
 
 Values may use ``${VAR}`` to read environment variables (tokens, hosts).
 """
@@ -18,7 +21,7 @@ import yaml
 
 from .framing import HEADERS, TCP_FRAMING
 
-KINDS = ("udp", "tcp", "tls", "http")
+KINDS = ("udp", "tcp", "tls", "http", "feed")
 _VAR = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")
 
 
@@ -61,6 +64,11 @@ class Endpoint:
     hmac_secret: str | None = None
     hmac_header: str = "X-Signature"
     batch: bool = False
+    # kind feed: duppel listens on host:port and serves pull feeds (see duppel.feedserver)
+    api_key: str | None = None
+    tls_cert: str | None = None
+    tls_key: str | None = None
+    linger: float = 0.0
 
 
 @dataclass
@@ -68,6 +76,15 @@ class Target:
     endpoints: dict[str, Endpoint]
     hooks: dict[str, str] = field(default_factory=dict)
     path: Path | None = None
+
+
+def _seconds(value: Any) -> float:
+    from .scenario import ScenarioError, parse_duration
+
+    try:
+        return parse_duration(value)
+    except ScenarioError as exc:
+        raise TargetError(str(exc)) from exc
 
 
 def _endpoint(name: str, spec: dict[str, Any]) -> Endpoint:
@@ -91,8 +108,16 @@ def _endpoint(name: str, spec: dict[str, Any]) -> Endpoint:
         hmac_secret=spec.get("hmac_secret"),
         hmac_header=spec.get("hmac_header", "X-Signature"),
         batch=bool(spec.get("batch", False)),
+        api_key=spec.get("api_key") or None,
+        tls_cert=spec.get("tls_cert"),
+        tls_key=spec.get("tls_key"),
+        linger=_seconds(spec.get("linger", 0)),
     )
-    if kind == "http":
+    if kind == "feed":
+        ep.host = ep.host or "0.0.0.0"
+        if not ep.port:
+            raise TargetError(f"endpoint {name}: feed needs the port duppel listens on")
+    elif kind == "http":
         if not ep.url:
             raise TargetError(f"endpoint {name}: http needs url")
     elif not ep.host or not ep.port:

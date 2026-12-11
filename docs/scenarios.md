@@ -30,6 +30,8 @@ Exactly one of:
   A glob (`fortinet_fortigate/*`, `wazuh/ait-ads-*`) sends every matching set in name order; each
   message keeps its own set as `origin`.
 - `file`: a file produced at run time, one record per line, for example `runs/suricata/eve.json`.
+- `publish` / `withdraw` with `item`, `items` or `sample`: put items on a pull feed that duppel
+  serves at a `feed` endpoint (KEV, EPSS, RSS, MISP, TAXII, CrowdSec), see [feeds.md](feeds.md).
 - `silence`: a duration during which the endpoint gets nothing. No message is sent; the stretch is
   recorded in `run.json` (see [contract.md](contract.md#markers)) and the run lasts until it ends.
 

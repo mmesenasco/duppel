@@ -45,11 +45,13 @@ Receivers that accept syslog only from listed senders need that address listed.
 | `labels` | ground truth from the scenario and the sample set (`truth`, `technique`, `tactic`, `kind`, `synthetic`, …) |
 | `sha256` | of the exact bytes sent before framing |
 | `payload` | the message as sent, header included |
+| `feed` | feed steps only: `{feed, action, channel}`; `transport` is `feed` and `payload` the item as served |
 | `retime_shift_s` | present when the record's timestamps were moved (`retime`): seconds added to each of them |
 | `error` | present only if sending failed |
 
 `run.json` in the same directory records the scenario, the endpoints used, start and end times,
-`speed`, `retime`, counts, hook exit codes and `markers`. Labels are free-form; the conventions are in
+`speed`, `retime`, counts, hook exit codes and `markers`. With `feed` endpoints,
+`feed-requests.jsonl` lists every request the receiver made to them ([feeds.md](feeds.md)). Labels are free-form; the conventions are in
 [scenarios.md](scenarios.md).
 
 ### Markers
