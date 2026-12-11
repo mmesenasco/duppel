@@ -6,14 +6,14 @@ files:
 - test-empty.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cisco_duo/data_stream/offline_enrollment/_dev/test/pipeline/test-empty.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/cisco_duo/data_stream/offline_enrollment/_dev/test/pipeline/test-empty.log
   package: cisco_duo
   package_version: 2.15.1
   data_stream: offline_enrollment
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: ba5122ff8740b3e4249a209a8aa24066e2c5789f4b50b1712be1448a938037ab
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

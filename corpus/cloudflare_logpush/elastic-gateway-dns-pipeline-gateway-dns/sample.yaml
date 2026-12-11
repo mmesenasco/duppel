@@ -6,14 +6,14 @@ files:
 - test-pipeline-gateway-dns.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cloudflare_logpush/data_stream/gateway_dns/_dev/test/pipeline/test-pipeline-gateway-dns.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/cloudflare_logpush/data_stream/gateway_dns/_dev/test/pipeline/test-pipeline-gateway-dns.log
   package: cloudflare_logpush
-  package_version: 2.6.0
+  package_version: 2.7.1
   data_stream: gateway_dns
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: 3fb0727cfd0cc7df145f61140fbe9a955d7da428066da375326d5ca932ab1d66
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

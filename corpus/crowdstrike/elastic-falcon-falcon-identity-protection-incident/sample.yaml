@@ -6,14 +6,14 @@ files:
 - test-falcon-identity-protection-incident.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/crowdstrike/data_stream/falcon/_dev/test/pipeline/test-falcon-identity-protection-incident.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/crowdstrike/data_stream/falcon/_dev/test/pipeline/test-falcon-identity-protection-incident.log
   package: crowdstrike
   package_version: 5.0.0
   data_stream: falcon
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: b177f6ef9ffaeaf4b80d551976c6d4b8b19576243d5f1a8bd6a2fb73f7a7696e
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

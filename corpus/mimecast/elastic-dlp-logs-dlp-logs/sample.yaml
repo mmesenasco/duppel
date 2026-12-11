@@ -6,14 +6,14 @@ files:
 - test-dlp-logs.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/mimecast/data_stream/dlp_logs/_dev/test/pipeline/test-dlp-logs.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/mimecast/data_stream/dlp_logs/_dev/test/pipeline/test-dlp-logs.log
   package: mimecast
   package_version: 3.9.0
   data_stream: dlp_logs
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: d73ce63e4af8b6ea1ef418c6efbb8f8aa47edd764d5ceb962aefc4a29c36f049
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

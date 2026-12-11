@@ -5,14 +5,14 @@ files:
 - test-ntp.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/zeek/data_stream/ntp/_dev/test/pipeline/test-ntp.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/zeek/data_stream/ntp/_dev/test/pipeline/test-ntp.log
   package: zeek
   package_version: 5.0.2
   data_stream: ntp
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: 89c9199fe03d390309d6eeee8242ac1d610b97d021b67f2862963a589ecbfb50
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

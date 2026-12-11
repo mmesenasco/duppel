@@ -5,14 +5,14 @@ files:
 - test-ssl.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/zeek/data_stream/ssl/_dev/test/pipeline/test-ssl.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/zeek/data_stream/ssl/_dev/test/pipeline/test-ssl.log
   package: zeek
   package_version: 5.0.2
   data_stream: ssl
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: 8f5d7dabed5f545c9a1ea8670d0b255ad2dbe69db5e649d9adbf45f84ee7efc5
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

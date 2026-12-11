@@ -6,14 +6,14 @@ files:
 - test-asa-fix.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cisco_asa/data_stream/log/_dev/test/pipeline/test-asa-fix.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/cisco_asa/data_stream/log/_dev/test/pipeline/test-asa-fix.log
   package: cisco_asa
   package_version: 2.48.0
   data_stream: log
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: 0e5e2534d34ab90f25b86002a27dd40dbfa89786eca11cb1d0edd799d5e8ca95
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

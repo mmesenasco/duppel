@@ -6,14 +6,14 @@ files:
 - test-groups.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/google_workspace/data_stream/groups/_dev/test/pipeline/test-groups.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/google_workspace/data_stream/groups/_dev/test/pipeline/test-groups.log
   package: google_workspace
   package_version: 3.15.0
   data_stream: groups
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: 812052d583e1289004fccde93d9f24ec884ae53c3d1ab2fa21134cdec2ba7a17
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

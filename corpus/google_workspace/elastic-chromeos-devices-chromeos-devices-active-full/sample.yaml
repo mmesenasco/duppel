@@ -6,14 +6,14 @@ files:
 - test-chromeos-devices-active-full.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/google_workspace/data_stream/chromeos_devices/_dev/test/pipeline/test-chromeos-devices-active-full.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/google_workspace/data_stream/chromeos_devices/_dev/test/pipeline/test-chromeos-devices-active-full.log
   package: google_workspace
   package_version: 3.15.0
   data_stream: chromeos_devices
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: c2eb111a9dd499472929aa46bef8bd25bc3d37576b99443bc82f95dbe2b73e5d
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

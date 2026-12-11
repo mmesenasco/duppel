@@ -6,14 +6,14 @@ files:
 - test-filtered.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cisco_ftd/data_stream/log/_dev/test/pipeline/test-filtered.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/cisco_ftd/data_stream/log/_dev/test/pipeline/test-filtered.log
   package: cisco_ftd
   package_version: 3.15.0
   data_stream: log
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: ce65ab419940d22697ce89cc2c222b900696c2c858d6f34f4d78c7570f43e04d
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

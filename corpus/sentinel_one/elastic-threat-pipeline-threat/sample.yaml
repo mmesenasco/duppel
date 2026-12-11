@@ -6,14 +6,14 @@ files:
 - test-pipeline-threat.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/sentinel_one/data_stream/threat/_dev/test/pipeline/test-pipeline-threat.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/sentinel_one/data_stream/threat/_dev/test/pipeline/test-pipeline-threat.log
   package: sentinel_one
   package_version: 2.15.0
   data_stream: threat
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: f5fdd8eac662dd4eda40b044207633574b5cef5f82df3eefdcc80bbf4c8f8d3a
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

@@ -6,14 +6,14 @@ files:
 - test-threat.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/proofpoint_essentials/data_stream/threat/_dev/test/pipeline/test-threat.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/proofpoint_essentials/data_stream/threat/_dev/test/pipeline/test-threat.log
   package: proofpoint_essentials
   package_version: 1.3.0
   data_stream: threat
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: 8f2dc6fd3965d380e6ef51cf2cba475783b054204f3e216c6792632a66eeb254
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

@@ -6,14 +6,14 @@ files:
 - test-302303-302304.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cisco_asa/data_stream/log/_dev/test/pipeline/test-302303-302304.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/cisco_asa/data_stream/log/_dev/test/pipeline/test-302303-302304.log
   package: cisco_asa
   package_version: 2.48.0
   data_stream: log
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: 880235cf1b99dbc5c5389c23951e9015e0f8cf8135bb3412736d85f3b8d1e9bb
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

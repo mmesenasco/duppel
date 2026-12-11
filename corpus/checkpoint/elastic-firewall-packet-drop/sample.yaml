@@ -6,14 +6,14 @@ files:
 - test-packet-drop.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/checkpoint/data_stream/firewall/_dev/test/pipeline/test-packet-drop.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/checkpoint/data_stream/firewall/_dev/test/pipeline/test-packet-drop.log
   package: checkpoint
   package_version: 1.51.1
   data_stream: firewall
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: c6e2da64fea257491f9a716cc8d45cc54db6a9840c624bf1713243e0678e8e14
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

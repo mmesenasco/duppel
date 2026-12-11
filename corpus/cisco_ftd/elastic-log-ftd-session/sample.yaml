@@ -6,14 +6,14 @@ files:
 - test-ftd-session.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cisco_ftd/data_stream/log/_dev/test/pipeline/test-ftd-session.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/cisco_ftd/data_stream/log/_dev/test/pipeline/test-ftd-session.log
   package: cisco_ftd
   package_version: 3.15.0
   data_stream: log
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: 3c14f8cf1619f20f14d74d9667e0f9aa24bbe80e4e89023cd94f5a0899931468
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

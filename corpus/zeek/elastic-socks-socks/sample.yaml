@@ -6,14 +6,14 @@ files:
 - test-socks.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/zeek/data_stream/socks/_dev/test/pipeline/test-socks.log
+  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/zeek/data_stream/socks/_dev/test/pipeline/test-socks.log
   package: zeek
   package_version: 5.0.2
   data_stream: socks
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
   sha256: 419f94679d8442e3aa65d96a9597f9b3eef606701c7bb6d08593ba6d96579f3f
   license: Elastic-2.0
-  retrieved: '2026-11-30'
+  retrieved: '2026-12-07'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:
