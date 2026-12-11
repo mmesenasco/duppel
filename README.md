@@ -18,8 +18,13 @@ exactly what it sent. Whatever system receives them can then be checked against 
   benign, ATT&CK technique, synthetic or captured). See [docs/scenarios.md](docs/scenarios.md).
 - **Transports.** Syslog over UDP, TCP and TLS (RFC 3164 or RFC 5424 headers, newline or
   octet-counted framing) and HTTP webhooks (bearer tokens, HMAC signatures).
+- **Pull feeds on the timeline.** During a run duppel serves KEV, EPSS, RSS advisories, MISP, TAXII 2.1
+  and the CrowdSec Local API, and the scenario decides when each item appears or is withdrawn; every
+  request the receiver makes is logged. See [docs/feeds.md](docs/feeds.md).
 - **Mocks for pull sources.** An Office 365 Management Activity API mock built from the corpus, served
   by [`elastic/stream`](https://github.com/elastic/stream) behind a TLS front with a test CA.
+- **Current timestamps.** `retime` moves the timestamps inside replayed records to their send time,
+  keeping their format; `pace: original` replays a capture with its own rhythm.
 - **Real engines in containers.** Suricata reading pcaps produces genuine EVE JSON to replay.
 - **Manifest.** Every run writes `manifest.jsonl`, one line per message sent, with its labels: the
   contract with any receiver. See [docs/contract.md](docs/contract.md).
@@ -60,6 +65,7 @@ duppel import elastic --package NAME [...] | --registered [--update] [--checkout
 duppel scenario list|render NAME [--speed X] [--retime]
 duppel run NAME --target FILE [--speed X] [--retime] [--dry-run]
 duppel sink [--udp PORT] [--tcp PORT] [--http PORT] [--out FILE]
+duppel run intel-match --target FILE                          # also serves pull feeds (KEV, EPSS, RSS, MISP, TAXII, CrowdSec)
 duppel mock o365 [--set SET ...] [--tenant ID] [--retime --out FILE]
 duppel sanitize IN OUT [--map-private] [--rules sanitize.local.yaml]
 duppel check-forbidden [--env DUPPEL_FORBIDDEN] [--require]
