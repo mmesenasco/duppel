@@ -262,7 +262,8 @@ def main() -> None:
         for name, *_ in steps:
             (logs / f"{name}.log").touch()
         return
-    start = datetime.now(UTC).replace(microsecond=0)
+    # one minute per step, ending now: no line lies in the future when the product reads it
+    start = datetime.now(UTC).replace(microsecond=0) - timedelta(minutes=len(steps) + 1)
     with (out / "timeline.jsonl").open("w", encoding="utf-8") as timeline:
         for i, (name, generate, kind, ip, labels) in enumerate(steps):
             lines = generate(start + timedelta(seconds=60 * i), ip)

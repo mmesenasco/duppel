@@ -13,7 +13,7 @@ image="wazuh/wazuh-manager:$version"
 docker pull -q "$image"
 
 python3 "$here/scripts/product_inputs.py" wazuh "$out" --create
-docker run -d --name wazuh -v "$out/logs:/logs" "$image" >/dev/null
+docker run -d --name wazuh --hostname wazuh-manager -v "$out/logs:/logs" "$image" >/dev/null
 wait_running() {
   for _ in $(seq 1 60); do
     # a daemon writes its pid file once it runs; a restart removes and rewrites them

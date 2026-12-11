@@ -14,9 +14,9 @@ image="crowdsecurity/crowdsec:$version"
 key=$(openssl rand -hex 16)
 docker pull -q "$image"
 
-docker run -d --name crowdsec -p 127.0.0.1:8080:8080 \
+docker run -d --name crowdsec --hostname crowdsec -p 127.0.0.1:8080:8080 \
   -e COLLECTIONS="crowdsecurity/nginx crowdsecurity/sshd crowdsecurity/base-http-scenarios crowdsecurity/http-cve" \
-  -e BOUNCER_KEY_duppel="$key" -e DISABLE_ONLINE_API=true \
+  -e BOUNCER_KEY_duppel="$key" -e DISABLE_ONLINE_API=true -e CROWDSEC_BYPASS_DB_VOLUME_CHECK=true \
   -v "$out/logs:/logs" "$image" >/dev/null
 for _ in $(seq 1 60); do
   docker exec crowdsec cscli lapi status >/dev/null 2>&1 && break
