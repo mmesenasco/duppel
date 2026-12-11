@@ -17,8 +17,8 @@ hooks:
 
 | Field | Values | Notes |
 |---|---|---|
-| `kind` | `udp`, `tcp`, `tls`, `http` | |
-| `host`, `port` | | syslog kinds |
+| `kind` | `udp`, `tcp`, `tls`, `http`, `mqtt`, `feed` | `feed`: duppel listens, see [feeds.md](feeds.md) |
+| `host`, `port` | | syslog kinds and `mqtt` (port 1883, or 8883 with `tls`) |
 | `url` | | `http` |
 | `header` | `none`, `rfc3164`, `rfc5424` | records that already start with `<PRI>` are sent as captured |
 | `tcp_framing` | `lf`, `octet` | RFC 6587 |
@@ -26,6 +26,9 @@ hooks:
 | `tls_ca`, `tls_insecure` | | for `tls` and `https` |
 | `headers` | map | added to every HTTP request |
 | `hmac_secret`, `hmac_header` | | adds `<header>: sha256=<hex HMAC-SHA256 of the body>` |
+| `topic` | | `mqtt`, required; `{field}` or `{a.b}` takes a field of a JSON record (`unknown` when absent) |
+| `qos`, `retain`, `client_id` | `0` or `1`; `false`; `duppel` | `mqtt` (MQTT 3.1.1, clean session; QoS 1 waits for PUBACK) |
+| `username`, `password`, `tls` | | `mqtt`; with `tls`, `tls_ca` and `tls_insecure` apply |
 
 `${VAR}` reads an environment variable; a missing variable is an error, never an empty string.
 

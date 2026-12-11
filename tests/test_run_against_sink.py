@@ -12,7 +12,7 @@ from duppel.target import load_target
 
 
 def test_every_transport_reaches_the_sink(tmp_path: Path, mini_corpus: Path) -> None:
-    sink = Sink(tmp_path / "sink.jsonl").start()
+    sink = Sink(tmp_path / "sink.jsonl", mqtt=0).start()
     try:
         target_file = tmp_path / "target.yaml"
         target_file.write_text(f"""
@@ -21,6 +21,8 @@ endpoints:
   tcplf: {{kind: tcp, host: 127.0.0.1, port: {sink.ports["tcp"]}, tcp_framing: lf}}
   udp: {{kind: udp, host: 127.0.0.1, port: {sink.ports["udp"]}, header: rfc3164, hostname: fw}}
   web: {{kind: http, url: "http://127.0.0.1:{sink.ports["http"]}/in", hmac_secret: s3cret}}
+  bus: {{kind: mqtt, host: 127.0.0.1, port: {sink.ports["mqtt"]}, topic: "audit/{{Workload}}/events", qos: 1,
+         username: u, password: p}}
 hooks:
   collect: "test -s $DUPPEL_MANIFEST"
 """)
@@ -32,6 +34,7 @@ steps:
   - {to: tcplf, template: "plain line {{seq}}", repeat: 2}
   - {to: udp, template: "udp record"}
   - {to: web, sample: acme_idp/events}
+  - {to: bus, sample: acme_idp/events}
 """)
         result = run(
             load_scenario(scenario_file),
@@ -40,9 +43,9 @@ steps:
             tmp_path / "runs",
             speed=0,
         )
-        assert (result.sent, result.failed, result.collect_exit) == (8, 0, 0)
+        assert (result.sent, result.failed, result.collect_exit) == (10, 0, 0)
         deadline = time.monotonic() + 5
-        while sink.count < 8 and time.monotonic() < deadline:
+        while sink.count < 10 and time.monotonic() < deadline:
             time.sleep(0.05)
     finally:
         sink.stop()
@@ -54,7 +57,9 @@ steps:
     assert any(p.startswith("<134>1 ") and p.endswith('action="deny" src=203.0.113.9') for p in payloads)
     assert "<134>pre-headered" in payloads
     assert any(p.startswith("<134>") and " fw " in p and p.endswith("udp record") for p in payloads)
-    assert {m["transport"] for m in manifest} == {"tcp", "udp", "http"}
+    assert {m["transport"] for m in manifest} == {"tcp", "udp", "http", "mqtt"}
+    topics = sorted(r["topic"] for r in received if r["transport"] == "mqtt")
+    assert topics == ["audit/AzureActiveDirectory/events", "audit/Exchange/events"]
     assert json.loads((result.run_dir / "run.json").read_text())["collect_exit"] == 0
 
 

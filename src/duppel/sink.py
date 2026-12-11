@@ -1,5 +1,8 @@
 """A neutral receiver: records everything it gets, one JSON line per message.
 
+MQTT: the sink acknowledges a publisher's session and records each message with its topic; it is
+not a broker and forwards nothing.
+
 Used by duppel's own tests and CI, and to see exactly what a scenario puts on the wire.
 TCP accepts newline-delimited and octet-counted framing (detected per message).
 """
@@ -15,6 +18,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import IO
 
+from .mqtt import serve_client
+
 
 class _Recorder:
     def __init__(self, out: IO[str]) -> None:
@@ -22,11 +27,12 @@ class _Recorder:
         self.lock = threading.Lock()
         self.count = 0
 
-    def record(self, transport: str, peer: str, payload: bytes) -> None:
+    def record(self, transport: str, peer: str, payload: bytes, **extra: str) -> None:
         line = {
             "received_at": datetime.now(UTC).isoformat(timespec="microseconds"),
             "transport": transport,
             "peer": peer,
+            **extra,
             "payload": payload.decode("utf-8", errors="replace"),
         }
         with self.lock:
@@ -60,7 +66,9 @@ def _read_tcp_messages(rfile: IO[bytes]) -> list[bytes]:
 class Sink:
     """UDP, TCP and HTTP listeners on localhost (or any address) writing to one file."""
 
-    def __init__(self, out_path: Path, host: str = "127.0.0.1", udp: int = 0, tcp: int = 0, http: int = 0):
+    def __init__(
+        self, out_path: Path, host: str = "127.0.0.1", udp: int = 0, tcp: int = 0, http: int = 0, mqtt: int | None = None
+    ):
         self.out = out_path.open("a", encoding="utf-8")
         self.rec = _Recorder(self.out)
         self.servers: list[socketserver.BaseServer] = []
@@ -105,6 +113,18 @@ class Sink:
             server = ThreadingHTTPServer((host, http), H)
             self.servers.append(server)
             self.ports["http"] = server.server_address[1]
+
+        if mqtt is not None:
+
+            class M(socketserver.BaseRequestHandler):
+                def handle(self) -> None:
+                    peer = self.client_address[0]
+                    serve_client(self.request, lambda topic, body: rec.record("mqtt", peer, body, topic=topic))
+
+            server = socketserver.ThreadingTCPServer((host, mqtt), M)
+            server.daemon_threads = True
+            self.servers.append(server)
+            self.ports["mqtt"] = server.server_address[1]
 
         self.threads = [threading.Thread(target=s.serve_forever, daemon=True) for s in self.servers]
 

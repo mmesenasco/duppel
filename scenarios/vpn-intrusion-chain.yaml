@@ -1,0 +1,42 @@
+name: vpn-intrusion-chain
+description: >
+  An intrusion through the VPN, across two sources. The firewall logs thirty failed SSL VPN logins
+  from one address and then a tunnel from it; over the next ten minutes a Windows server shows
+  discovery, a new local administrator, encoded PowerShell, a web download, a scheduled task and a
+  cleared log. Firewall records are synthetic (FortiOS log reference fields). Windows events are real
+  ones recorded on a Windows Server 2025 runner while each step ran: the runner's own activity is mixed
+  in, so those sets keep `truth: unknown` with the simulated technique, and host names and addresses
+  in them are the runner's, not the tunnel's. Every record is retimed to its send time.
+seed: 21
+retime: true
+vars:
+  attacker: 198.51.100.66
+  user: alice
+  device: FGT-RANGE
+  devid: FGVM00RANGE0001
+steps:
+  - at: 0s
+    to: syslog
+    repeat: 30
+    every: 2s
+    template: >-
+      date={{date}} time={{time}} devname="{{device}}" devid="{{devid}}" eventtime={{epoch_ns}} tz="+0000"
+      logid="0101039426" type="event" subtype="vpn" level="alert" vd="root" logdesc="SSL VPN login fail"
+      action="ssl-login-fail" tunneltype="ssl-web" tunnelid=0 remip={{attacker}} user="{{user}}" group="N/A"
+      dst_host="N/A" reason="sslvpn_login_permission_denied" msg="SSL user failed to logged in"
+    labels: {truth: malicious, kind: authentication, technique: T1110.001, tactic: credential-access, phase: initial-access, synthetic: true}
+  - at: 65s
+    to: syslog
+    template: >-
+      date={{date}} time={{time}} devname="{{device}}" devid="{{devid}}" eventtime={{epoch_ns}} tz="+0000"
+      logid="0101039947" type="event" subtype="vpn" level="information" vd="root" logdesc="SSL VPN tunnel up"
+      action="tunnel-up" tunneltype="ssl-tunnel" tunnelid=1424 remip={{attacker}} tunnelip=10.212.134.200
+      user="{{user}}" group="sslvpn-users" dst_host="N/A" reason="tunnel established" msg="SSL tunnel established"
+    labels: {truth: malicious, kind: authentication, technique: T1078, tactic: initial-access, phase: initial-access, synthetic: true}
+  - {at: 2m, to: windows, sample: windows_xml/runner-2025-account-discovery-security, pace: original, max_gap: 5s, labels: {phase: discovery}}
+  - {at: 3m, to: windows, sample: windows_xml/runner-2025-create-local-account-security, pace: original, max_gap: 5s, labels: {phase: persistence}}
+  - {at: 4m, to: windows, sample: windows_xml/runner-2025-add-to-administrators-security, pace: original, max_gap: 5s, labels: {phase: privilege-escalation}}
+  - {at: 5m, to: windows, sample: windows_xml/runner-2025-encoded-powershell-powershell, pace: original, max_gap: 5s, labels: {phase: execution}}
+  - {at: 6m, to: windows, sample: windows_xml/runner-2025-web-download-sysmon, pace: original, max_gap: 5s, labels: {phase: command-and-control}}
+  - {at: 7m, to: windows, sample: windows_xml/runner-2025-scheduled-task-security, pace: original, max_gap: 5s, labels: {phase: persistence}}
+  - {at: 9m, to: windows, sample: windows_xml/runner-2025-clear-application-log-system, pace: original, max_gap: 5s, labels: {phase: defense-evasion}}
