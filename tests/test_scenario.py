@@ -113,3 +113,60 @@ steps:
 def test_unknown_mutation_is_rejected(tmp_path: Path) -> None:
     with pytest.raises(ScenarioError, match="unknown mutations shuffle"):
         load_scenario(_write(tmp_path, "name: t\nsteps:\n  - {to: fw, template: x, mutate: [shuffle]}\n"))
+
+
+def _timed_corpus(tmp_path: Path) -> Path:
+    d = tmp_path / "corpus" / "acme_fw" / "timed"
+    d.mkdir(parents=True)
+    (d / "fw.log").write_text(
+        "date=2020-05-01 time=10:00:00 action=deny n=1\n"
+        "date=2020-05-01 time=10:00:30 action=deny n=2\n"
+        "no timestamp n=3\n"
+        "date=2020-05-01 time=10:20:30 action=allow n=4\n"
+    )
+    (d / "sample.yaml").write_text(
+        "description: test\nformat: lines\nfiles: [fw.log]\nprovenance: {source: test, license: CC0-1.0, retrieved: 2026-01-01}\n"
+    )
+    return tmp_path / "corpus"
+
+
+def test_retime_moves_record_times_to_the_send_time(tmp_path: Path) -> None:
+    corpus = load_corpus(_timed_corpus(tmp_path))
+    sc = load_scenario(
+        _write(tmp_path, "name: t\nretime: true\nsteps:\n  - {at: 10s, to: fw, sample: acme_fw/timed, every: 5s}\n")
+    )
+    msgs = render(sc, corpus, START)
+    assert [m.payload for m in msgs] == [
+        "date=2026-01-02 time=03:04:15 action=deny n=1",
+        "date=2026-01-02 time=03:04:20 action=deny n=2",
+        "no timestamp n=3",
+        "date=2026-01-02 time=03:04:30 action=allow n=4",
+    ]
+    assert msgs[2].shift_s is None and msgs[0].shift_s is not None
+    # speed 10: the message planned at 10s goes out one second after the start
+    fast = render(sc, corpus, START, speed=10)
+    assert fast[0].payload.startswith("date=2026-01-02 time=03:04:06")
+    # off by default; a step can opt out of a scenario-wide retime
+    plain = load_scenario(_write(tmp_path, "name: t\nsteps:\n  - {to: fw, sample: acme_fw/timed}\n"))
+    assert render(plain, corpus, START)[0].payload.startswith("date=2020-05-01")
+    assert render(plain, corpus, START, retime_all=True)[0].payload.startswith("date=2026-01-02")
+
+
+def test_original_pace_with_max_gap(tmp_path: Path) -> None:
+    corpus = load_corpus(_timed_corpus(tmp_path))
+    sc = load_scenario(
+        _write(
+            tmp_path,
+            "name: t\nsteps:\n  - {at: 1m, to: fw, sample: acme_fw/timed, pace: original, max_gap: 2m, retime: true}\n",
+        )
+    )
+    msgs = render(sc, corpus, START)
+    assert [m.offset for m in msgs] == [60, 90, 90, 210]
+    assert msgs[-1].payload == "date=2026-01-02 time=03:07:35 action=allow n=4"
+
+
+def test_pace_needs_records_without_every(tmp_path: Path) -> None:
+    with pytest.raises(ScenarioError):
+        load_scenario(_write(tmp_path, "name: t\nsteps:\n  - {to: fw, sample: a/b, pace: original, every: 1s}\n"))
+    with pytest.raises(ScenarioError):
+        load_scenario(_write(tmp_path, "name: t\nsteps:\n  - {to: fw, sample: a/b, pace: fast}\n"))

@@ -28,9 +28,15 @@ timeline where an endpoint stays quiet, and the run lasts at least until its end
 malformed variant per mutation, labelled ``mutation: <name>``; ``mutate_size`` and ``mutate_depth``
 tune ``oversize`` and ``nesting``.
 
+``retime: true`` (on the scenario or a step) moves the timestamps inside sample and file records to
+the time each record is sent, keeping their format (see :mod:`duppel.retime`). ``pace: original``
+spaces a step's records as their own timestamps were spaced, from the step's ``at``; ``max_gap``
+shortens longer pauses. Together they replay a capture as if it were happening now.
+
 Placeholders: scenario and step ``vars``, plus ``{{date}}`` (YYYY-MM-DD), ``{{time}}`` (HH:MM:SS),
 ``{{iso}}``, ``{{epoch}}``, ``{{epoch_ns}}``, ``{{seq}}`` (1-based within the step) and
-``{{port}}`` (a random high port). Times are the planned send time of the message, in UTC.
+``{{port}}`` (a random high port). Times are the planned send time of the message, in UTC, at the
+run's speed.
 
 Scenarios state what is sent and what it is. They never state how a receiver should react:
 expectations belong to whoever tests a receiver.
@@ -50,6 +56,7 @@ import yaml
 
 from .corpus import SampleSet
 from .mutate import DEFAULT_DEPTH, DEFAULT_SIZE, MUTATIONS, mutate
+from .retime import NS, anchor_ns, retime
 
 _DURATION = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*(ms|s|m|h|d)?\s*$")
 _UNITS = {"ms": 0.001, "s": 1, "m": 60, "h": 3600, "d": 86400, None: 1}
@@ -77,6 +84,7 @@ class Message:
     step: int
     labels: dict[str, Any] = field(default_factory=dict)
     origin: str = ""
+    shift_s: float | None = None  # how far ``retime`` moved the record's timestamps
 
 
 @dataclass
@@ -98,6 +106,7 @@ class Scenario:
     steps: list[dict[str, Any]]
     vars: dict[str, Any] = field(default_factory=dict)
     seed: int = 0
+    retime: bool = False
     path: Path | None = None
 
     def endpoints(self) -> set[str]:
@@ -118,12 +127,18 @@ def load_scenario(path: Path) -> Scenario:
         unknown = [m for m in step.get("mutate") or [] if m not in MUTATIONS]
         if unknown:
             raise ScenarioError(f"{path}: step {i} has unknown mutations {', '.join(unknown)}")
+        if "pace" in step:
+            if step["pace"] != "original":
+                raise ScenarioError(f"{path}: step {i}: pace can only be 'original'")
+            if "template" in step or "silence" in step or "every" in step or int(step.get("repeat", 1)) != 1:
+                raise ScenarioError(f"{path}: step {i}: pace: original needs a sample or file step without every or repeat")
     return Scenario(
         name=raw["name"],
         description=raw.get("description", ""),
         steps=steps,
         vars=raw.get("vars") or {},
         seed=int(raw.get("seed", 0)),
+        retime=bool(raw.get("retime", False)),
         path=path,
     )
 
@@ -183,13 +198,47 @@ def _sources(
     return [(ln, f"file:{step['file']}", {}) for ln in _select(lines, step.get("select"))]
 
 
+def _original_pace(
+    sources: list[tuple[str, str, dict[str, Any]]], at: float, year: int, max_gap: float | None
+) -> list[tuple[float, tuple[str, str, dict[str, Any]]]]:
+    """Offsets that space the records as their own timestamps were, in time order."""
+    stamps: list[int | None] = [anchor_ns(record, year) for record, _, _ in sources]
+    known = [t for t in stamps if t is not None]
+    if not known:
+        return [(at, src) for src in sources]
+    last = min(known)
+    times = []
+    for t in stamps:
+        last = t if t is not None else last
+        times.append(last)
+    ordered = sorted(zip(times, sources, strict=True), key=lambda item: item[0])
+    out, offset, previous = [], at, ordered[0][0]
+    for t, src in ordered:
+        gap = (t - previous) / NS
+        offset += min(gap, max_gap) if max_gap is not None else gap
+        previous = t
+        out.append((offset, src))
+    return out
+
+
 def render_timeline(
     scenario: Scenario,
     corpus: dict[str, SampleSet],
     start: datetime,
     base_dir: Path | None = None,
+    *,
+    speed: float = 1.0,
+    retime_all: bool = False,
 ) -> tuple[list[Message], list[Marker]]:
-    """Expand a scenario into the ordered messages to send and the silence markers."""
+    """Expand a scenario into the ordered messages to send and the silence markers.
+
+    ``speed`` is the run's speed: a message planned at offset ``t`` is sent at ``start + t / speed``,
+    and its placeholders and retimed timestamps read that time. ``retime_all`` retimes every step.
+    """
+
+    def send_time(offset: float) -> datetime:
+        return start + timedelta(seconds=offset / speed) if speed > 0 else start
+
     rng = random.Random(scenario.seed)
     base_dir = base_dir or (scenario.path.parent if scenario.path else Path.cwd())
     messages: list[Message] = []
@@ -207,40 +256,50 @@ def render_timeline(
         mutations = list(step.get("mutate") or [])
         size = int(step.get("mutate_size", DEFAULT_SIZE))
         depth = int(step.get("mutate_depth", DEFAULT_DEPTH))
+        do_retime = retime_all or bool(step.get("retime", scenario.retime))
+        paced = step.get("pace") == "original"
+        if paced:
+            max_gap = parse_duration(step["max_gap"]) if "max_gap" in step else None
+            planned = _original_pace(sources, at, send_time(at).year, max_gap)
+        else:
+            planned = [(at, src) for _ in range(repeat) for src in sources]
 
-        seq = 0
-        for _ in range(repeat):
-            for payload, origin, origin_labels in sources:
-                when = start + timedelta(seconds=at + every * seq)
-                builtins = {
-                    "date": when.strftime("%Y-%m-%d"),
-                    "time": when.strftime("%H:%M:%S"),
-                    "iso": when.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
-                    "epoch": int(when.timestamp()),
-                    "epoch_ns": int(when.timestamp() * 1_000_000_000),
-                    "seq": seq + 1,
-                    "port": rng.randint(1024, 65535),
-                }
-                text = payload
-                if origin == "template" or step.get("substitute"):
-                    text = render_template(payload, {**builtins, **values})
-                variants = [(text, {})] if not mutations else []
-                for name in mutations:
-                    variant = mutate(text, name, rng, size=size, depth=depth)
-                    if variant is not None:
-                        variants.append((variant, {"mutation": name}))
-                for variant, extra in variants:
-                    messages.append(
-                        Message(
-                            offset=at + every * seq,
-                            endpoint=step["to"],
-                            payload=variant,
-                            step=index,
-                            labels={**origin_labels, **labels, **extra},
-                            origin=origin,
-                        )
+        seq = 0  # messages of the step so far; without pace, message n goes out at at + n * every
+        for paced_offset, (payload, origin, origin_labels) in planned:
+            when = send_time(paced_offset if paced else at + every * seq)
+            builtins = {
+                "date": when.strftime("%Y-%m-%d"),
+                "time": when.strftime("%H:%M:%S"),
+                "iso": when.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+                "epoch": int(when.timestamp()),
+                "epoch_ns": int(when.timestamp() * 1_000_000_000),
+                "seq": seq + 1,
+                "port": rng.randint(1024, 65535),
+            }
+            text = payload
+            if origin == "template" or step.get("substitute"):
+                text = render_template(payload, {**builtins, **values})
+            shift_s = None
+            if do_retime and origin != "template":
+                text, shift_s = retime(text, when)
+            variants = [(text, {})] if not mutations else []
+            for name in mutations:
+                variant = mutate(text, name, rng, size=size, depth=depth)
+                if variant is not None:
+                    variants.append((variant, {"mutation": name}))
+            for variant, extra in variants:
+                messages.append(
+                    Message(
+                        offset=paced_offset if paced else at + every * seq,
+                        endpoint=step["to"],
+                        payload=variant,
+                        step=index,
+                        labels={**origin_labels, **labels, **extra},
+                        origin=origin,
+                        shift_s=shift_s,
                     )
-                    seq += 1
+                )
+                seq += 1
     messages.sort(key=lambda m: (m.offset, m.step))
     return messages, markers
 
@@ -250,6 +309,9 @@ def render(
     corpus: dict[str, SampleSet],
     start: datetime,
     base_dir: Path | None = None,
+    *,
+    speed: float = 1.0,
+    retime_all: bool = False,
 ) -> list[Message]:
     """Expand a scenario into the ordered list of messages to send."""
-    return render_timeline(scenario, corpus, start, base_dir)[0]
+    return render_timeline(scenario, corpus, start, base_dir, speed=speed, retime_all=retime_all)[0]

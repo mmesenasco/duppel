@@ -14,6 +14,10 @@ imported from Elastic) and are grouped by their ``Workload``: AzureActiveDirecto
 ``Audit.AzureActiveDirectory``, Exchange to ``Audit.Exchange``, SharePoint and OneDrive to
 ``Audit.SharePoint``, everything else to ``Audit.General``.
 
+``newest`` (``duppel mock o365 --retime``) moves the records, in their original order, to one second
+apart ending at that time (the corpus spans years; the API serves at most seven days): a receiver
+that asks for the last hours then finds them all. Regenerate the configuration before each test.
+
 Both hostnames (``login.microsoftonline.com`` and ``manage.office.com``) are served by the same
 mock: put a TLS front with a test CA before it (see ``compose.yaml``, profile ``o365``), and make the
 receiver trust that CA.
@@ -23,9 +27,11 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
+from datetime import datetime, timedelta
 from typing import Any
 
 from ..corpus import SampleSet
+from ..retime import anchor_ns, retime
 
 CONTENT_TYPES = (
     "Audit.AzureActiveDirectory",
@@ -43,17 +49,20 @@ WORKLOAD_TO_TYPE = {
 MANAGE_HOST = "https://manage.office.com"
 
 
-def _records(sets: list[SampleSet]) -> dict[str, list[dict[str, Any]]]:
+def _records(sets: list[SampleSet], newest: datetime | None = None) -> dict[str, list[dict[str, Any]]]:
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for sample_set in sets:
-        for raw in sample_set.records():
-            try:
-                record = json.loads(raw)
-            except ValueError:
-                continue
-            if not isinstance(record, dict) or "Operation" not in record:
-                continue
-            grouped[WORKLOAD_TO_TYPE.get(str(record.get("Workload")), "Audit.General")].append(record)
+    raws = [raw for sample_set in sets for raw in sample_set.records()]
+    if newest is not None:
+        raws.sort(key=lambda r: anchor_ns(r) or 0)
+        raws = [retime(r, newest - timedelta(seconds=len(raws) - 1 - i))[0] for i, r in enumerate(raws)]
+    for raw in raws:
+        try:
+            record = json.loads(raw)
+        except ValueError:
+            continue
+        if not isinstance(record, dict) or "Operation" not in record:
+            continue
+        grouped[WORKLOAD_TO_TYPE.get(str(record.get("Workload")), "Audit.General")].append(record)
     return grouped
 
 
@@ -67,8 +76,15 @@ def _ok(body: str) -> dict[str, Any]:
     return {"status_code": 200, "headers": {"Content-Type": ["application/json"]}, "body": body}
 
 
-def build_config(sets: list[SampleSet], tenant: str = "duppel-tenant", created: str = "2026-01-01T00:00:00.000Z") -> dict:
-    grouped = _records(sets)
+def build_config(
+    sets: list[SampleSet],
+    tenant: str = "duppel-tenant",
+    created: str = "2026-01-01T00:00:00.000Z",
+    newest: datetime | None = None,
+) -> dict:
+    grouped = _records(sets, newest)
+    if newest is not None:
+        created = newest.strftime("%Y-%m-%dT%H:%M:%S.000Z")
     base = f"/api/v1.0/{tenant}/activity/feed"
     rules: list[dict[str, Any]] = [
         {

@@ -63,8 +63,35 @@ Scenario `vars`, step `vars` (override), and: `{{date}}` `YYYY-MM-DD`, `{{time}}
 
 ## Time
 `duppel run --speed 1` plays the timeline in real time, `--speed 60` one minute per second, `--speed 0`
-all at once. Samples keep their original timestamps: receivers that work on arrival time are not
-affected, and templates carry current times.
+all at once. Placeholders read the actual send time at that speed.
+
+Samples keep their original timestamps (2007–2025) unless they are retimed:
+
+```yaml
+retime: true                 # every sample and file step of the scenario (or: duppel run --retime)
+steps:
+  - at: 2m
+    to: windows
+    sample: windows_xml/runner-2025-*
+    pace: original           # space the records as their own timestamps were, from `at`
+    max_gap: 30s             # shorten longer pauses
+  - at: 0s
+    to: syslog
+    sample: fortinet_fortigate/elastic-log-fortinet-7-4
+    retime: false            # this step keeps the original times
+```
+
+`retime` moves every timestamp it recognises in a record by one delta, so that the record's latest
+timestamp reads the time it is sent; the others keep their distance from it, and the layout,
+precision and time zone notation stay as they were. It recognises ISO 8601 (with `T` or a space, with
+or without a zone), `YYYY/MM/DD` and `YYYY:MM:DD-` dates, FortiOS `date=`/`time=` pairs, month names
+with or without a year (BSD syslog headers), the common log format, and epochs in seconds,
+milliseconds, microseconds or nanoseconds under a time-like key (`ts`, `eventtime`, `*time*`,
+`*date*`, `created`, …). Bare numbers are never touched. A record with no recognised timestamp is
+sent unchanged. The manifest gives each retimed message its `retime_shift_s`.
+
+`pace: original` replays a capture with its own rhythm; with `retime` its records read as if they
+were happening now, which is what receivers that weigh how recent an event is need.
 
 ## Label conventions
 | Label | Values |
