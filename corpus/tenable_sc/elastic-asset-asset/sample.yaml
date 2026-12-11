@@ -1,0 +1,20 @@
+integration: tenable_sc
+description: Elastic pipeline test samples, package tenable_sc, data stream asset,
+  file test-asset.log.
+format: lines
+files:
+- test-asset.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/tenable_sc/data_stream/asset/_dev/test/pipeline/test-asset.log
+  package: tenable_sc
+  package_version: 3.0.1
+  data_stream: asset
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 280df887afbc83535b5f0c73294c2206f32a2ae687391f7d642673602188525d
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-asset.log-expected.json

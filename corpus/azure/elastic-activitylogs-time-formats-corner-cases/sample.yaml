@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream activitylogs,
+  file test-time-formats-corner-cases.log.
+format: lines
+files:
+- test-time-formats-corner-cases.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/activitylogs/_dev/test/pipeline/test-time-formats-corner-cases.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: activitylogs
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 908c62188f5c753917fd3255053be1eb9f0ecbee4a030bda54d388c15b9a0ed7
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-time-formats-corner-cases.log-expected.json

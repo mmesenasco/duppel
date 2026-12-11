@@ -1,0 +1,20 @@
+integration: nginx
+description: Elastic pipeline test samples, package nginx, data stream access, file
+  test-nginx.log.
+format: lines
+files:
+- test-nginx.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/nginx/data_stream/access/_dev/test/pipeline/test-nginx.log
+  package: nginx
+  package_version: 3.2.3
+  data_stream: access
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: dba47c37d91772e7de2b89fef831d5b77154649454a2b9a36901adc7fee1977c
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-nginx.log-expected.json

@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream activitylogs,
+  file test-activitylogs-edgecases.log.
+format: lines
+files:
+- test-activitylogs-edgecases.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/activitylogs/_dev/test/pipeline/test-activitylogs-edgecases.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: activitylogs
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: fc6d159635fe8e858c4bf58805794b9de0ce9d4af75729f5de2f46f342cf232e
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-activitylogs-edgecases.log-expected.json

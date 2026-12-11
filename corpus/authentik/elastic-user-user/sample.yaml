@@ -1,0 +1,20 @@
+integration: authentik
+description: Elastic pipeline test samples, package authentik, data stream user, file
+  test-user.log.
+format: lines
+files:
+- test-user.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/authentik/data_stream/user/_dev/test/pipeline/test-user.log
+  package: authentik
+  package_version: 1.14.1
+  data_stream: user
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: a56702cf5ef5b0aeff1627e13fb405084b4280399fc672b201819580c17975b1
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-user.log-expected.json

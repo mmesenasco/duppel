@@ -1,0 +1,20 @@
+integration: cisco_ios
+description: Elastic pipeline test samples, package cisco_ios, data stream log, file
+  test-kiwi.log.
+format: lines
+files:
+- test-kiwi.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cisco_ios/data_stream/log/_dev/test/pipeline/test-kiwi.log
+  package: cisco_ios
+  package_version: 1.37.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: ca011189477726831eef2ed754bbb731755f3272a66601654ee56e6a4632e7da
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-kiwi.log-expected.json

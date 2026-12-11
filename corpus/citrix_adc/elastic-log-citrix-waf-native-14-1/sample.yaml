@@ -1,0 +1,20 @@
+integration: citrix_adc
+description: Elastic pipeline test samples, package citrix_adc, data stream log, file
+  test-citrix-waf-native-14-1.log.
+format: lines
+files:
+- test-citrix-waf-native-14-1.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/citrix_adc/data_stream/log/_dev/test/pipeline/test-citrix-waf-native-14-1.log
+  package: citrix_adc
+  package_version: 1.22.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 206ff597376ba3d8959cccb8604c715312b4fb9c39d8134bb5e6e8c0807d499e
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-citrix-waf-native-14-1.log-expected.json

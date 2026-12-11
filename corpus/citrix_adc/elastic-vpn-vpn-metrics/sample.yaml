@@ -1,0 +1,20 @@
+integration: citrix_adc
+description: Elastic pipeline test samples, package citrix_adc, data stream vpn, file
+  test-vpn-metrics.log.
+format: lines
+files:
+- test-vpn-metrics.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/citrix_adc/data_stream/vpn/_dev/test/pipeline/test-vpn-metrics.log
+  package: citrix_adc
+  package_version: 1.22.0
+  data_stream: vpn
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: ecb607e4b19ed1881ccf227f1f59c0a20901debb5b09816e5e7cc76ada7984e1
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-vpn-metrics.log-expected.json

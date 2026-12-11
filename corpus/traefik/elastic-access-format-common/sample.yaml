@@ -1,0 +1,20 @@
+integration: traefik
+description: Elastic pipeline test samples, package traefik, data stream access, file
+  test-format-common.log.
+format: lines
+files:
+- test-format-common.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/traefik/data_stream/access/_dev/test/pipeline/test-format-common.log
+  package: traefik
+  package_version: 2.7.0
+  data_stream: access
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: affd3951b3d6ece5dfd4bf3cbf7cce8601a0b244cf6a1c5f7390fece173d1a35
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-format-common.log-expected.json

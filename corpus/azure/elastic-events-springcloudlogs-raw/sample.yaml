@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream events, file
+  test-springcloudlogs-raw.log.
+format: lines
+files:
+- test-springcloudlogs-raw.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/events/_dev/test/pipeline/test-springcloudlogs-raw.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: events
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: e476372693892a18c8b24df792d087a2617535f5a2b00b28ce267ff792c6ff82
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-springcloudlogs-raw.log-expected.json

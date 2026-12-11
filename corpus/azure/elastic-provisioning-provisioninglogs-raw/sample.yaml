@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream provisioning,
+  file test-provisioninglogs-raw.log.
+format: lines
+files:
+- test-provisioninglogs-raw.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/provisioning/_dev/test/pipeline/test-provisioninglogs-raw.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: provisioning
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 29388a7e3c6f21cd8c62f552461f2b04831965adda487d36b1b127bfb4fda529
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-provisioninglogs-raw.log-expected.json

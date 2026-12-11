@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream signinlogs,
+  file test-managed-identity-sample.log.
+format: lines
+files:
+- test-managed-identity-sample.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/signinlogs/_dev/test/pipeline/test-managed-identity-sample.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: signinlogs
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: ec2d20db5309a9db7759fedb8f9df2301d276d6a01758f1b9408345f005847e9
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-managed-identity-sample.log-expected.json

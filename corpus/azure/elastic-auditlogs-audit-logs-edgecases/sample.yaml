@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream auditlogs,
+  file test-audit-logs-edgecases.log.
+format: lines
+files:
+- test-audit-logs-edgecases.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/auditlogs/_dev/test/pipeline/test-audit-logs-edgecases.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: auditlogs
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 9dc64a0351b81df83e7e1d5ed717d68949da5e68b187ea3375a033b8d3630f0f
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-audit-logs-edgecases.log-expected.json

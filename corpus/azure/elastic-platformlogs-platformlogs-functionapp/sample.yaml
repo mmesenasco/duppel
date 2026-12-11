@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream platformlogs,
+  file test-platformlogs-functionapp.log.
+format: lines
+files:
+- test-platformlogs-functionapp.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/platformlogs/_dev/test/pipeline/test-platformlogs-functionapp.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: platformlogs
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: dde70c13c4e42fbde271371f925dd5ab1317af49161812a496dea06c129173a3
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-platformlogs-functionapp.log-expected.json

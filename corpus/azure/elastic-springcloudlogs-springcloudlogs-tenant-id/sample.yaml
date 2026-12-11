@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream springcloudlogs,
+  file test-springcloudlogs-tenant-id.log.
+format: lines
+files:
+- test-springcloudlogs-tenant-id.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/springcloudlogs/_dev/test/pipeline/test-springcloudlogs-tenant-id.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: springcloudlogs
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 39092c2abadc07820479d08eb9ee92e6cddd2cb01caf97b3c1ccdf7f4089a70b
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-springcloudlogs-tenant-id.log-expected.json

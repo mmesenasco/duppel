@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream springcloudlogs,
+  file test-springcloudlogs-edgecases.log.
+format: lines
+files:
+- test-springcloudlogs-edgecases.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/springcloudlogs/_dev/test/pipeline/test-springcloudlogs-edgecases.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: springcloudlogs
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 5caf55ad1084066777dbbd44028d436a33aac4aec02ddf2c81e93dcd9770888d
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-springcloudlogs-edgecases.log-expected.json

@@ -1,0 +1,20 @@
+integration: citrix_adc
+description: Elastic pipeline test samples, package citrix_adc, data stream system,
+  file test-system-metrics.log.
+format: lines
+files:
+- test-system-metrics.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/citrix_adc/data_stream/system/_dev/test/pipeline/test-system-metrics.log
+  package: citrix_adc
+  package_version: 1.22.0
+  data_stream: system
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: d50841c65d67fe3e93639d8d367ebe8c8ded8d402c1479b71333b2007ce5e807
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-system-metrics.log-expected.json

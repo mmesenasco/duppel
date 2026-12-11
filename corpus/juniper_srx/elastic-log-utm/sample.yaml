@@ -1,0 +1,20 @@
+integration: juniper_srx
+description: Elastic pipeline test samples, package juniper_srx, data stream log,
+  file test-utm.log.
+format: lines
+files:
+- test-utm.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/juniper_srx/data_stream/log/_dev/test/pipeline/test-utm.log
+  package: juniper_srx
+  package_version: 1.29.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: fbb52595fc5a63584585a32be372075af688564873ee71800bfbfcee6e9ce98c
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-utm.log-expected.json

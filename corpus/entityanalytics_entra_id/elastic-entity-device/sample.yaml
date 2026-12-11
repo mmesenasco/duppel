@@ -1,0 +1,21 @@
+integration: entityanalytics_entra_id
+description: Elastic pipeline test samples, package entityanalytics_entra_id, data
+  stream entity, file test-device.json.
+format: json
+files:
+- test-device.json
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/entityanalytics_entra_id/data_stream/entity/_dev/test/pipeline/test-device.json
+  package: entityanalytics_entra_id
+  package_version: 1.15.1
+  data_stream: entity
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 82249022df2f47dd7efe6ffcaab948bd3f4a5e0962d210c7ef9b5a7bd5b34589
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: 'Test samples written or collected by Elastic; may be synthetic or from old
+    firmware. Pre-parsed documents with no original text: each is sent as compact
+    JSON.'
+reference:
+- reference/test-device.json-expected.json

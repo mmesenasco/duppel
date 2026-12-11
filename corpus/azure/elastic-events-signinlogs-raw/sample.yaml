@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream events, file
+  test-signinlogs-raw.log.
+format: lines
+files:
+- test-signinlogs-raw.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/events/_dev/test/pipeline/test-signinlogs-raw.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: events
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 7d03310d5d1fd1b3c1231c0d548146948f5537dd32753ce2caae7273a757136c
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-signinlogs-raw.log-expected.json

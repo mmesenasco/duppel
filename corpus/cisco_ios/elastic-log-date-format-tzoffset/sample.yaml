@@ -1,0 +1,20 @@
+integration: cisco_ios
+description: Elastic pipeline test samples, package cisco_ios, data stream log, file
+  test-date-format-tzoffset.log.
+format: lines
+files:
+- test-date-format-tzoffset.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cisco_ios/data_stream/log/_dev/test/pipeline/test-date-format-tzoffset.log
+  package: cisco_ios
+  package_version: 1.37.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 9def8b6692de25f4b053f76440bfae47235bcae32e1ebe0dac0b3d430e4dda9c
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-date-format-tzoffset.log-expected.json

@@ -26,3 +26,9 @@ def test_scan_fix_and_cli(tmp_path: Path, capsys) -> None:  # type: ignore[no-un
     assert KEY not in capsys.readouterr().out  # reports where, never what
     assert fix([tmp_path / "corpus"]) == {s / "http.log": 1}
     assert main(["check-secrets", str(tmp_path / "corpus")]) == 0
+
+
+def test_google_oauth_token() -> None:
+    token = "ya" + "29." + "Gl0f" + "x" * 40  # built at run time: no token-shaped literal in the tree
+    text, n = redact(f"GET /tax?oauth_token={token} HTTP/1.1")
+    assert n == 1 and text == "GET /tax?oauth_token=REDACTED-google-oauth-token HTTP/1.1"

@@ -1,0 +1,20 @@
+integration: citrix_adc
+description: Elastic pipeline test samples, package citrix_adc, data stream log, file
+  test-citrix-sslvpn-message.log.
+format: lines
+files:
+- test-citrix-sslvpn-message.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/citrix_adc/data_stream/log/_dev/test/pipeline/test-citrix-sslvpn-message.log
+  package: citrix_adc
+  package_version: 1.22.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 19a8f8db19bcda0fe2c246af7522c2a1bd665c73fabad83461fd0a284bdb91be
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-citrix-sslvpn-message.log-expected.json
