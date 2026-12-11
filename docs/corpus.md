@@ -44,6 +44,7 @@ record.
 | A test Office 365 tenant you control | `duppel capture o365`, `duppel import o365-capture` ([o365-tenant.md](o365-tenant.md)) | duppel's own capture | Current audit records for the actions you choose, labelled by step |
 | Generated industrial traffic (`scripts/ot_traffic.py`), read by Suricata and Zeek | the `OT samples` workflow, or `duppel import labelled <dir>` | Apache-2.0 (duppel's own output) | Modbus/TCP and EtherNet/IP between an HMI, an engineering station and an unknown host, labelled per record |
 | Windows Server events recorded on a GitHub-hosted runner (`scripts/windows_activity.ps1`) | the `Windows samples` workflow, or `duppel import windows-runner <dir>` | Apache-2.0 (duppel's own output) | Security, System, Sysmon and PowerShell events of the runner image's Windows Server build |
+| Product output for generated activity: Wazuh manager, CrowdSec, OpenCanary (`scripts/products/`) | the `Product samples` workflow, or `duppel import generated <dir>...` | per product: Wazuh GPL-2.0 (rule texts), CrowdSec MIT, OpenCanary BSD-3-Clause | Alerts of the current releases for invented logs and logins on documentation addresses, labelled per step |
 | Engine output: Suricata and Zeek over [OISF/suricata-verify](https://github.com/OISF/suricata-verify) captures | `scripts/generate-engines.sh` (Docker), then `duppel import engines <dir>`; or the `Engine samples` workflow | captures MIT; alert messages from ET Open rules | Genuine output of the current engine versions; the captures are never committed |
 
 Re-importing replaces the sets of a package; commit the result with the commit it came from.
@@ -123,6 +124,23 @@ and Zeek with JSON logs, and opens a pull request with one set per EVE event typ
 (`engine-<major>-<minor>-<type>`, at most 200 records each). The traffic is test traffic: sets are
 `truth: unknown`, Suricata alerts `kind: detection`. Alerts on invalid checksums are dropped: the
 captures were recorded with checksum offloading, so those alerts describe the capture, not the traffic.
+
+### Product output (Wazuh, CrowdSec, OpenCanary)
+Products that turn logs or connections into alerts can be run on activity we write ourselves. The
+`Product samples` workflow (monthly, and by hand when the vendor check reports a release) runs:
+- the **Wazuh manager** (container) watching step files: SSH brute force, a login after failures, sudo
+  and a new privileged account, a normal login, web attacks, a web scan, normal browsing;
+- **CrowdSec** (container, hub collections nginx, sshd, base-http-scenarios and http-cve) replaying an
+  SSH brute force, a web scan, sensitive-file probes, Log4Shell probes, web attacks and normal
+  browsing, plus the decision stream a bouncer then gets;
+- **OpenCanary** (PyPI) with FTP, HTTP, SSH, Telnet, MySQL, Redis, HTTP proxy and Git decoys, each
+  touched from its own address.
+
+`scripts/product_inputs.py` and `scripts/canary_activity.py` write each step and its `match` (the log
+file for Wazuh, the source address for CrowdSec and OpenCanary) in `timeline.jsonl`; `duppel import
+generated` gives every record its step's labels and writes `<product>/generated-<major>-<minor>-<step>`.
+The records are genuine output of the current release; the activity is invented, on documentation
+addresses. The product's own start-up messages match no step and are left out.
 
 ### Labelled Wazuh alerts (AIT-ADS)
 The data set labels attack phases by time window, not alerts. `duppel import ait-ads` puts an alert in

@@ -71,16 +71,22 @@ products:
   wazuh:
     name: Wazuh
     integrations: [wazuh]
+    versions:
+      - {set: '^generated-(\d+)-(\d+)-', version: '\1.\2'}
     releases: {github: wazuh/wazuh, tag: '^v(\d+)\.(\d+)\.\d+$'}
     acknowledged: null
   crowdsec:
     name: CrowdSec
     integrations: [crowdsec]
+    versions:
+      - {set: '^generated-(\d+)-(\d+)-', version: '\1.\2'}
     releases: {github: crowdsecurity/crowdsec, tag: '^v(\d+)\.(\d+)\.\d+$'}
     acknowledged: '1.8'
   opencanary:
     name: OpenCanary
     integrations: [opencanary]
+    versions:
+      - {set: '^generated-(\d+)-(\d+)-', version: '\1.\2'}
     releases: {github: thinkst/opencanary, tag: '^v(\d+)\.(\d+)\.\d+$'}
     acknowledged: '0.9'
   sfos:

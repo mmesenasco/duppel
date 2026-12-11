@@ -164,6 +164,22 @@ def cmd_import_labelled(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_import_generated(args: argparse.Namespace) -> int:
+    from .importers.generated import import_generated
+    from .vendors import apply_versions
+
+    corpus = _corpus_dir(args)
+    total = 0
+    for output in args.output:
+        refs, dropped = import_generated(Path(output), corpus, per_step=args.per_step)
+        for ref in refs:
+            print(ref)
+        print(f"{output}: {len(refs)} sets, {dropped} records matched no step", file=sys.stderr)
+        total += len(refs)
+    apply_versions(corpus)
+    return 0 if total else 1
+
+
 def cmd_import_windows_runner(args: argparse.Namespace) -> int:
     from .importers.windows_runner import import_windows_runner
     from .vendors import apply_versions
@@ -516,6 +532,11 @@ def build_parser() -> argparse.ArgumentParser:
     x.add_argument("--source", default="generated/ot", help="provenance source and registry key")
     x.add_argument("--corpus")
     x.set_defaults(func=cmd_import_labelled)
+    x = i.add_parser("generated", help="product alerts for generated activity, labelled per step (product-samples)")
+    x.add_argument("output", nargs="+", help="directories with generated.yaml, timeline.jsonl and the records")
+    x.add_argument("--per-step", type=int, default=200, help="at most this many records per step")
+    x.add_argument("--corpus")
+    x.set_defaults(func=cmd_import_generated)
     x = i.add_parser("windows-runner", help="Windows events from scripts/windows_activity.ps1 on a runner")
     x.add_argument("output", help="the script's output directory")
     x.add_argument("--per-set", type=int, default=200)
