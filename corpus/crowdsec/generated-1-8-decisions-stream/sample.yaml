@@ -1,0 +1,21 @@
+integration: crowdsec
+description: 'CrowdSec 1.8.3: the Local API decision stream a bouncer gets at start-up
+  (/v1/decisions/stream?startup=true).'
+format: lines
+files:
+- records.jsonl
+labels:
+  truth: malicious
+  kind: detection
+provenance:
+  source: generated/products
+  generator: crowdsecurity/crowdsec:v1.8.3
+  inputs: synthetic sshd and nginx access logs from scripts/product_inputs.py, replayed
+    with crowdsec -dsn
+  license: MIT
+  retrieved: '2026-12-11'
+  notes: Alerts (cscli alerts inspect -d) of CrowdSec with the hub collections nginx,
+    sshd, base-http-scenarios and http-cve (MIT) for invented logs on documentation
+    addresses.
+product: crowdsec
+product_version: '1.8'

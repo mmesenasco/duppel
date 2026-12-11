@@ -1,0 +1,1 @@
+{"dst_host":"192.0.2.50","dst_port":9418,"local_time":"2026-12-11 17:25:00.879019","local_time_adjusted":"2026-12-11 17:25:00.879051","logdata":{"HOST":"192.0.2.50","REPO":"infrastructure.git"},"logtype":16001,"node_id":"opencanary-range","src_host":"198.51.100.87","src_port":54449,"utc_time":"2026-12-11 17:25:00.879045"}

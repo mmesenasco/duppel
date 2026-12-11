@@ -1,0 +1,20 @@
+integration: wazuh
+description: Wazuh 4.14.11 output for the generated step web-attacks.
+format: lines
+files:
+- records.jsonl
+labels:
+  kind: detection
+  truth: malicious
+  technique: T1190
+  tactic: initial-access
+provenance:
+  source: generated/products
+  generator: wazuh/wazuh-manager:4.14.11
+  inputs: synthetic sshd, sudo, useradd and web access logs from scripts/product_inputs.py
+  license: GPL-2.0-only
+  retrieved: '2026-12-11'
+  notes: Alerts of the Wazuh manager for synthetic logs on documentation addresses.
+    Rule descriptions come from the Wazuh ruleset (GPL-2.0); the log lines are invented.
+product: wazuh
+product_version: '4.14'

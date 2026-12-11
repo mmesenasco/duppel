@@ -1,0 +1,22 @@
+integration: crowdsec
+description: CrowdSec 1.8.3 output for the generated step ssh-bruteforce.
+format: lines
+files:
+- records.jsonl
+labels:
+  kind: detection
+  truth: malicious
+  technique: T1110.001
+  tactic: credential-access
+provenance:
+  source: generated/products
+  generator: crowdsecurity/crowdsec:v1.8.3
+  inputs: synthetic sshd and nginx access logs from scripts/product_inputs.py, replayed
+    with crowdsec -dsn
+  license: MIT
+  retrieved: '2026-12-11'
+  notes: Alerts (cscli alerts inspect -d) of CrowdSec with the hub collections nginx,
+    sshd, base-http-scenarios and http-cve (MIT) for invented logs on documentation
+    addresses.
+product: crowdsec
+product_version: '1.8'
