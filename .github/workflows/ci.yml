@@ -65,7 +65,8 @@ jobs:
       - run: docker compose --profile selftest up --build --abort-on-container-exit --exit-code-from selftest
       - name: Every manifest line reached the sink
         run: |
-          sent=$(cat runs/*/manifest.jsonl | wc -l)
+          # feed publications stay on duppel's own feed server: only pushed messages reach the sink
+          sent=$(cat runs/*/manifest.jsonl | grep -vc '"transport": "feed"')
           got=$(wc -l < runs/sink.jsonl)
           echo "sent=$sent received=$got"
           test "$sent" -eq "$got"
