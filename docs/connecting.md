@@ -41,7 +41,9 @@ On the receiver's side:
 - configure the source with tenant id `duppel-tenant` and any client id and secret.
 
 The mock serves the corpus records of every `o365` set grouped by workload. Regenerate it after
-changing the corpus: `duppel mock o365`. Each content listing always returns the same blob, so a
+changing the corpus: `duppel mock o365`. `duppel mock o365 --retime --out <file>` places the records
+one second apart ending at the moment it runs, so a receiver that asks for the last hours finds them;
+regenerate that file before each test and do not commit it. Each content listing always returns the same blob, so a
 receiver that polls repeatedly sees the same records again: deduplication on its side is part of what
 gets tested.
 

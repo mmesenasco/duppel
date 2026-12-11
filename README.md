@@ -56,10 +56,10 @@ docker compose --profile o365 up -d        # Office 365 API mock on login.micros
 duppel corpus list|validate|show SET
 duppel corpus check-upstream [--report FILE]                 # exit 1 when upstream samples changed
 duppel import elastic --package NAME [...] | --registered [--update] [--checkout PATH]
-duppel scenario list|render NAME
-duppel run NAME --target FILE [--speed X] [--dry-run]
+duppel scenario list|render NAME [--speed X] [--retime]
+duppel run NAME --target FILE [--speed X] [--retime] [--dry-run]
 duppel sink [--udp PORT] [--tcp PORT] [--http PORT] [--out FILE]
-duppel mock o365 [--set SET ...] [--tenant ID]
+duppel mock o365 [--set SET ...] [--tenant ID] [--retime --out FILE]
 duppel sanitize IN OUT [--map-private] [--rules sanitize.local.yaml]
 duppel check-forbidden [--env DUPPEL_FORBIDDEN] [--require]
 ```

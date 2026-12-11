@@ -414,7 +414,7 @@ def _scenario_path(name: str) -> Path:
 
 def cmd_scenario_render(args: argparse.Namespace) -> int:
     sc = load_scenario(_scenario_path(args.scenario))
-    for msg in render(sc, load_corpus(_corpus_dir(args)), datetime.now(UTC)):
+    for msg in render(sc, load_corpus(_corpus_dir(args)), datetime.now(UTC), speed=args.speed, retime_all=args.retime):
         print(json.dumps({"offset": msg.offset, "to": msg.endpoint, "labels": msg.labels, "payload": msg.payload}))
     return 0
 
@@ -422,7 +422,9 @@ def cmd_scenario_render(args: argparse.Namespace) -> int:
 def cmd_run(args: argparse.Namespace) -> int:
     sc = load_scenario(_scenario_path(args.scenario))
     target = load_target(Path(args.target))
-    result = run(sc, target, load_corpus(_corpus_dir(args)), Path(args.runs), speed=args.speed, dry_run=args.dry_run)
+    result = run(
+        sc, target, load_corpus(_corpus_dir(args)), Path(args.runs), speed=args.speed, dry_run=args.dry_run, retime=args.retime
+    )
     print(f"{result.sent} sent, {result.failed} failed; manifest in {result.run_dir / 'manifest.jsonl'}")
     if result.failed:
         return 2
@@ -452,7 +454,8 @@ def cmd_mock_o365(args: argparse.Namespace) -> int:
         if args.set
         else [s for s in corpus.values() if s.integration == "o365" and not s.labels.get("synthetic")]
     )
-    config = o365.build_config(sets, tenant=args.tenant)
+    newest = datetime.now(UTC).replace(microsecond=0) if args.retime else None
+    config = o365.build_config(sets, tenant=args.tenant, newest=newest)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(yaml.safe_dump(config, sort_keys=False, allow_unicode=True, width=1_000_000))
     print(f"records per content type: {o365.summary(sets)}; written {args.out}", file=sys.stderr)
@@ -581,6 +584,8 @@ def build_parser() -> argparse.ArgumentParser:
     x.set_defaults(func=cmd_scenario_sweep)
     x = s.add_parser("render", help="print the messages a scenario would send")
     x.add_argument("scenario")
+    x.add_argument("--speed", type=float, default=1.0)
+    x.add_argument("--retime", action="store_true", help="move record timestamps to their send time")
     x.add_argument("--corpus")
     x.set_defaults(func=cmd_scenario_render)
 
@@ -589,6 +594,7 @@ def build_parser() -> argparse.ArgumentParser:
     x.add_argument("--target", required=True)
     x.add_argument("--runs", default=str(ROOT / "runs"))
     x.add_argument("--speed", type=float, default=1.0, help=">1 compresses time, 0 sends at once")
+    x.add_argument("--retime", action="store_true", help="move the timestamps inside records to their send time")
     x.add_argument("--dry-run", action="store_true")
     x.add_argument("--corpus")
     x.set_defaults(func=cmd_run)
@@ -652,6 +658,7 @@ def build_parser() -> argparse.ArgumentParser:
     x = m.add_parser("o365", help="Office 365 Management Activity API (elastic/stream rules)")
     x.add_argument("--set", action="append", help="corpus sets to serve (default: every o365 set)")
     x.add_argument("--tenant", default="duppel-tenant")
+    x.add_argument("--retime", action="store_true", help="records one second apart, ending now (do not commit the result)")
     x.add_argument("--out", default=str(ROOT / "mocks" / "o365" / "config.yml"))
     x.add_argument("--corpus")
     x.set_defaults(func=cmd_mock_o365)

@@ -55,8 +55,12 @@ def run(
     *,
     speed: float = 1.0,
     dry_run: bool = False,
+    retime: bool = False,
 ) -> RunResult:
-    """Send the scenario. ``speed`` > 1 compresses time; 0 sends everything at once."""
+    """Send the scenario. ``speed`` > 1 compresses time; 0 sends everything at once.
+
+    ``retime`` moves the timestamps inside every sample and file record to its send time.
+    """
     missing = scenario.endpoints() - set(target.endpoints)
     if missing:
         raise RunError(f"the target has no endpoint named {', '.join(sorted(missing))}")
@@ -82,6 +86,8 @@ def run(
             if n in scenario.endpoints()
         },
         "dry_run": dry_run,
+        "speed": speed,
+        "retime": retime or scenario.retime,
     }
 
     if "provision" in target.hooks and not dry_run:
@@ -91,7 +97,7 @@ def run(
             (run_dir / "run.json").write_text(json.dumps(summary, indent=2))
             raise RunError(f"provision hook failed with exit code {code}")
 
-    messages, markers = render_timeline(scenario, corpus, started)
+    messages, markers = render_timeline(scenario, corpus, started, speed=speed, retime_all=retime)
     senders: dict[str, Sender] = {}
     sent = failed = 0
     t0 = time.monotonic()
@@ -131,6 +137,8 @@ def run(
                 "sha256": hashlib.sha256(wire.encode("utf-8")).hexdigest(),
                 "payload": wire,
             }
+            if msg.shift_s is not None:
+                record["retime_shift_s"] = round(msg.shift_s, 6)
             if error:
                 record["error"] = error
             manifest.write(json.dumps(record, ensure_ascii=False) + "\n")
