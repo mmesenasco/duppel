@@ -80,14 +80,13 @@ def _parse_duration(text: str) -> timedelta:
 
 
 def go_duration(delta: timedelta) -> str:
-    """A duration as CrowdSec writes it: ``3h59m58.5s``."""
-    seconds = max(delta.total_seconds(), 0.0)
-    hours, rest = divmod(int(seconds), 3600)
+    """A remaining duration as the CrowdSec Local API writes it: ``3h52m48s`` (whole seconds)."""
+    seconds = max(int(delta.total_seconds()), 0)
+    hours, rest = divmod(seconds, 3600)
     minutes, secs = divmod(rest, 60)
-    frac = seconds - int(seconds)
     out = f"{hours}h" if hours else ""
     out += f"{minutes}m" if hours or minutes else ""
-    return out + (f"{secs + frac:.3f}".rstrip("0").rstrip(".") or "0") + "s"
+    return out + f"{secs}s"
 
 
 def complete(feed: str, item: dict[str, Any], when: datetime, channel: str = "default") -> dict[str, Any]:
@@ -210,7 +209,6 @@ def complete(feed: str, item: dict[str, Any], when: datetime, channel: str = "de
             "value": item["value"],
             "duration": item.get("duration", "4h"),
             "scenario": item.get("scenario", "crowdsecurity/ssh-bf"),
-            "simulated": bool(item.get("simulated", False)),
         }
     raise FeedError(f"unknown feed {feed!r}; known: {', '.join(FEEDS)}")
 

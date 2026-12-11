@@ -65,7 +65,9 @@ Behaviour that receivers rely on:
   publication.
 - **CrowdSec** keeps one stream position per API key, as the Local API does per bouncer: `startup=true`
   returns every active decision, later calls what was added and what was withdrawn or expired since.
-  Empty lists are `null`, durations count down (`3h59m58.5s`).
+  Decisions have the fields of a real stream (checked against CrowdSec 1.8's own, in
+  `crowdsec/generated-*-decisions-stream`), empty lists are `[]`, durations count down in whole
+  seconds (`3h52m48s`).
 - **EPSS** keeps one score per CVE; publishing a new one replaces it.
 
 ## Ground truth

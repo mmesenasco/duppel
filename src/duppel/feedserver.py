@@ -253,7 +253,7 @@ class FeedServer:
         if method == "GET" and path == "/v1/decisions/stream":
             key = req.headers.get("X-Api-Key", "")
             new, deleted = state.crowdsec_stream(key, query.get("startup", "false").lower() == "true", now)
-            answer = {"new": new or None, "deleted": deleted or None}
+            answer = {"deleted": deleted, "new": new}  # as the Local API answers: lists, empty when nothing changed
             return 200, "application/json", json.dumps(answer).encode(), [d["value"] for d in new]
         if method == "GET" and path == "/v1/decisions":
             entries = state.current("crowdsec", now)

@@ -63,7 +63,8 @@ def test_defaults_fill_the_real_format() -> None:
     assert (misp["event_id"], misp["category"], misp["Event"]["info"]) == ("7", "Network activity", "campaign")
     with pytest.raises(FeedError):
         complete("kev", {"vendorProject": "x"}, T0)
-    assert go_duration(timedelta(hours=3, minutes=59, seconds=58.5)) == "3h59m58.5s"
+    assert go_duration(timedelta(hours=3, minutes=52, seconds=48.7)) == "3h52m48s"
+    assert go_duration(timedelta(seconds=-5)) == "0s"
 
 
 def test_unauthorised_requests_are_refused(served: Any) -> None:
@@ -127,9 +128,10 @@ def test_crowdsec_stream_per_bouncer(served: Any) -> None:
     stream = f"{base}/v1/decisions/stream"
     state.publish("crowdsec", complete("crowdsec", {"value": "198.51.100.66", "duration": "1h"}, T0), T0)
     first = json.loads(_get(f"{stream}?startup=true", key)[2])
-    assert [d["value"] for d in first["new"]] == ["198.51.100.66"] and first["deleted"] is None
+    assert [d["value"] for d in first["new"]] == ["198.51.100.66"] and first["deleted"] == []
     assert first["new"][0]["duration"] == "1h0m0s"
-    assert json.loads(_get(stream, key)[2]) == {"new": None, "deleted": None}
+    assert json.loads(_get(stream, key)[2]) == {"deleted": [], "new": []}
+    assert set(first["new"][0]) == {"duration", "id", "origin", "scenario", "scope", "type", "uuid", "value"}
     clock.now = T0 + timedelta(minutes=10)
     state.publish("crowdsec", complete("crowdsec", {"value": "203.0.113.5", "duration": "15m"}, clock.now), clock.now)
     state.withdraw("crowdsec", {"value": "198.51.100.66"}, clock.now)
