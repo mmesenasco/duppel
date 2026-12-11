@@ -11,7 +11,8 @@ exactly what it sent. Whatever system receives them can then be checked against 
   (`corpus/<integration>/<set>/`): about 1,100 sets from over 70 integrations, checked every week
   against their upstream sources. Includes labelled Wazuh alerts and recent Windows events from
   public attack data sets, output of the current Suricata and Zeek generated from public captures, labelled industrial
-  traffic (Modbus, EtherNet/IP) and Windows Server 2025 events recorded on GitHub-hosted runners.
+  traffic (Modbus, EtherNet/IP), Windows Server 2025 events recorded on GitHub-hosted runners, and
+  alerts of the current Wazuh, CrowdSec and OpenCanary releases for generated activity.
   See [docs/corpus.md](docs/corpus.md) for the list and `duppel corpus stats` for the numbers.
 - **Scenarios.** Timelines of records sent to named endpoints, with ground-truth labels (malicious,
   benign, ATT&CK technique, synthetic or captured). See [docs/scenarios.md](docs/scenarios.md).
