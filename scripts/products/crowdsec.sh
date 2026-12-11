@@ -20,9 +20,10 @@ docker run -d --name crowdsec -p 127.0.0.1:8080:8080 \
   -v "$out/logs:/logs" "$image" >/dev/null
 for _ in $(seq 1 60); do
   docker exec crowdsec cscli lapi status >/dev/null 2>&1 && break
+  if [ "$(docker inspect -f '{{.State.Running}}' crowdsec)" != true ]; then break; fi
   sleep 3
 done
-docker exec crowdsec cscli lapi status
+if ! docker exec crowdsec cscli lapi status; then docker logs crowdsec 2>&1 | tail -60; exit 1; fi
 
 python3 "$here/scripts/product_inputs.py" crowdsec "$out"
 while read -r step; do

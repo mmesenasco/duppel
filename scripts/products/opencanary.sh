@@ -13,9 +13,14 @@ for ip in 192.0.2.50 198.51.100.80 198.51.100.81 198.51.100.82 198.51.100.83 198
   ip addr add "$ip/32" dev lo 2>/dev/null || true
 done
 conf=$(mktemp -d)
-"$py" "$here/scripts/canary_activity.py" config "$conf/opencanary.conf" --log "$out/opencanary.log"
+"$py" "$here/scripts/canary_activity.py" config "$conf/opencanary.conf" --log "$out/opencanary.log" --listen 192.0.2.50
 (cd "$conf" && "$(dirname "$py")/opencanaryd" --dev > "$out/daemon.log" 2>&1 &)
-sleep 8
+for _ in $(seq 1 30); do
+  [ "$(grep -c "starting on" "$out/daemon.log" 2>/dev/null)" -ge 8 ] && break
+  sleep 1
+done
+sleep 2
+if grep -q CannotListenError "$out/daemon.log"; then grep -B2 CannotListenError "$out/daemon.log"; exit 1; fi
 "$py" "$here/scripts/canary_activity.py" drive "$out"
 sleep 3
 pkill -f opencanaryd || true

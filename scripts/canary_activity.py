@@ -31,7 +31,8 @@ from importlib import resources
 from pathlib import Path
 from typing import Any
 
-PORTS = {"ftp": 21, "http": 80, "ssh": 22, "telnet": 23, "mysql": 3306, "redis": 6379, "httpproxy": 8080, "git": 9418}
+# SSH stays off 22, which the host's own sshd holds; 2222 is also where exposed decoys often listen
+PORTS = {"ftp": 21, "http": 80, "ssh": 2222, "telnet": 23, "mysql": 3306, "redis": 6379, "httpproxy": 8080, "git": 9418}
 HIGH = {"ftp": 2121, "http": 8081, "ssh": 2222, "telnet": 2323, "mysql": 3307, "redis": 6380, "httpproxy": 8082, "git": 9418}
 SOURCES = {
     "ftp": "198.51.100.80",
@@ -51,7 +52,7 @@ def _map(address: str, prefix: str | None) -> str:
     return f"{prefix}.{address.rsplit('.', 1)[1]}" if prefix else address
 
 
-def write_config(path: Path, ports: dict[str, int], log: str) -> None:
+def write_config(path: Path, ports: dict[str, int], log: str, listen: str = "") -> None:
     settings = json.loads(resources.files("opencanary").joinpath("data/settings.json").read_text())
     for key in [k for k in settings if k.endswith(".enabled")]:
         settings[key] = False
@@ -59,7 +60,7 @@ def write_config(path: Path, ports: dict[str, int], log: str) -> None:
         settings[f"{service}.enabled"] = True
         settings[f"{service}.port"] = port
     settings["device.node_id"] = "opencanary-range"
-    settings["device.listen_addr"] = ""
+    settings["device.listen_addr"] = listen
     settings["logger"]["kwargs"]["handlers"] = {"file": {"class": "logging.FileHandler", "filename": log}}
     path.write_text(json.dumps(settings, indent=2))
 
@@ -200,6 +201,7 @@ def main() -> None:
     c.add_argument("path")
     c.add_argument("--high-ports", action="store_true")
     c.add_argument("--log", default="/var/tmp/opencanary.log")
+    c.add_argument("--listen", default="", help="address the decoys listen on (default: all)")
     d = sub.add_parser("drive")
     d.add_argument("out")
     d.add_argument("--high-ports", action="store_true")
@@ -207,7 +209,7 @@ def main() -> None:
     args = parser.parse_args()
     ports = HIGH if args.high_ports else PORTS
     if args.cmd == "config":
-        write_config(Path(args.path), ports, args.log)
+        write_config(Path(args.path), ports, args.log, args.listen)
     else:
         drive(Path(args.out), ports, args.loopback_prefix)
 

@@ -16,7 +16,9 @@ python3 "$here/scripts/product_inputs.py" wazuh "$out" --create
 docker run -d --name wazuh -v "$out/logs:/logs" "$image" >/dev/null
 wait_running() {
   for _ in $(seq 1 60); do
-    if docker exec wazuh /var/ossec/bin/wazuh-control status 2>/dev/null | grep -q "wazuh-analysisd is running"; then
+    # a daemon writes its pid file once it runs; a restart removes and rewrites them
+    if docker exec wazuh sh -c 'ls /var/ossec/var/run/wazuh-analysisd-*.pid /var/ossec/var/run/wazuh-logcollector-*.pid' >/dev/null 2>&1; then
+      docker exec wazuh /var/ossec/bin/wazuh-control status || true
       return 0
     fi
     sleep 5
