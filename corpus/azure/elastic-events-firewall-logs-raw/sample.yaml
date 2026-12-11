@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream events, file
+  test-firewall-logs-raw.log.
+format: lines
+files:
+- test-firewall-logs-raw.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/events/_dev/test/pipeline/test-firewall-logs-raw.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: events
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 1e437861f23fe8b7caf9a4d3ff49bc925c237985b14d04f53a1ea0e83997514f
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-firewall-logs-raw.log-expected.json

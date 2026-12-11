@@ -1,0 +1,20 @@
+integration: f5_bigip
+description: Elastic pipeline test samples, package f5_bigip, data stream log, file
+  test-pipeline-bigip-asm-untrusted-input.log.
+format: lines
+files:
+- test-pipeline-bigip-asm-untrusted-input.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/f5_bigip/data_stream/log/_dev/test/pipeline/test-pipeline-bigip-asm-untrusted-input.log
+  package: f5_bigip
+  package_version: 1.29.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: c3611d9d728b801a4f4d71fcf1e8c6e6f8ca85b1dcc96afc65810477e157e083
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-pipeline-bigip-asm-untrusted-input.log-expected.json

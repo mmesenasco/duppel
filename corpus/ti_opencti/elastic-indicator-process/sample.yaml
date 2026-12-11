@@ -1,0 +1,21 @@
+integration: ti_opencti
+description: Elastic pipeline test samples, package ti_opencti, data stream indicator,
+  file test-process.json.
+format: json
+files:
+- test-process.json
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/ti_opencti/data_stream/indicator/_dev/test/pipeline/test-process.json
+  package: ti_opencti
+  package_version: 2.19.0
+  data_stream: indicator
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 418690cb1cb5557b5d376d3a789b1fbccafc3493fcfb74fa3d4f3c39e4321afd
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: 'Test samples written or collected by Elastic; may be synthetic or from old
+    firmware. Pre-parsed documents with no original text: each is sent as compact
+    JSON.'
+reference:
+- reference/test-process.json-expected.json

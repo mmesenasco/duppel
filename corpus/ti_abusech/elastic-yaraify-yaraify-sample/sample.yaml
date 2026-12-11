@@ -1,0 +1,20 @@
+integration: ti_abusech
+description: Elastic pipeline test samples, package ti_abusech, data stream yaraify,
+  file test-yaraify-sample.log.
+format: lines
+files:
+- test-yaraify-sample.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/ti_abusech/data_stream/yaraify/_dev/test/pipeline/test-yaraify-sample.log
+  package: ti_abusech
+  package_version: 5.4.0
+  data_stream: yaraify
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 9b530ae2498524624ff4dd39130c7b94b63076593d9640fce1ea1d195575db3c
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-yaraify-sample.log-expected.json

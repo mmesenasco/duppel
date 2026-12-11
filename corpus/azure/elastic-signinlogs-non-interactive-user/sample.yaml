@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream signinlogs,
+  file test-non-interactive-user.log.
+format: lines
+files:
+- test-non-interactive-user.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/signinlogs/_dev/test/pipeline/test-non-interactive-user.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: signinlogs
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: a5967f09181b6b618b024cfca1606f0f18b4c236939f0e1cdde2653596017ac9
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-non-interactive-user.log-expected.json

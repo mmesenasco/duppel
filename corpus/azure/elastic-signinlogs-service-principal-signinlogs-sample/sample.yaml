@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream signinlogs,
+  file test-service-principal-signinlogs-sample.log.
+format: lines
+files:
+- test-service-principal-signinlogs-sample.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/signinlogs/_dev/test/pipeline/test-service-principal-signinlogs-sample.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: signinlogs
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 402de42bc982e66c514e31d485719d7215aa749f185d5ec07e1f8fa1d81046ec
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-service-principal-signinlogs-sample.log-expected.json

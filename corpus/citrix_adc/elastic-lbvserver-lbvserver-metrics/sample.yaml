@@ -1,0 +1,20 @@
+integration: citrix_adc
+description: Elastic pipeline test samples, package citrix_adc, data stream lbvserver,
+  file test-lbvserver-metrics.log.
+format: lines
+files:
+- test-lbvserver-metrics.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/citrix_adc/data_stream/lbvserver/_dev/test/pipeline/test-lbvserver-metrics.log
+  package: citrix_adc
+  package_version: 1.22.0
+  data_stream: lbvserver
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: b02b4547a1bc11ea9f97ac1ec5a241112472a674cff35638679eb6b0c0d3fd6a
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-lbvserver-metrics.log-expected.json

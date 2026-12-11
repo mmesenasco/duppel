@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream identity_protection,
+  file test-azure-identityprotection-duration-as-string-sample.log.
+format: lines
+files:
+- test-azure-identityprotection-duration-as-string-sample.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/identity_protection/_dev/test/pipeline/test-azure-identityprotection-duration-as-string-sample.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: identity_protection
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 1c3d32a3e5e1d1bc1b54264b2537a0008839568a7a52dbf2e9e2be64ffbf0be9
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-azure-identityprotection-duration-as-string-sample.log-expected.json

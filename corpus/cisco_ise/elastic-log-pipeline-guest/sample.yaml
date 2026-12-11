@@ -1,0 +1,20 @@
+integration: cisco_ise
+description: Elastic pipeline test samples, package cisco_ise, data stream log, file
+  test-pipeline-guest.log.
+format: lines
+files:
+- test-pipeline-guest.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cisco_ise/data_stream/log/_dev/test/pipeline/test-pipeline-guest.log
+  package: cisco_ise
+  package_version: 1.35.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 711ffa0134220c75af23a4fc7134bcda11c4ca91ad92eab42d3ba9e2fd837ed5
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-pipeline-guest.log-expected.json

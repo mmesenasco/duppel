@@ -1,0 +1,20 @@
+integration: juniper_srx
+description: Elastic pipeline test samples, package juniper_srx, data stream log,
+  file test-flow.log.
+format: lines
+files:
+- test-flow.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/juniper_srx/data_stream/log/_dev/test/pipeline/test-flow.log
+  package: juniper_srx
+  package_version: 1.29.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 44681891ec7aaa2ac122ba8cc39b2b79b3ad34d2bace307b7988ce5857174085
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-flow.log-expected.json

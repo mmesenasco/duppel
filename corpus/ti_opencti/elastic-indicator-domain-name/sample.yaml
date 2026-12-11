@@ -1,0 +1,21 @@
+integration: ti_opencti
+description: Elastic pipeline test samples, package ti_opencti, data stream indicator,
+  file test-domain-name.json.
+format: json
+files:
+- test-domain-name.json
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/ti_opencti/data_stream/indicator/_dev/test/pipeline/test-domain-name.json
+  package: ti_opencti
+  package_version: 2.19.0
+  data_stream: indicator
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: a135770c6f8600e2d19c374702bc94ea736566c7d3ab4519578715f207297837
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: 'Test samples written or collected by Elastic; may be synthetic or from old
+    firmware. Pre-parsed documents with no original text: each is sent as compact
+    JSON.'
+reference:
+- reference/test-domain-name.json-expected.json

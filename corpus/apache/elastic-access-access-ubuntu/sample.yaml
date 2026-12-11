@@ -1,0 +1,20 @@
+integration: apache
+description: Elastic pipeline test samples, package apache, data stream access, file
+  test-access-ubuntu.log.
+format: lines
+files:
+- test-access-ubuntu.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/apache/data_stream/access/_dev/test/pipeline/test-access-ubuntu.log
+  package: apache
+  package_version: 3.0.2
+  data_stream: access
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: d36df8cdd7dabbdc32b7b7e961331c40a7e70560a18077d949a750b461e1074b
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-access-ubuntu.log-expected.json

@@ -1,0 +1,20 @@
+integration: citrix_adc
+description: Elastic pipeline test samples, package citrix_adc, data stream service,
+  file test-service-metrics.log.
+format: lines
+files:
+- test-service-metrics.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/citrix_adc/data_stream/service/_dev/test/pipeline/test-service-metrics.log
+  package: citrix_adc
+  package_version: 1.22.0
+  data_stream: service
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 32367f4227985ff3ba774dd983060f69de4f008e9029c6c72d75568610f3965a
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-service-metrics.log-expected.json

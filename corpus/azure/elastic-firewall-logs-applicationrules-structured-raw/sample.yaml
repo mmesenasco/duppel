@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream firewall_logs,
+  file test-applicationrules-structured-raw.log.
+format: lines
+files:
+- test-applicationrules-structured-raw.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/firewall_logs/_dev/test/pipeline/test-applicationrules-structured-raw.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: firewall_logs
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 0f80b39c6c01ea3271113a8beeff986862fe4e0060654079a5fe191d23d64127
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-applicationrules-structured-raw.log-expected.json

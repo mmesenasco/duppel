@@ -1,0 +1,20 @@
+integration: apache
+description: Elastic pipeline test samples, package apache, data stream error, file
+  test-error-darwin.log.
+format: lines
+files:
+- test-error-darwin.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/apache/data_stream/error/_dev/test/pipeline/test-error-darwin.log
+  package: apache
+  package_version: 3.0.2
+  data_stream: error
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 87d0eb5656c1a049632dbf38c1c73380451cfa41e9d821d5ed1683489e6eb237
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-error-darwin.log-expected.json

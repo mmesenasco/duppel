@@ -1,0 +1,20 @@
+integration: qualys_vmdr
+description: Elastic pipeline test samples, package qualys_vmdr, data stream asset_host_detection,
+  file test-asset-host-detection.log.
+format: lines
+files:
+- test-asset-host-detection.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/qualys_vmdr/data_stream/asset_host_detection/_dev/test/pipeline/test-asset-host-detection.log
+  package: qualys_vmdr
+  package_version: 6.23.0
+  data_stream: asset_host_detection
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: d2c4b4270ca20f4e611c7a7239a27e898e15cad82dd0c30929b78ee3367f780b
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-asset-host-detection.log-expected.json

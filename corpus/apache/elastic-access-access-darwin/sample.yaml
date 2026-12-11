@@ -1,0 +1,20 @@
+integration: apache
+description: Elastic pipeline test samples, package apache, data stream access, file
+  test-access-darwin.log.
+format: lines
+files:
+- test-access-darwin.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/apache/data_stream/access/_dev/test/pipeline/test-access-darwin.log
+  package: apache
+  package_version: 3.0.2
+  data_stream: access
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 343235a0e995800f7f8cfe47874dce59d8c72f9738ea8662b05a833b80b7ac50
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-access-darwin.log-expected.json

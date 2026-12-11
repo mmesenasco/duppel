@@ -1,0 +1,20 @@
+integration: cisco_ise
+description: Elastic pipeline test samples, package cisco_ise, data stream log, file
+  test-pipeline-policy-diagnostics.log.
+format: lines
+files:
+- test-pipeline-policy-diagnostics.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cisco_ise/data_stream/log/_dev/test/pipeline/test-pipeline-policy-diagnostics.log
+  package: cisco_ise
+  package_version: 1.35.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 4d44d8f40759ef7e9f93cda6e56babc5cac5fcd41fb73d0e39501034641874fd
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-pipeline-policy-diagnostics.log-expected.json

@@ -1,0 +1,20 @@
+integration: pulse_connect_secure
+description: Elastic pipeline test samples, package pulse_connect_secure, data stream
+  log, file test-log-vpn.log.
+format: lines
+files:
+- test-log-vpn.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/pulse_connect_secure/data_stream/log/_dev/test/pipeline/test-log-vpn.log
+  package: pulse_connect_secure
+  package_version: 2.6.2
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 52625960323fe9070d3b2065399fff491b7201724c172c4216a0c7a7117b7cbc
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-log-vpn.log-expected.json

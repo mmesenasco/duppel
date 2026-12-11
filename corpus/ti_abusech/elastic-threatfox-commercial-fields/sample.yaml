@@ -1,0 +1,20 @@
+integration: ti_abusech
+description: Elastic pipeline test samples, package ti_abusech, data stream threatfox,
+  file test-commercial-fields.log.
+format: lines
+files:
+- test-commercial-fields.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/ti_abusech/data_stream/threatfox/_dev/test/pipeline/test-commercial-fields.log
+  package: ti_abusech
+  package_version: 5.4.0
+  data_stream: threatfox
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 246a64ffe1dff44dc166cde0673c30ef752c7a089d4f8cc10e01d22b1c836bb6
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-commercial-fields.log-expected.json

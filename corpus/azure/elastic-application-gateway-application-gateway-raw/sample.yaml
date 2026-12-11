@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream application_gateway,
+  file test-application-gateway-raw.log.
+format: lines
+files:
+- test-application-gateway-raw.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/application_gateway/_dev/test/pipeline/test-application-gateway-raw.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: application_gateway
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: ac49d97025f06cb9e465809b7d8d95bbca61a5f53cb3dae94f966afee55d5d17
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-application-gateway-raw.log-expected.json

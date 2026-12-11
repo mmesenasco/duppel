@@ -1,0 +1,24 @@
+integration: cef
+description: Elastic pipeline test samples, package cef, data stream log, file test-netscaler.json.
+format: json
+files:
+- test-netscaler.json
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cef/data_stream/log/_dev/test/pipeline/test-netscaler.json
+  package: cef
+  package_version: 2.24.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: ebe6bde114e96f2cf0b2dabf86ac753efba6bb06479158449cf0c0170cbb7f57
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+message_field:
+- event.original
+- message
+- json
+- o365audit
+reference:
+- reference/test-netscaler.json-expected.json

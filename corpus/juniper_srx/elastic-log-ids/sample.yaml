@@ -1,0 +1,20 @@
+integration: juniper_srx
+description: Elastic pipeline test samples, package juniper_srx, data stream log,
+  file test-ids.log.
+format: lines
+files:
+- test-ids.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/juniper_srx/data_stream/log/_dev/test/pipeline/test-ids.log
+  package: juniper_srx
+  package_version: 1.29.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 06832f891eabea3b99b927a8e35c0951ff863d477b50ff67aec63dbdbefbc877
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-ids.log-expected.json

@@ -1,0 +1,20 @@
+integration: haproxy
+description: Elastic pipeline test samples, package haproxy, data stream log, file
+  test-default.log.
+format: lines
+files:
+- test-default.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/haproxy/data_stream/log/_dev/test/pipeline/test-default.log
+  package: haproxy
+  package_version: 1.19.1
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 9f99a9bb02228b40914c7f46bd588a7ec6025836ded4111dcaabac09eb5d21e2
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-default.log-expected.json

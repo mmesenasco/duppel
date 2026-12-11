@@ -1,0 +1,20 @@
+integration: keycloak
+description: Elastic pipeline test samples, package keycloak, data stream log, file
+  test-log.log.
+format: lines
+files:
+- test-log.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/keycloak/data_stream/log/_dev/test/pipeline/test-log.log
+  package: keycloak
+  package_version: 1.33.0
+  data_stream: log
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: 2878251468f41038b6c63c76cc08db96a91b5e208a18a233e5519db053548893
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-log.log-expected.json

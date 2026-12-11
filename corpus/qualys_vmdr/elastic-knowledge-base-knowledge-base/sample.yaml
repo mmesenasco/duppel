@@ -1,0 +1,20 @@
+integration: qualys_vmdr
+description: Elastic pipeline test samples, package qualys_vmdr, data stream knowledge_base,
+  file test-knowledge-base.log.
+format: lines
+files:
+- test-knowledge-base.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/qualys_vmdr/data_stream/knowledge_base/_dev/test/pipeline/test-knowledge-base.log
+  package: qualys_vmdr
+  package_version: 6.23.0
+  data_stream: knowledge_base
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: f49a657fb89a7e1a3a6fdbca075174f35e8dd0804077b45f5968db171e58ef65
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-knowledge-base.log-expected.json

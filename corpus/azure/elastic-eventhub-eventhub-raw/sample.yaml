@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream eventhub, file
+  test-eventhub-raw.log.
+format: lines
+files:
+- test-eventhub-raw.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/eventhub/_dev/test/pipeline/test-eventhub-raw.log
+  package: azure
+  package_version: 1.41.0
+  data_stream: eventhub
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: d2bf4aed910f26e388c9c7c86a2947bce9a294119bab74d3371cf17485a67d00
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-eventhub-raw.log-expected.json

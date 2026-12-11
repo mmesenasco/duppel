@@ -1,0 +1,20 @@
+integration: apache
+description: Elastic pipeline test samples, package apache, data stream access, file
+  test-access-vhost.log.
+format: lines
+files:
+- test-access-vhost.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/apache/data_stream/access/_dev/test/pipeline/test-access-vhost.log
+  package: apache
+  package_version: 3.0.2
+  data_stream: access
+  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  sha256: ed73e94a354915ce97c3ffd68e89b195ab6bedc33a1b6980aa5aeb1198082f33
+  license: Elastic-2.0
+  retrieved: '2026-12-11'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-access-vhost.log-expected.json
