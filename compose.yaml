@@ -20,7 +20,7 @@ services:
   sink:
     profiles: [selftest]
     build: .
-    command: [sink, --out, /runs/sink.jsonl, --udp, "5514", --tcp, "5514", --http, "8088"]
+    command: [sink, --out, /runs/sink.jsonl, --udp, "5514", --tcp, "5514", --http, "8088", --mqtt, "1883"]
     volumes: [./runs:/runs]
     networks: [range]
 
@@ -32,7 +32,7 @@ services:
     command:
       - >-
         sleep 2 &&
-        for s in smoke fortigate-ips-and-noise fortigate-sslvpn-bruteforce canary-touch source-goes-quiet ait-ads-russellmitchell intel-match; do
+        for s in smoke fortigate-ips-and-noise fortigate-sslvpn-bruteforce canary-touch source-goes-quiet ait-ads-russellmitchell intel-match vpn-intrusion-chain ot-intrusion-chain server-compromise-chain canary-over-mqtt; do
           duppel run $$s --target /duppel/targets/compose-sink.yaml --runs /runs --speed 0 || exit 1;
         done
     volumes: [./runs:/runs]

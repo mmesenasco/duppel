@@ -450,7 +450,7 @@ def cmd_run(args: argparse.Namespace) -> int:
 
 
 def cmd_sink(args: argparse.Namespace) -> int:
-    sink = Sink(Path(args.out), host=args.host, udp=args.udp, tcp=args.tcp, http=args.http).start()
+    sink = Sink(Path(args.out), host=args.host, udp=args.udp, tcp=args.tcp, http=args.http, mqtt=args.mqtt).start()
     print(f"sink listening on {args.host}: {sink.ports}; writing {args.out}", flush=True)
     try:
         while True:
@@ -673,6 +673,7 @@ def build_parser() -> argparse.ArgumentParser:
     x.add_argument("--udp", type=int, default=5514)
     x.add_argument("--tcp", type=int, default=5514)
     x.add_argument("--http", type=int, default=8088)
+    x.add_argument("--mqtt", type=int, default=1883, help="MQTT port (records publishes, forwards nothing)")
     x.set_defaults(func=cmd_sink)
 
     m = sub.add_parser("mock", help="generate mock server configurations").add_subparsers(dest="sub", required=True)

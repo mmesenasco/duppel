@@ -1,4 +1,4 @@
-"""Transports: UDP, TCP, TLS and HTTP senders.
+"""Transports: UDP, TCP, TLS, HTTP and MQTT senders.
 
 Connections are opened once per endpoint and kept for the run, like a real device keeps its syslog
 connection.
@@ -17,6 +17,7 @@ import urllib.request
 from typing import Protocol
 
 from .framing import frame
+from .mqtt import MqttPublisher
 from .target import Endpoint
 
 
@@ -95,6 +96,20 @@ def open_sender(ep: Endpoint) -> Sender:
         return UdpSender(ep)
     if ep.kind in ("tcp", "tls"):
         return StreamSender(ep, tls=ep.kind == "tls")
+    if ep.kind == "mqtt":
+        return MqttPublisher(
+            str(ep.host),
+            int(ep.port or 1883),
+            str(ep.topic),
+            qos=ep.qos,
+            client_id=ep.client_id,
+            username=ep.username,
+            password=ep.password,
+            retain=ep.retain,
+            tls=ep.tls,
+            tls_ca=ep.tls_ca,
+            tls_insecure=ep.tls_insecure,
+        )
     return HttpSender(ep)
 
 

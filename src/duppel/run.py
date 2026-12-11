@@ -160,7 +160,7 @@ def run(
             now = datetime.now(UTC)
             wire = (
                 wrap(msg.payload, ep.header, pri=ep.pri, hostname=ep.hostname, app=ep.app, when=now)
-                if ep.kind not in ("http", "feed")
+                if ep.kind not in ("http", "mqtt", "feed")
                 else msg.payload
             )
             error = None

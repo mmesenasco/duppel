@@ -5,3 +5,7 @@ endpoints:
   canary: {kind: http, url: "http://127.0.0.1:8088/webhook"}
   wazuh: {kind: http, url: "http://127.0.0.1:8088/wazuh"}
   intel: {kind: feed, host: 127.0.0.1, port: 8099}
+  windows: {kind: http, url: "http://127.0.0.1:8088/windows"}
+  ids: {kind: tcp, host: 127.0.0.1, port: 5514, tcp_framing: octet, header: rfc5424, hostname: sensor-range, app: suricata}
+  crowdsec: {kind: http, url: "http://127.0.0.1:8088/crowdsec"}
+  mqtt: {kind: mqtt, host: 127.0.0.1, port: 1883, topic: "opencanary/{node_id}/{logtype}", qos: 1}

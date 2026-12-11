@@ -1,0 +1,9 @@
+name: canary-over-mqtt
+description: >
+  OpenCanary events published on an MQTT topic instead of a webhook: logins to every decoy service,
+  genuine output of the current OpenCanary for generated activity, retimed to their send time. The
+  topic can carry fields of the event (for example opencanary/{node_id}/{logtype}).
+seed: 24
+retime: true
+steps:
+  - {at: 0s, to: mqtt, sample: 'opencanary/generated-*', every: 1s}

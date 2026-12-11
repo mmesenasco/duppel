@@ -1,0 +1,27 @@
+name: server-compromise-chain
+description: >
+  A Linux web server attacked from several addresses, as three products report it, with threat
+  intelligence on the way. CrowdSec and Wazuh both see a web scan and web attacks; Wazuh then sees an
+  SSH brute force, a login after failures, sudo to root and a new privileged account; a decoy SSH
+  service is touched; a CrowdSec decision against the brute-force address appears on the feed. All
+  alerts are genuine output of Wazuh, CrowdSec and OpenCanary for generated activity on documentation
+  addresses, retimed to their send time; CrowdSec and Wazuh read the same invented logs, so their
+  alerts name the same addresses.
+seed: 23
+retime: true
+steps:
+  - {at: 0s, to: crowdsec, sample: crowdsec/generated-1-8-web-scan, every: 2s}
+  - {at: 5s, to: wazuh, sample: wazuh/generated-4-14-web-scan, every: 1s}
+  - {at: 1m, to: crowdsec, sample: crowdsec/generated-1-8-web-attacks}
+  - {at: 65s, to: wazuh, sample: wazuh/generated-4-14-web-attacks, every: 1s}
+  - {at: 3m, to: wazuh, sample: wazuh/generated-4-14-ssh-bruteforce, every: 2s}
+  - {at: 4m, to: crowdsec, sample: crowdsec/generated-1-8-ssh-bruteforce, every: 2s}
+  - at: 250s
+    to: intel
+    publish: crowdsec
+    item: {value: 198.51.100.66, scenario: crowdsecurity/ssh-bf, duration: 4h}
+    labels: {truth: malicious, kind: detection}
+  - {at: 6m, to: wazuh, sample: wazuh/generated-4-14-ssh-login-after-failures, every: 1s}
+  - {at: 7m, to: wazuh, sample: wazuh/generated-4-14-privilege-and-persistence, every: 2s}
+  - {at: 8m, to: canary, sample: opencanary/generated-0-9-ssh-login, every: 1s}
+  - {at: 9m, to: wazuh, sample: wazuh/generated-4-14-ssh-normal, every: 5s}

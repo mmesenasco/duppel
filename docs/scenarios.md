@@ -95,6 +95,23 @@ sent unchanged. The manifest gives each retimed message its `retime_shift_s`.
 `pace: original` replays a capture with its own rhythm; with `retime` its records read as if they
 were happening now, which is what receivers that weigh how recent an event is need.
 
+## Attack chains across sources
+Some scenarios follow one intrusion across several sources, so a receiver can be tested on
+connecting them, not only on reading each one:
+
+| Scenario | Sources (endpoints) | What happens |
+|---|---|---|
+| `vpn-intrusion-chain` | firewall (`syslog`), Windows server (`windows`) | VPN brute force and tunnel, then discovery, a new administrator, encoded PowerShell, a download, a scheduled task, a cleared log |
+| `ot-intrusion-chain` | firewall (`syslog`), network sensor (`ids`) | VPN tunnel, then the same address scans a PLC and writes to it over Modbus and EtherNet/IP while the HMI keeps polling |
+| `server-compromise-chain` | CrowdSec (`crowdsec`), Wazuh (`wazuh`), decoy (`canary`), feed (`intel`) | web scan and attacks seen by two products, SSH brute force, login, sudo and a new account, a decoy touched, a decision on the feed |
+| `intel-match` | feeds (`intel`), firewall (`syslog`) | intelligence on an address and a CVE first, the traffic minutes later |
+
+The chains are retimed and keep each record's own labels; each step adds `phase`. Records taken from
+a captured or generated set keep that set's identifiers: in `vpn-intrusion-chain` the Windows events
+name the runner's host and addresses, not the tunnel's, so the link between the two sources is the
+timeline, not a shared field. `phase` says where a record sits in the chain; `truth` stays what its
+set says.
+
 ## Label conventions
 | Label | Values |
 |---|---|

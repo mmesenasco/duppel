@@ -21,7 +21,7 @@ import yaml
 
 from .framing import HEADERS, TCP_FRAMING
 
-KINDS = ("udp", "tcp", "tls", "http", "feed")
+KINDS = ("udp", "tcp", "tls", "http", "mqtt", "feed")
 _VAR = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")
 
 
@@ -64,6 +64,14 @@ class Endpoint:
     hmac_secret: str | None = None
     hmac_header: str = "X-Signature"
     batch: bool = False
+    # kind mqtt: publish to a broker (topic may hold {field} placeholders from JSON records)
+    topic: str | None = None
+    qos: int = 0
+    retain: bool = False
+    username: str | None = None
+    password: str | None = None
+    client_id: str = "duppel"
+    tls: bool = False
     # kind feed: duppel listens on host:port and serves pull feeds (see duppel.feedserver)
     api_key: str | None = None
     tls_cert: str | None = None
@@ -108,12 +116,25 @@ def _endpoint(name: str, spec: dict[str, Any]) -> Endpoint:
         hmac_secret=spec.get("hmac_secret"),
         hmac_header=spec.get("hmac_header", "X-Signature"),
         batch=bool(spec.get("batch", False)),
+        topic=spec.get("topic"),
+        qos=int(spec.get("qos", 0)),
+        retain=bool(spec.get("retain", False)),
+        username=spec.get("username"),
+        password=spec.get("password"),
+        client_id=str(spec.get("client_id", "duppel")),
+        tls=bool(spec.get("tls", False)),
         api_key=spec.get("api_key") or None,
         tls_cert=spec.get("tls_cert"),
         tls_key=spec.get("tls_key"),
         linger=_seconds(spec.get("linger", 0)),
     )
-    if kind == "feed":
+    if kind == "mqtt":
+        ep.port = ep.port or (8883 if ep.tls else 1883)
+        if not ep.host or not ep.topic:
+            raise TargetError(f"endpoint {name}: mqtt needs host and topic")
+        if ep.qos not in (0, 1):
+            raise TargetError(f"endpoint {name}: qos must be 0 or 1")
+    elif kind == "feed":
         ep.host = ep.host or "0.0.0.0"
         if not ep.port:
             raise TargetError(f"endpoint {name}: feed needs the port duppel listens on")

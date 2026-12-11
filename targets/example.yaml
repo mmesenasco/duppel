@@ -18,6 +18,31 @@ endpoints:
     kind: http
     url: https://${RECEIVER_HOST}/ingest/wazuh
     headers: {Authorization: "Bearer ${WAZUH_TOKEN}"}
+  windows:                        # Windows events (XML, one per request), as a forwarder would post them
+    kind: http
+    url: https://${RECEIVER_HOST}/ingest/windows
+    headers: {Authorization: "Bearer ${WINDOWS_TOKEN}"}
+  ids:                            # Suricata EVE JSON over syslog
+    kind: tls
+    host: ${RECEIVER_HOST}
+    port: 6514
+    tcp_framing: octet
+    header: rfc5424
+    hostname: sensor-range
+    app: suricata
+  crowdsec:                       # CrowdSec alerts, as its HTTP notification plugin posts them
+    kind: http
+    url: https://${RECEIVER_HOST}/ingest/crowdsec
+    headers: {Authorization: "Bearer ${CROWDSEC_TOKEN}"}
+  mqtt:                           # MQTT broker the receiver subscribes to
+    kind: mqtt
+    host: ${BROKER_HOST}
+    port: 8883
+    tls: true                     # with tls_ca or tls_insecure as for syslog over TLS
+    topic: "opencanary/{node_id}/{logtype}"   # {field}: a field of the JSON record
+    qos: 1                        # 0 or 1
+    username: ${BROKER_USER}
+    password: ${BROKER_PASSWORD}
   intel:                          # pull feeds (KEV, EPSS, RSS, MISP, TAXII, CrowdSec) served by duppel
     kind: feed                    # duppel listens; point the receiver's feed URLs at this host and port
     host: 0.0.0.0

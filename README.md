@@ -15,9 +15,12 @@ exactly what it sent. Whatever system receives them can then be checked against 
   alerts of the current Wazuh, CrowdSec and OpenCanary releases for generated activity.
   See [docs/corpus.md](docs/corpus.md) for the list and `duppel corpus stats` for the numbers.
 - **Scenarios.** Timelines of records sent to named endpoints, with ground-truth labels (malicious,
-  benign, ATT&CK technique, synthetic or captured). See [docs/scenarios.md](docs/scenarios.md).
+  benign, ATT&CK technique, synthetic or captured), including attack chains across sources: VPN to
+  Windows server, remote access to a PLC, a web server seen by three products. See
+  [docs/scenarios.md](docs/scenarios.md).
 - **Transports.** Syslog over UDP, TCP and TLS (RFC 3164 or RFC 5424 headers, newline or
-  octet-counted framing) and HTTP webhooks (bearer tokens, HMAC signatures).
+  octet-counted framing), HTTP webhooks (bearer tokens, HMAC signatures) and MQTT 3.1.1 (QoS 0 or 1,
+  TLS, topics built from record fields).
 - **Pull feeds on the timeline.** During a run duppel serves KEV, EPSS, RSS advisories, MISP, TAXII 2.1
   and the CrowdSec Local API, and the scenario decides when each item appears or is withdrawn; every
   request the receiver makes is logged. See [docs/feeds.md](docs/feeds.md).

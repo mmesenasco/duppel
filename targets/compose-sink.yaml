@@ -4,4 +4,8 @@ endpoints:
   syslog-udp: {kind: udp, host: sink, port: 5514, header: rfc3164, hostname: fw-range}
   canary: {kind: http, url: "http://sink:8088/webhook"}
   wazuh: {kind: http, url: "http://sink:8088/wazuh"}
-  intel: {kind: feed, port: 8099}           # served by duppel itself during the run
+  intel: {kind: feed, port: 8099}
+  windows: {kind: http, url: "http://sink:8088/windows"}
+  ids: {kind: tcp, host: sink, port: 5514, tcp_framing: octet, header: rfc5424, hostname: sensor-range, app: suricata}
+  crowdsec: {kind: http, url: "http://sink:8088/crowdsec"}
+  mqtt: {kind: mqtt, host: sink, port: 1883, topic: "opencanary/{node_id}/{logtype}", qos: 1}           # served by duppel itself during the run

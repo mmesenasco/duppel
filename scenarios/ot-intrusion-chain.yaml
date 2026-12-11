@@ -1,0 +1,29 @@
+name: ot-intrusion-chain
+description: >
+  Remote access into an industrial network. The firewall logs a VPN tunnel from an outside address;
+  minutes later the network sensor sees the same address scan a PLC over Modbus, write registers,
+  write out of range and restart the device, and write over EtherNet/IP, while the HMI keeps polling
+  as usual. The firewall record is synthetic (FortiOS log reference fields); the sensor records are
+  genuine Suricata output for generated industrial traffic, where 198.51.100.66 is the unknown host.
+  Every record is retimed to its send time.
+seed: 22
+retime: true
+vars:
+  attacker: 198.51.100.66
+  device: FGT-PLANT
+  devid: FGVM00PLANT0001
+steps:
+  - at: 0s
+    to: syslog
+    template: >-
+      date={{date}} time={{time}} devname="{{device}}" devid="{{devid}}" eventtime={{epoch_ns}} tz="+0000"
+      logid="0101039947" type="event" subtype="vpn" level="information" vd="root" logdesc="SSL VPN tunnel up"
+      action="tunnel-up" tunneltype="ssl-tunnel" tunnelid=2211 remip={{attacker}} tunnelip=10.212.134.201
+      user="maintenance" group="vendors" dst_host="N/A" reason="tunnel established" msg="SSL tunnel established"
+    labels: {truth: malicious, kind: authentication, technique: T0822, tactic: initial-access, synthetic: true}
+  - {at: 10s, to: ids, sample: suricata/ot-8-0-modbus-hmi-polling-modbus, every: 15s, labels: {phase: normal-operation}}
+  - {at: 2m, to: ids, sample: 'suricata/ot-8-0-modbus-unknown-host-discovery-*', pace: original, max_gap: 5s, labels: {phase: discovery}}
+  - {at: 4m, to: ids, sample: suricata/ot-8-0-modbus-unknown-host-write-modbus, pace: original, max_gap: 5s, labels: {phase: impair-process-control}}
+  - {at: 5m, to: ids, sample: suricata/ot-8-0-modbus-unknown-host-out-of-range-modbus, pace: original, max_gap: 5s, labels: {phase: impair-process-control}}
+  - {at: 6m, to: ids, sample: suricata/ot-8-0-modbus-unknown-host-restart-modbus, labels: {phase: inhibit-response-function}}
+  - {at: 7m, to: ids, sample: suricata/ot-8-0-enip-unknown-host-write-enip, pace: original, max_gap: 5s, labels: {phase: impair-process-control}}
