@@ -1,0 +1,20 @@
+integration: opencanary
+description: OpenCanary 0.9.10 output for the generated step http-login.
+format: lines
+files:
+- records.jsonl
+labels:
+  truth: malicious
+  kind: deception
+  technique: T1110.001
+  tactic: credential-access
+provenance:
+  source: generated/products
+  generator: opencanary 0.9.10 (PyPI)
+  inputs: logins and commands against the decoys from scripts/canary_activity.py
+  license: BSD-3-Clause
+  retrieved: '2026-12-11'
+  notes: OpenCanary's JSON log for invented logins from documentation addresses to
+    a decoy on 192.0.2.50 (FTP, HTTP, SSH, Telnet, MySQL, Redis, HTTP proxy, Git).
+product: opencanary
+product_version: '0.9'

@@ -713,3 +713,22 @@ panther-labs/panther-analysis:
     - Microsoft365.Exchange.External.Forwarding
   commit: 3556cec1e6c81fabdf3c14cd036ab5c71fda82cb
   retrieved: '2026-12-01'
+generated/products:
+  crowdsec:
+    product: CrowdSec
+    version: 1.8.3
+    generator: crowdsecurity/crowdsec:v1.8.3
+    generated: '2026-12-11'
+    sets: 6
+  opencanary:
+    product: OpenCanary
+    version: 0.9.10
+    generator: opencanary 0.9.10 (PyPI)
+    generated: '2026-12-11'
+    sets: 8
+  wazuh:
+    product: Wazuh
+    version: 4.14.11
+    generator: wazuh/wazuh-manager:4.14.11
+    generated: '2026-12-11'
+    sets: 6
