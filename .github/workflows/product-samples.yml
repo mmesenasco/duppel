@@ -1,0 +1,131 @@
+name: Product samples
+
+# Runs current releases of security products on generated activity and keeps their genuine output,
+# labelled per step: the Wazuh manager and CrowdSec in containers, OpenCanary from PyPI. Monthly and
+# on demand it opens a pull request with the regenerated sets (corpus/<product>/generated-*); on a
+# pull request that changes a generator it runs too and only uploads the result as an artifact.
+#
+# Needs: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 5 * *"
+  pull_request:
+    paths:
+      - scripts/product_inputs.py
+      - scripts/canary_activity.py
+      - scripts/products/**
+      - src/duppel/importers/generated.py
+      - .github/workflows/product-samples.yml
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: product-samples-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  wazuh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run the Wazuh manager on generated logs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/products/wazuh.sh out/wazuh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: product-wazuh
+          path: out/wazuh
+
+  crowdsec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Replay generated logs through CrowdSec
+        run: scripts/products/crowdsec.sh out/crowdsec
+      - uses: actions/upload-artifact@v4
+        with:
+          name: product-crowdsec
+          path: out/crowdsec
+
+  opencanary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install OpenCanary and the clients
+        run: |
+          python -m venv /tmp/canary
+          /tmp/canary/bin/pip install -q opencanary paramiko pymysql
+      - name: Touch every decoy
+        run: |
+          sudo systemctl stop mysql 2>/dev/null || true
+          sudo scripts/products/opencanary.sh out/opencanary /tmp/canary/bin/python
+          sudo chown -R "$(id -u)" out
+          tail -n 20 out/opencanary/daemon.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: product-opencanary
+          path: out/opencanary
+
+  import:
+    needs: [wazuh, crowdsec, opencanary]
+    if: always() && contains(join(needs.*.result, ','), 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: product-*
+          path: out
+      - name: Import, validate and test
+        env:
+          DUPPEL_FORBIDDEN: ${{ secrets.DUPPEL_FORBIDDEN }}
+        run: |
+          dirs=$(ls -d out/product-*/ 2>/dev/null)
+          duppel import generated $dirs
+          duppel check-secrets --fix
+          duppel corpus validate
+          ruff format --check src tests
+          ruff check src tests
+          pytest -q
+          if [ -n "$DUPPEL_FORBIDDEN" ]; then duppel check-forbidden --require; fi
+          for p in wazuh crowdsec opencanary; do
+            duppel corpus list --integration $p | grep ' generated-' >> "$GITHUB_STEP_SUMMARY" || true
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: product-samples
+          path: |
+            corpus/wazuh/generated-*
+            corpus/crowdsec/generated-*
+            corpus/opencanary/generated-*
+            corpus/imports.yaml
+            corpus/vendors.yaml
+      - name: Open or update the pull request
+        if: github.event_name != 'pull_request'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/product-samples
+          add-paths: corpus
+          commit-message: "chore: regenerate product samples"
+          title: "Regenerate product samples (Wazuh, CrowdSec, OpenCanary)"
+          body: |
+            Current Wazuh, CrowdSec and OpenCanary releases run on generated activity by the
+            `Product samples` workflow (run ${{ github.run_id }}).
+          labels: upstream
