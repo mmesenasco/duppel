@@ -24,6 +24,10 @@ or several with a glob such as ``fortinet_fortigate/*``) or ``file`` (a file pro
 example Suricata EVE output from a pcap). A ``silence`` step sends nothing: it marks a stretch of the
 timeline where an endpoint stays quiet, and the run lasts at least until its end.
 
+``publish: <feed>`` (or ``withdraw: <feed>``) puts ``item``, ``items`` or the JSON records of
+``sample`` on a pull feed that duppel serves at a ``feed`` endpoint (see :mod:`duppel.feeds`);
+``channel`` names the RSS channel. Placeholders work inside item values.
+
 ``mutate`` (a list of names from :mod:`duppel.mutate`) replaces each selected record with one
 malformed variant per mutation, labelled ``mutation: <name>``; ``mutate_size`` and ``mutate_depth``
 tune ``oversize`` and ``nesting``.
@@ -45,6 +49,7 @@ expectations belong to whoever tests a receiver.
 from __future__ import annotations
 
 import fnmatch
+import json
 import random
 import re
 from dataclasses import dataclass, field
@@ -55,6 +60,7 @@ from typing import Any
 import yaml
 
 from .corpus import SampleSet
+from .feeds import FEEDS, FeedError, complete, dump
 from .mutate import DEFAULT_DEPTH, DEFAULT_SIZE, MUTATIONS, mutate
 from .retime import NS, anchor_ns, retime
 
@@ -85,6 +91,7 @@ class Message:
     labels: dict[str, Any] = field(default_factory=dict)
     origin: str = ""
     shift_s: float | None = None  # how far ``retime`` moved the record's timestamps
+    feed: dict[str, str] | None = None  # feed steps: {"feed", "action", "channel"}
 
 
 @dataclass
@@ -119,9 +126,18 @@ def load_scenario(path: Path) -> Scenario:
     if not raw.get("name") or not steps:
         raise ScenarioError(f"{path}: name and steps are required")
     for i, step in enumerate(steps):
-        kinds = [k for k in ("template", "sample", "file", "silence") if k in step]
-        if len(kinds) != 1:
-            raise ScenarioError(f"{path}: step {i} needs exactly one of template, sample, file, silence")
+        actions = [k for k in ("publish", "withdraw") if k in step]
+        if actions:
+            kinds = [k for k in ("item", "items", "sample") if k in step]
+            others = ("template", "file", "silence", "mutate", "retime", "pace")
+            if len(actions) != 1 or len(kinds) != 1 or any(k in step for k in others):
+                raise ScenarioError(f"{path}: step {i}: publish or withdraw needs exactly one of item, items, sample")
+            if step[actions[0]] not in FEEDS:
+                raise ScenarioError(f"{path}: step {i}: unknown feed {step[actions[0]]!r}; known: {', '.join(FEEDS)}")
+        else:
+            kinds = [k for k in ("template", "sample", "file", "silence") if k in step]
+            if len(kinds) != 1 or "item" in step or "items" in step:
+                raise ScenarioError(f"{path}: step {i} needs exactly one of template, sample, file, silence")
         if not step.get("to"):
             raise ScenarioError(f"{path}: step {i} has no endpoint (to)")
         unknown = [m for m in step.get("mutate") or [] if m not in MUTATIONS]
@@ -189,6 +205,11 @@ def _sources(
     """(record, origin, labels of the origin) for each record the step sends once."""
     if "template" in step:
         return [(str(step["template"]), "template", {})]
+    if "item" in step or "items" in step:
+        items = step["items"] if "items" in step else [step["item"]]
+        if not isinstance(items, list) or not all(isinstance(it, dict) for it in items):
+            raise ScenarioError(f"step {index}: item must be a mapping, items a list of mappings")
+        return [(json.dumps(it), "item", {}) for it in items]
     if "sample" in step:
         return _sample_records(index, str(step["sample"]), step, corpus)
     file = (base_dir / step["file"]).resolve()
@@ -219,6 +240,19 @@ def _original_pace(
         previous = t
         out.append((offset, src))
     return out
+
+
+def _feed_payload(index: int, step: dict[str, Any], text: str, when: datetime) -> tuple[str, dict[str, str]]:
+    """The item as published (defaults filled) or as withdrawn, and the feed it goes to."""
+    action = "publish" if "publish" in step else "withdraw"
+    feed = {"feed": step[action], "action": action, "channel": str(step.get("channel", "default"))}
+    try:
+        obj = json.loads(text)
+        if not isinstance(obj, dict):
+            raise ScenarioError(f"step {index}: a feed item must be a JSON object")
+        return dump(complete(feed["feed"], obj, when, feed["channel"]) if action == "publish" else obj), feed
+    except (ValueError, FeedError) as exc:
+        raise ScenarioError(f"step {index}: {exc}") from exc
 
 
 def render_timeline(
@@ -277,10 +311,13 @@ def render_timeline(
                 "port": rng.randint(1024, 65535),
             }
             text = payload
-            if origin == "template" or step.get("substitute"):
+            if origin in ("template", "item") or step.get("substitute"):
                 text = render_template(payload, {**builtins, **values})
+            feed = _feed_payload(index, step, text, when) if "publish" in step or "withdraw" in step else None
+            if feed:
+                text, feed = feed
             shift_s = None
-            if do_retime and origin != "template":
+            if do_retime and origin not in ("template", "item") and not feed:
                 text, shift_s = retime(text, when)
             variants = [(text, {})] if not mutations else []
             for name in mutations:
@@ -297,6 +334,7 @@ def render_timeline(
                         labels={**origin_labels, **labels, **extra},
                         origin=origin,
                         shift_s=shift_s,
+                        feed=feed,
                     )
                 )
                 seq += 1

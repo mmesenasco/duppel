@@ -1,0 +1,72 @@
+name: intel-match
+description: >
+  Threat intelligence first, traffic later. A CrowdSec decision, a MISP attribute and a TAXII
+  indicator name an address; a KEV entry and a high EPSS score name a CVE in an edge appliance; an
+  advisory appears on an RSS channel. Minutes later the firewall logs an inbound connection from that
+  address to the appliance and an IPS detection for that CVE. The firewall records are synthetic:
+  built on the FortiOS log reference fields, not captured from a device.
+seed: 11
+vars:
+  attacker: 198.51.100.66
+  server: 192.0.2.10
+  cve: CVE-2024-3400
+  device: FGT-RANGE
+  devid: FGVM00RANGE0001
+steps:
+  - at: 0s
+    to: intel
+    publish: crowdsec
+    item: {value: "{{attacker}}", scenario: crowdsecurity/http-probing, duration: 4h}
+    labels: {truth: malicious, kind: detection, tactic: reconnaissance}
+  - at: 10s
+    to: intel
+    publish: misp
+    item: {type: ip-src, value: "{{attacker}}", comment: scanning edge appliances, event_info: Edge appliance exploitation}
+    labels: {truth: malicious, kind: detection}
+  - at: 20s
+    to: intel
+    publish: taxii
+    item: {value: "{{attacker}}", ioc_type: ipv4-addr, name: edge exploitation source, confidence: 85}
+    labels: {truth: malicious, kind: detection}
+  - at: 30s
+    to: intel
+    publish: kev
+    item: {cveID: "{{cve}}", vendorProject: Example Vendor, product: Edge Gateway, knownRansomwareCampaignUse: Known}
+    labels: {truth: malicious, kind: configuration}
+  - at: 40s
+    to: intel
+    publish: epss
+    item: {cve: "{{cve}}", epss: 0.94, percentile: 0.999}
+    labels: {truth: malicious, kind: configuration}
+  - at: 50s
+    to: intel
+    publish: rss
+    channel: advisories
+    item:
+      title: "{{cve}}: actively exploited command injection in Example Vendor Edge Gateway"
+      description: Exploitation has been observed. Apply the vendor fix.
+      category: [critical]
+    labels: {truth: malicious, kind: configuration}
+  - at: 5m
+    to: syslog
+    template: >-
+      date={{date}} time={{time}} devname="{{device}}" devid="{{devid}}" eventtime={{epoch_ns}} tz="+0000"
+      logid="0000000013" type="traffic" subtype="forward" level="notice" vd="root" srcip={{attacker}}
+      srcport={{port}} srcintf="wan1" srcintfrole="wan" dstip={{server}} dstport=443 dstintf="dmz"
+      dstintfrole="dmz" proto=6 action="accept" policyid=12 policytype="policy" service="HTTPS"
+      duration=4 sentbyte=2210 rcvdbyte=1840 sentpkt=9 rcvdpkt=7
+    labels: {truth: malicious, kind: traffic, tactic: initial-access, synthetic: true}
+  - at: 305s
+    to: syslog
+    template: >-
+      date={{date}} time={{time}} devname="{{device}}" devid="{{devid}}" eventtime={{epoch_ns}} tz="+0000"
+      logid="0419016384" type="utm" subtype="ips" eventtype="signature" level="alert" vd="root"
+      severity="critical" srcip={{attacker}} srcport={{port}} srcintf="wan1" dstip={{server}} dstport=443
+      dstintf="dmz" proto=6 service="HTTPS" policyid=12 action="dropped" attack="Example.Edge.Gateway.Command.Injection"
+      attackid=55012 ref="http://www.fortinet.com/ids/VID55012" cve="{{cve}}" msg="web_misc: Example.Edge.Gateway.Command.Injection"
+    labels: {truth: malicious, kind: detection, technique: T1190, tactic: initial-access, synthetic: true}
+  - at: 20m
+    to: intel
+    withdraw: crowdsec
+    item: {value: "{{attacker}}"}
+    labels: {kind: configuration}

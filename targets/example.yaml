@@ -18,6 +18,14 @@ endpoints:
     kind: http
     url: https://${RECEIVER_HOST}/ingest/wazuh
     headers: {Authorization: "Bearer ${WAZUH_TOKEN}"}
+  intel:                          # pull feeds (KEV, EPSS, RSS, MISP, TAXII, CrowdSec) served by duppel
+    kind: feed                    # duppel listens; point the receiver's feed URLs at this host and port
+    host: 0.0.0.0
+    port: 8099
+    api_key: ${FEED_KEY}          # required on every request when set (X-Api-Key, Authorization, Basic)
+    linger: 10m                   # keep serving after the last message: longer than the receiver's poll interval
+    # tls_cert: /certs/feed.crt   # serve HTTPS with this certificate and key
+    # tls_key: /certs/feed.key
 hooks:
   # Shell commands run around the run, with DUPPEL_RUN_DIR, DUPPEL_MANIFEST, DUPPEL_SCENARIO,
   # DUPPEL_TARGET and DUPPEL_STARTED_AT in the environment. They live with the receiver, not here.
