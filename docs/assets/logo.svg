@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <!-- Düppel, the strips of foil dropped to fill a radar screen with echoes that are not aircraft:
-       three strips above the horizon, below it the echoes they leave. duppel sends what a sensor
-       would see; the receiver only gets the echoes. -->
+       three strips above the horizon and their reflection below it, the double (Doppel) that a
+       receiver cannot tell from the real thing. -->
   <g fill="none" stroke="#c7d2dc" stroke-width="2" stroke-linecap="round">
-    <path d="M3 16h26M7.7 7.4L12.3 10.6M14.6 8.4L17.4 3.6M19.3 9.3L24.7 10.7"/>
+    <path d="M3 16h26M7.7 7.4L12.3 10.6M14.6 8.4L17.4 3.6M19.3 9.3L24.7 10.7M7.7 24.6L12.3 21.4M14.6 23.6L17.4 28.4M19.3 22.7L24.7 21.3"/>
   </g>
-  <g fill="#c7d2dc"><circle cx="10" cy="23" r="1.4"/><circle cx="16" cy="26" r="1.4"/><circle cx="22" cy="22" r="1.4"/></g>
 </svg>
