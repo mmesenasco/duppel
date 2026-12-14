@@ -167,12 +167,7 @@ class FeedServer:
         if isinstance(payload, tuple):
             payload, extra = payload
             headers.update(extra)
-        req.send_response(status)
-        for name, value in headers.items():
-            req.send_header(name, value)
-        req.send_header("Content-Length", str(len(payload)))
-        req.end_headers()
-        req.wfile.write(payload)
+        # logged before answering: whoever got the answer finds the request already in the log
         if self.on_request:
             self.on_request(
                 {
@@ -185,6 +180,12 @@ class FeedServer:
                     "served": served,
                 }
             )
+        req.send_response(status)
+        for name, value in headers.items():
+            req.send_header(name, value)
+        req.send_header("Content-Length", str(len(payload)))
+        req.end_headers()
+        req.wfile.write(payload)
 
     def _base(self, req: BaseHTTPRequestHandler) -> str:
         return f"{'https' if self.tls else 'http'}://{req.headers.get('Host', 'localhost')}"
