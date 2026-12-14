@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
-<rect width="1280" height="640" fill="#101316"/>
-<path d="M0 320H1280" stroke="#c7d2dc" stroke-opacity="0.10" stroke-width="3"/>
-<g transform="translate(150 128) scale(12)"><path d="M3 16h26M7.7 7.4L12.3 10.6M14.6 8.4L17.4 3.6M19.3 9.3L24.7 10.7M7.7 24.6L12.3 21.4M14.6 23.6L17.4 28.4M19.3 22.7L24.7 21.3" fill="none" stroke="#e6e8eb" stroke-width="2" stroke-linecap="round"/></g>
-<text x="590" y="300" font-family="Inter" font-weight="600" font-size="150" fill="#e6e8eb" letter-spacing="-2">duppel</text>
-<text x="594" y="384" font-family="Inter" font-size="30" fill="#8b97a3">Realistic security telemetry for testing</text>
-<text x="594" y="426" font-family="Inter" font-size="30" fill="#8b97a3">log and alert pipelines without a lab.</text>
+<rect width="1280" height="640" fill="#000000"/>
+<g transform="translate(139.2 166.4) scale(9.6)"><path d="M3 16h26M7.7 7.4L12.3 10.6M14.6 8.4L17.4 3.6M19.3 9.3L24.7 10.7M7.7 24.6L12.3 21.4M14.6 23.6L17.4 28.4M19.3 22.7L24.7 21.3" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/></g>
+<text x="512" y="318" font-family="DejaVu Sans Mono" font-weight="bold" font-size="102" fill="#ffffff">duppel</text>
+<text x="514" y="384" font-family="Inter" font-size="36" fill="#c7d2dc">Realistic security telemetry for testing</text>
+<text x="514" y="428" font-family="Inter" font-size="36" fill="#c7d2dc">log and alert pipelines</text>
 </svg>
