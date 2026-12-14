@@ -6,14 +6,14 @@ files:
 - test-vpn-metrics.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/citrix_adc/data_stream/vpn/_dev/test/pipeline/test-vpn-metrics.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/citrix_adc/data_stream/vpn/_dev/test/pipeline/test-vpn-metrics.log
   package: citrix_adc
   package_version: 1.22.0
   data_stream: vpn
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: ecb607e4b19ed1881ccf227f1f59c0a20901debb5b09816e5e7cc76ada7984e1
   license: Elastic-2.0
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

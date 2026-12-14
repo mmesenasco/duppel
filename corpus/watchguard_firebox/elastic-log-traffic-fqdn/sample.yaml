@@ -1,0 +1,21 @@
+integration: watchguard_firebox
+description: Elastic pipeline test samples, package watchguard_firebox, data stream
+  log, file test-traffic-fqdn.log.
+format: lines
+files:
+- test-traffic-fqdn.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/watchguard_firebox/data_stream/log/_dev/test/pipeline/test-traffic-fqdn.log
+  package: watchguard_firebox
+  package_version: 1.6.6
+  data_stream: log
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
+  sha256: b6830ecf91d6931a7395fd2a0f4d821f6d427286c6a0fc81241609be7c379dd1
+  license: Elastic-2.0
+  retrieved: '2026-12-14'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-traffic-fqdn.log-expected.json
+product: fireware

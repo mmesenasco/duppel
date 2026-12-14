@@ -6,14 +6,14 @@ files:
 - test-group.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/authentik/data_stream/group/_dev/test/pipeline/test-group.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/authentik/data_stream/group/_dev/test/pipeline/test-group.log
   package: authentik
   package_version: 1.14.1
   data_stream: group
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 523119b14d682228cd35a21fdb373e52fca055610fc48644804e27eceef5c4c9
   license: Elastic-2.0
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

@@ -6,14 +6,14 @@ files:
 - test-meet.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/google_workspace/data_stream/meet/_dev/test/pipeline/test-meet.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/google_workspace/data_stream/meet/_dev/test/pipeline/test-meet.log
   package: google_workspace
   package_version: 3.15.0
   data_stream: meet
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: dd3b1e4f1e8a53dbda5d1fa1065c73f7f06fde1e08a48b4da2250c80effe090a
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

@@ -1,0 +1,21 @@
+integration: watchguard_firebox
+description: Elastic pipeline test samples, package watchguard_firebox, data stream
+  log, file test-event-vpn-login.log.
+format: lines
+files:
+- test-event-vpn-login.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/watchguard_firebox/data_stream/log/_dev/test/pipeline/test-event-vpn-login.log
+  package: watchguard_firebox
+  package_version: 1.6.6
+  data_stream: log
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
+  sha256: 13430a95e5041bfb16b47fcb310bfeeac67d4bb42174dfe9a04c2369bed34c67
+  license: Elastic-2.0
+  retrieved: '2026-12-14'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-event-vpn-login.log-expected.json
+product: fireware

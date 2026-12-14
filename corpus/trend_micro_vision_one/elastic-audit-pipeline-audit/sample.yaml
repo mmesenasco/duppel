@@ -6,14 +6,14 @@ files:
 - test-pipeline-audit.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/trend_micro_vision_one/data_stream/audit/_dev/test/pipeline/test-pipeline-audit.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/trend_micro_vision_one/data_stream/audit/_dev/test/pipeline/test-pipeline-audit.log
   package: trend_micro_vision_one
   package_version: 2.14.0
   data_stream: audit
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 31f1a89650ddda706d83822e46e48327a043950c1de071644e7a04958b7f77e3
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

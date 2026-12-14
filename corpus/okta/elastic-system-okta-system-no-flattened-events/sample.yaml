@@ -6,14 +6,14 @@ files:
 - test-okta-system-no-flattened-events.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/okta/data_stream/system/_dev/test/pipeline/test-okta-system-no-flattened-events.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/okta/data_stream/system/_dev/test/pipeline/test-okta-system-no-flattened-events.log
   package: okta
   package_version: 3.20.1
   data_stream: system
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 702af5043b436afb4d95bb87d76a849ab4489c3f029d669a4318d1a6e5cdcba3
   license: Elastic-2.0
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

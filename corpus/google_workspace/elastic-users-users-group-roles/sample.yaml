@@ -6,14 +6,14 @@ files:
 - test-users-group-roles.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/google_workspace/data_stream/users/_dev/test/pipeline/test-users-group-roles.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/google_workspace/data_stream/users/_dev/test/pipeline/test-users-group-roles.log
   package: google_workspace
   package_version: 3.15.0
   data_stream: users
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: be65a406971c8be0d73e9a170ef99d779087f3be718913bae343d5abcb256b2d
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

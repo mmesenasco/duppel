@@ -6,14 +6,14 @@ files:
 - test-upgrade-from-3x.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/ti_abusech/data_stream/url/_dev/test/pipeline/test-upgrade-from-3x.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/ti_abusech/data_stream/url/_dev/test/pipeline/test-upgrade-from-3x.log
   package: ti_abusech
-  package_version: 5.4.0
+  package_version: 5.4.1
   data_stream: url
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 52c755ab86a3a3f67da55ee016506216e6c9b502065452850580629d3a4e1bc5
   license: Elastic-2.0
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

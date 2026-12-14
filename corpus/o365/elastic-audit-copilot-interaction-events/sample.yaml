@@ -1,0 +1,25 @@
+integration: o365
+description: Elastic pipeline test samples, package o365, data stream audit, file
+  test-copilot-interaction-events.json.
+format: json
+files:
+- test-copilot-interaction-events.json
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/o365/data_stream/audit/_dev/test/pipeline/test-copilot-interaction-events.json
+  package: o365
+  package_version: 5.0.0
+  data_stream: audit
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
+  sha256: a66627cdf50b114d94307138a581996641641fe6cf251fab8d55b57b89b27863
+  license: Elastic-2.0
+  retrieved: '2026-12-14'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+message_field:
+- event.original
+- message
+- json
+- o365audit
+reference:
+- reference/test-copilot-interaction-events.json-expected.json

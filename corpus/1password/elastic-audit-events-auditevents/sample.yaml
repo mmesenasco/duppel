@@ -6,14 +6,14 @@ files:
 - test-auditevents.json
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/1password/data_stream/audit_events/_dev/test/pipeline/test-auditevents.json
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/1password/data_stream/audit_events/_dev/test/pipeline/test-auditevents.json
   package: 1password
   package_version: 1.40.0
   data_stream: audit_events
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: d02f39076224b3f9b5aa18ccca47fa1467bc63ea760be0971b1324dd643ede51
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 message_field:

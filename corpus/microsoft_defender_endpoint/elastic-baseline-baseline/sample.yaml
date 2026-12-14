@@ -6,14 +6,14 @@ files:
 - test-baseline.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/microsoft_defender_endpoint/data_stream/baseline/_dev/test/pipeline/test-baseline.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/microsoft_defender_endpoint/data_stream/baseline/_dev/test/pipeline/test-baseline.log
   package: microsoft_defender_endpoint
   package_version: 4.15.0
   data_stream: baseline
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 818b0150be00e5e7d31702f975eaadfab41260d024223c4e2c77f607b57fa9d0
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

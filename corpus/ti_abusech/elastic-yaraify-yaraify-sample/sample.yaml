@@ -6,14 +6,14 @@ files:
 - test-yaraify-sample.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/ti_abusech/data_stream/yaraify/_dev/test/pipeline/test-yaraify-sample.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/ti_abusech/data_stream/yaraify/_dev/test/pipeline/test-yaraify-sample.log
   package: ti_abusech
-  package_version: 5.4.0
+  package_version: 5.4.1
   data_stream: yaraify
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 9b530ae2498524624ff4dd39130c7b94b63076593d9640fce1ea1d195575db3c
   license: Elastic-2.0
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

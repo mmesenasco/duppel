@@ -6,14 +6,14 @@ files:
 - test-modified-properites.json
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/o365/data_stream/audit/_dev/test/pipeline/test-modified-properites.json
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/o365/data_stream/audit/_dev/test/pipeline/test-modified-properites.json
   package: o365
-  package_version: 4.1.0
+  package_version: 5.0.0
   data_stream: audit
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 2c4bd43bb5b63de8adab37b83ea95e3e839dc853faa5ae645a509f3d1e7a5bc5
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 message_field:

@@ -6,14 +6,14 @@ files:
 - test-users.json
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/entityanalytics_entra_id/data_stream/entity/_dev/test/pipeline/test-users.json
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/entityanalytics_entra_id/data_stream/entity/_dev/test/pipeline/test-users.json
   package: entityanalytics_entra_id
   package_version: 1.15.1
   data_stream: entity
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: d26095c4b84f05a0fe24a0931e1a6b86c8d5b7a4b31da8ca4f2cb79e173d1d2a
   license: Elastic-2.0
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-14'
   notes: 'Test samples written or collected by Elastic; may be synthetic or from old
     firmware. Pre-parsed documents with no original text: each is sent as compact
     JSON.'

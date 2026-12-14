@@ -1,0 +1,20 @@
+integration: f5_bigip
+description: Elastic pipeline test samples, package f5_bigip, data stream log, file
+  test-pipeline-bigip-dos-and-bot-timezone.log.
+format: lines
+files:
+- test-pipeline-bigip-dos-and-bot-timezone.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/f5_bigip/data_stream/log/_dev/test/pipeline/test-pipeline-bigip-dos-and-bot-timezone.log
+  package: f5_bigip
+  package_version: 1.30.0
+  data_stream: log
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
+  sha256: 45ed04e8afb7e508d71f017262d18c72868cfeef5c9cbc8d16cafb41170d5d9e
+  license: Elastic-2.0
+  retrieved: '2026-12-14'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-pipeline-bigip-dos-and-bot-timezone.log-expected.json

@@ -6,14 +6,14 @@ files:
 - test-veeam-event-backup-sample.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/veeam/data_stream/event/_dev/test/pipeline/test-veeam-event-backup-sample.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/veeam/data_stream/event/_dev/test/pipeline/test-veeam-event-backup-sample.log
   package: veeam
   package_version: 0.1.0
   data_stream: event
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 91f1efea747541a8cfb02b2509e328fb15729d2cd88ed986e38e875e54cd937a
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

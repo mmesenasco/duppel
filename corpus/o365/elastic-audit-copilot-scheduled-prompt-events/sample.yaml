@@ -1,0 +1,25 @@
+integration: o365
+description: Elastic pipeline test samples, package o365, data stream audit, file
+  test-copilot-scheduled-prompt-events.json.
+format: json
+files:
+- test-copilot-scheduled-prompt-events.json
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/o365/data_stream/audit/_dev/test/pipeline/test-copilot-scheduled-prompt-events.json
+  package: o365
+  package_version: 5.0.0
+  data_stream: audit
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
+  sha256: 8397b632c4a125b3e12ce4aac667eb840a3c0d9dd54d3d5cecfe9c37008bffa6
+  license: Elastic-2.0
+  retrieved: '2026-12-14'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+message_field:
+- event.original
+- message
+- json
+- o365audit
+reference:
+- reference/test-copilot-scheduled-prompt-events.json-expected.json

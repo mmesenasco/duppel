@@ -6,14 +6,14 @@ files:
 - test-security-windows2016-4767-account-unlocked.json
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/windows/data_stream/forwarded/_dev/test/pipeline/test-security-windows2016-4767-account-unlocked.json
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/windows/data_stream/forwarded/_dev/test/pipeline/test-security-windows2016-4767-account-unlocked.json
   package: windows
   package_version: 3.13.1
   data_stream: forwarded
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 5c1d4c9221c2043f7229c75c4ce86346b556ec52cc52c2e5df1ba25b4357b610
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: 'Test samples written or collected by Elastic; may be synthetic or from old
     firmware. Pre-parsed documents with no original text: each is sent as compact
     JSON.'

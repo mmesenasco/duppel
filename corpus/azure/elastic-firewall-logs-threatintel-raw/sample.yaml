@@ -6,14 +6,14 @@ files:
 - test-threatintel-raw.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/firewall_logs/_dev/test/pipeline/test-threatintel-raw.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/azure/data_stream/firewall_logs/_dev/test/pipeline/test-threatintel-raw.log
   package: azure
-  package_version: 1.41.0
+  package_version: 1.41.1
   data_stream: firewall_logs
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 701c4f1a3f8e5e8bcf191181e537183fa8b24cfd101baf8fe712502b6f8c4372
   license: Elastic-2.0
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

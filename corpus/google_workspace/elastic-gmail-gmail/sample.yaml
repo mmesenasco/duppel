@@ -6,14 +6,14 @@ files:
 - test-gmail.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/google_workspace/data_stream/gmail/_dev/test/pipeline/test-gmail.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/google_workspace/data_stream/gmail/_dev/test/pipeline/test-gmail.log
   package: google_workspace
   package_version: 3.15.0
   data_stream: gmail
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 0ba10d68b0784a03bced3cdb0bcf6e72b75da6604dcb08f238bb2a4c206e2099
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

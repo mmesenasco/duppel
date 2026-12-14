@@ -6,14 +6,14 @@ files:
 - test-pipeline-system-statistics.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cisco_ise/data_stream/log/_dev/test/pipeline/test-pipeline-system-statistics.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/cisco_ise/data_stream/log/_dev/test/pipeline/test-pipeline-system-statistics.log
   package: cisco_ise
   package_version: 1.35.0
   data_stream: log
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: eecc44a5d9c1102b2b121d4eeebdb1b96aac82bf95133702c9408905ee20def0
   license: Elastic-2.0
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

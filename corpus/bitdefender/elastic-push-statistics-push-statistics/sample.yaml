@@ -6,14 +6,14 @@ files:
 - test-push-statistics.json
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/bitdefender/data_stream/push_statistics/_dev/test/pipeline/test-push-statistics.json
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/bitdefender/data_stream/push_statistics/_dev/test/pipeline/test-push-statistics.json
   package: bitdefender
   package_version: 2.14.0
   data_stream: push_statistics
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 252096bfb871a0be5a63fa5be11d07c86025ee9d60a5cfae338751c48ee529da
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 message_field:

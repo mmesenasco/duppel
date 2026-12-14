@@ -6,14 +6,14 @@ files:
 - test-eve-6-0.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/suricata/data_stream/eve/_dev/test/pipeline/test-eve-6-0.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/suricata/data_stream/eve/_dev/test/pipeline/test-eve-6-0.log
   package: suricata
   package_version: 2.27.1
   data_stream: eve
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 632b6be798370bb1d2a311ca2714e25f3abda89072c8458e303a9dba47e0eb0e
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

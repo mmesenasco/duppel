@@ -6,14 +6,14 @@ files:
 - test-cloud.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/m365_defender/data_stream/event/_dev/test/pipeline/test-cloud.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/m365_defender/data_stream/event/_dev/test/pipeline/test-cloud.log
   package: m365_defender
-  package_version: 5.23.0
+  package_version: 5.24.0
   data_stream: event
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: eff5d4e06313e08ae26875266101063e1d2760ed97cbc2ef96a116c64b592e37
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

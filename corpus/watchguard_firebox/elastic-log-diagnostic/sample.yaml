@@ -6,14 +6,14 @@ files:
 - test-diagnostic.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/watchguard_firebox/data_stream/log/_dev/test/pipeline/test-diagnostic.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/watchguard_firebox/data_stream/log/_dev/test/pipeline/test-diagnostic.log
   package: watchguard_firebox
-  package_version: 1.6.4
+  package_version: 1.6.6
   data_stream: log
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 69c8a21c47a4d19c6bf809e06ee45503251d82c63de8e43c4a94044e1cf2f683
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

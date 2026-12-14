@@ -1,0 +1,21 @@
+integration: fortinet_fortigate
+description: Elastic pipeline test samples, package fortinet_fortigate, data stream
+  log, file test-fortinet-admin-login-failed.log.
+format: lines
+files:
+- test-fortinet-admin-login-failed.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/fortinet_fortigate/data_stream/log/_dev/test/pipeline/test-fortinet-admin-login-failed.log
+  package: fortinet_fortigate
+  package_version: 1.37.2
+  data_stream: log
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
+  sha256: a8cc55953b97417dfade9d2f0e6c1eef7a74eff095f76ac7ed96426ecf2b8895
+  license: Elastic-2.0
+  retrieved: '2026-12-14'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-fortinet-admin-login-failed.log-expected.json
+product: fortios

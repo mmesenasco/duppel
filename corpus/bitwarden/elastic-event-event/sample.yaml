@@ -6,14 +6,14 @@ files:
 - test-event.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/bitwarden/data_stream/event/_dev/test/pipeline/test-event.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/bitwarden/data_stream/event/_dev/test/pipeline/test-event.log
   package: bitwarden
   package_version: 1.24.0
   data_stream: event
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: e4fa38b4c31cbe0d49f4975e6d1c777195537f19eaca364354f0dd56e208a791
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

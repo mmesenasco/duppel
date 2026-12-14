@@ -6,14 +6,14 @@ files:
 - test-asr920.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/cisco_ios/data_stream/log/_dev/test/pipeline/test-asr920.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/cisco_ios/data_stream/log/_dev/test/pipeline/test-asr920.log
   package: cisco_ios
   package_version: 1.37.0
   data_stream: log
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 44b3ee5ff6f14ca8e207f379bbbce8fffaaa466c586cd4fa43703ca5a44d7e0e
   license: Elastic-2.0
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

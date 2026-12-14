@@ -6,14 +6,14 @@ files:
 - test-ip-formats-events.json
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/o365/data_stream/audit/_dev/test/pipeline/test-ip-formats-events.json
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/o365/data_stream/audit/_dev/test/pipeline/test-ip-formats-events.json
   package: o365
-  package_version: 4.1.0
+  package_version: 5.0.0
   data_stream: audit
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
-  sha256: 4f3216b3beb7054b6b4178b195009d76cce24afd88b78e6f86b7aa02bfe36599
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
+  sha256: 6cc0d1b985e7f93c56cbd2e0d421f2170a9569e0a905c58ef2d68266f133449c
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 message_field:
