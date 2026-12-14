@@ -6,14 +6,14 @@ files:
 - test-detection.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/eset_protect/data_stream/detection/_dev/test/pipeline/test-detection.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/eset_protect/data_stream/detection/_dev/test/pipeline/test-detection.log
   package: eset_protect
-  package_version: 2.9.1
+  package_version: 2.9.2
   data_stream: detection
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: d4cb473e661c16baaeb6ba5163dc9f12986461c3bfdc18c7e1dbaef557d1dcbc
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

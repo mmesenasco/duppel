@@ -6,14 +6,14 @@ files:
 - test-nested-assessment.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/crowdstrike/data_stream/identity_protection_assessment/_dev/test/pipeline/test-nested-assessment.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/crowdstrike/data_stream/identity_protection_assessment/_dev/test/pipeline/test-nested-assessment.log
   package: crowdstrike
   package_version: 5.0.0
   data_stream: identity_protection_assessment
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: e38de3df3b9e226994e95cdee0d3167f4d1e1161c61bc91b67c8d89288035299
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

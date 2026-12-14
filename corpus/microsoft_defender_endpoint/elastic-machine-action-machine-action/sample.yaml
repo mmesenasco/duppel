@@ -6,14 +6,14 @@ files:
 - test-machine-action.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/microsoft_defender_endpoint/data_stream/machine_action/_dev/test/pipeline/test-machine-action.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/microsoft_defender_endpoint/data_stream/machine_action/_dev/test/pipeline/test-machine-action.log
   package: microsoft_defender_endpoint
   package_version: 4.15.0
   data_stream: machine_action
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 8ede14573dd2fdf5f122d6d10b58141b1c44e40fce0b2708282902f4b5829f42
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

@@ -6,14 +6,14 @@ files:
 - test-https.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/haproxy/data_stream/log/_dev/test/pipeline/test-https.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/haproxy/data_stream/log/_dev/test/pipeline/test-https.log
   package: haproxy
   package_version: 1.19.1
   data_stream: log
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: d2ae4418a416cf12fdec45e1996637a3d7b4a8e58ab14ce275b912b13fcebecd
   license: Elastic-2.0
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

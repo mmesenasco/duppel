@@ -6,14 +6,14 @@ files:
 - test-fortinet-fix.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/fortinet_fortigate/data_stream/log/_dev/test/pipeline/test-fortinet-fix.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/fortinet_fortigate/data_stream/log/_dev/test/pipeline/test-fortinet-fix.log
   package: fortinet_fortigate
-  package_version: 1.37.1
+  package_version: 1.37.2
   data_stream: log
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 4194fdcd7d83df764eadb04e436c3a23247405c8a5995a473f9a57290cb31cef
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

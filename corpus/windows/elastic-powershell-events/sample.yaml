@@ -6,14 +6,14 @@ files:
 - test-events.json
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/windows/data_stream/powershell/_dev/test/pipeline/test-events.json
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/windows/data_stream/powershell/_dev/test/pipeline/test-events.json
   package: windows
   package_version: 3.13.1
   data_stream: powershell
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: aa31f8fcf4ab0f798bcc6e0acb98f7e5fe43e067297b57040667d39c80a5d312
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 message_field:

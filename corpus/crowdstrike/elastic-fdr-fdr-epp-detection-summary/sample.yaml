@@ -6,14 +6,14 @@ files:
 - test-fdr-epp-detection-summary.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/crowdstrike/data_stream/fdr/_dev/test/pipeline/test-fdr-epp-detection-summary.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/crowdstrike/data_stream/fdr/_dev/test/pipeline/test-fdr-epp-detection-summary.log
   package: crowdstrike
   package_version: 5.0.0
   data_stream: fdr
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: d115ee3bf5a34b9040b3f4312d0fb3527b263a428da4787b30b40e55bf6cef3e
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

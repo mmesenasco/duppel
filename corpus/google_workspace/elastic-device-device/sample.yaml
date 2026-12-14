@@ -6,14 +6,14 @@ files:
 - test-device.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/google_workspace/data_stream/device/_dev/test/pipeline/test-device.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/google_workspace/data_stream/device/_dev/test/pipeline/test-device.log
   package: google_workspace
   package_version: 3.15.0
   data_stream: device
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: b77fc20235aaa0d7dbee0cadb78f159285126477b28c4095ddec2b96d1526db0
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

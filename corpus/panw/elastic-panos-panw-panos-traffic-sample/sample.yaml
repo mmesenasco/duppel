@@ -6,14 +6,14 @@ files:
 - test-panw-panos-traffic-sample.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/panw/data_stream/panos/_dev/test/pipeline/test-panw-panos-traffic-sample.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/panw/data_stream/panos/_dev/test/pipeline/test-panw-panos-traffic-sample.log
   package: panw
   package_version: 5.5.3
   data_stream: panos
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 496ba1b7a1d9804ea5453f9b1a54de7c72063b380bc8783da7d65602984f45ef
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

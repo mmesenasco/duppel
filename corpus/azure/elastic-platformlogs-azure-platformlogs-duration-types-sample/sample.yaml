@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream platformlogs,
+  file test-azure-platformlogs-duration-types-sample.log.
+format: lines
+files:
+- test-azure-platformlogs-duration-types-sample.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/azure/data_stream/platformlogs/_dev/test/pipeline/test-azure-platformlogs-duration-types-sample.log
+  package: azure
+  package_version: 1.41.1
+  data_stream: platformlogs
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
+  sha256: 50e86ab5b9879e1219b87c93092ab8867f0e107fe9448e205d3b64c6b827169a
+  license: Elastic-2.0
+  retrieved: '2026-12-14'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-azure-platformlogs-duration-types-sample.log-expected.json

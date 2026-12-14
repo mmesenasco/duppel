@@ -6,14 +6,14 @@ files:
 - test-pipeline-dlp-forensic-copies.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/cloudflare_logpush/data_stream/dlp_forensic_copies/_dev/test/pipeline/test-pipeline-dlp-forensic-copies.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/cloudflare_logpush/data_stream/dlp_forensic_copies/_dev/test/pipeline/test-pipeline-dlp-forensic-copies.log
   package: cloudflare_logpush
   package_version: 2.7.1
   data_stream: dlp_forensic_copies
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: c6b4a2ff3eea3752a988fce7f7a082c15050b88232a33ca3eca1a8ea26ae8303
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

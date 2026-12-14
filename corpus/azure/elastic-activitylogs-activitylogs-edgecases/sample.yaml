@@ -6,14 +6,14 @@ files:
 - test-activitylogs-edgecases.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/activitylogs/_dev/test/pipeline/test-activitylogs-edgecases.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/azure/data_stream/activitylogs/_dev/test/pipeline/test-activitylogs-edgecases.log
   package: azure
-  package_version: 1.41.0
+  package_version: 1.41.1
   data_stream: activitylogs
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: fc6d159635fe8e858c4bf58805794b9de0ce9d4af75729f5de2f46f342cf232e
   license: Elastic-2.0
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

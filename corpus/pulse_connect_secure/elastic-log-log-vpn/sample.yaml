@@ -6,14 +6,14 @@ files:
 - test-log-vpn.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/pulse_connect_secure/data_stream/log/_dev/test/pipeline/test-log-vpn.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/pulse_connect_secure/data_stream/log/_dev/test/pipeline/test-log-vpn.log
   package: pulse_connect_secure
   package_version: 2.6.2
   data_stream: log
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 52625960323fe9070d3b2065399fff491b7201724c172c4216a0c7a7117b7cbc
   license: Elastic-2.0
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

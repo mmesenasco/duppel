@@ -6,14 +6,14 @@ files:
 - test-firewall-logs-raw.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/events/_dev/test/pipeline/test-firewall-logs-raw.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/azure/data_stream/events/_dev/test/pipeline/test-firewall-logs-raw.log
   package: azure
-  package_version: 1.41.0
+  package_version: 1.41.1
   data_stream: events
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 1e437861f23fe8b7caf9a4d3ff49bc925c237985b14d04f53a1ea0e83997514f
   license: Elastic-2.0
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

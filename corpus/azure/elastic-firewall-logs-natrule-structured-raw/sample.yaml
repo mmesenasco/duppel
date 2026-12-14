@@ -6,14 +6,14 @@ files:
 - test-natrule-structured-raw.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/firewall_logs/_dev/test/pipeline/test-natrule-structured-raw.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/azure/data_stream/firewall_logs/_dev/test/pipeline/test-natrule-structured-raw.log
   package: azure
-  package_version: 1.41.0
+  package_version: 1.41.1
   data_stream: firewall_logs
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 66dbf4d178f5fa81840b9c93e3720268ba3e84ab5eff68f5a2d0ba2706825a3a
   license: Elastic-2.0
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

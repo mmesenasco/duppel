@@ -5,14 +5,14 @@ files:
 - test-dpd.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/zeek/data_stream/dpd/_dev/test/pipeline/test-dpd.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/zeek/data_stream/dpd/_dev/test/pipeline/test-dpd.log
   package: zeek
   package_version: 5.0.2
   data_stream: dpd
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: eecc9444d4f7b03f74095e596cb31033d832a87aba669fd20da8377b9fc74b01
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

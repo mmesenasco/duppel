@@ -6,14 +6,14 @@ files:
 - test-panw-panos-decryption-sample.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/panw/data_stream/panos/_dev/test/pipeline/test-panw-panos-decryption-sample.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/panw/data_stream/panos/_dev/test/pipeline/test-panw-panos-decryption-sample.log
   package: panw
   package_version: 5.5.3
   data_stream: panos
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: c35174f784b4f71913c6985768b069469ff5d9258df56d5037f39ef996f77433
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

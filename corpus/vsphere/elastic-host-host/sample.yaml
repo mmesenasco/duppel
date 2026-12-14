@@ -6,14 +6,14 @@ files:
 - test-host.json
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/vsphere/data_stream/host/_dev/test/pipeline/test-host.json
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/vsphere/data_stream/host/_dev/test/pipeline/test-host.json
   package: vsphere
   package_version: 1.26.0
   data_stream: host
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: f31d80cbc430a4d7da0b08d921b759633ec87ab6195e49b0878c34b5e634422d
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: 'Test samples written or collected by Elastic; may be synthetic or from old
     firmware. Pre-parsed documents with no original text: each is sent as compact
     JSON.'

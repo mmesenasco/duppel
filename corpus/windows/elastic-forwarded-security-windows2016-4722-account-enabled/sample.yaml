@@ -6,14 +6,14 @@ files:
 - test-security-windows2016-4722-account-enabled.json
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/windows/data_stream/forwarded/_dev/test/pipeline/test-security-windows2016-4722-account-enabled.json
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/windows/data_stream/forwarded/_dev/test/pipeline/test-security-windows2016-4722-account-enabled.json
   package: windows
   package_version: 3.13.1
   data_stream: forwarded
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 760f8c8c8cad036f28f447d6c8eeb468d117b3cf6bdee951d0fba752fd310804
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: 'Test samples written or collected by Elastic; may be synthetic or from old
     firmware. Pre-parsed documents with no original text: each is sent as compact
     JSON.'

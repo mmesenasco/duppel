@@ -6,14 +6,14 @@ files:
 - test-datastore.json
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/vsphere/data_stream/datastore/_dev/test/pipeline/test-datastore.json
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/vsphere/data_stream/datastore/_dev/test/pipeline/test-datastore.json
   package: vsphere
   package_version: 1.26.0
   data_stream: datastore
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 426a808529164eb746a7702b4ac934c1eb7af3678706ce4bafef81946ff6b6b8
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: 'Test samples written or collected by Elastic; may be synthetic or from old
     firmware. Pre-parsed documents with no original text: each is sent as compact
     JSON.'

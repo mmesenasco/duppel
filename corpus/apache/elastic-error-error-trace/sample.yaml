@@ -6,14 +6,14 @@ files:
 - test-error-trace.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/apache/data_stream/error/_dev/test/pipeline/test-error-trace.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/apache/data_stream/error/_dev/test/pipeline/test-error-trace.log
   package: apache
-  package_version: 3.0.2
+  package_version: 3.0.3
   data_stream: error
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 896afdef99503427d49953db7fb3b343b40306e1511272b8870571a580685975
   license: Elastic-2.0
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

@@ -6,14 +6,14 @@ files:
 - test-eventhub-raw.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/azure/data_stream/eventhub/_dev/test/pipeline/test-eventhub-raw.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/azure/data_stream/eventhub/_dev/test/pipeline/test-eventhub-raw.log
   package: azure
-  package_version: 1.41.0
+  package_version: 1.41.1
   data_stream: eventhub
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: d2bf4aed910f26e388c9c7c86a2947bce9a294119bab74d3371cf17485a67d00
   license: Elastic-2.0
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

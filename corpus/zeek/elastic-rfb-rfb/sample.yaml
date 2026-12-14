@@ -5,14 +5,14 @@ files:
 - test-rfb.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/zeek/data_stream/rfb/_dev/test/pipeline/test-rfb.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/zeek/data_stream/rfb/_dev/test/pipeline/test-rfb.log
   package: zeek
   package_version: 5.0.2
   data_stream: rfb
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 56f88f91bf76e0b335681ba6dd90c1729f9bb20415f848b13af83c996ebdcddc
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

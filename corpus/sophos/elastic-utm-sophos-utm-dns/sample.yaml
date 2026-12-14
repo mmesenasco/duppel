@@ -6,14 +6,14 @@ files:
 - test-sophos-utm-dns.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/sophos/data_stream/utm/_dev/test/pipeline/test-sophos-utm-dns.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/sophos/data_stream/utm/_dev/test/pipeline/test-sophos-utm-dns.log
   package: sophos
   package_version: 3.17.2
   data_stream: utm
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 8ee65cf0e47d258030951873f2e2481377817f87feacf2882cfda8eb7a230499
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

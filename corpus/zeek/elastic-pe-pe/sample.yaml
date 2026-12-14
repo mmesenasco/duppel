@@ -5,14 +5,14 @@ files:
 - test-pe.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/zeek/data_stream/pe/_dev/test/pipeline/test-pe.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/zeek/data_stream/pe/_dev/test/pipeline/test-pe.log
   package: zeek
   package_version: 5.0.2
   data_stream: pe
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: 295ad2a1c398beb5567abffd32445da4df268fce4f8e85df4b04522aa66946a7
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

@@ -6,14 +6,14 @@ files:
 - test-no-preserve-custom.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/qualys_vmdr/data_stream/user_activity/_dev/test/pipeline/test-no-preserve-custom.log
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/qualys_vmdr/data_stream/user_activity/_dev/test/pipeline/test-no-preserve-custom.log
   package: qualys_vmdr
   package_version: 6.23.0
   data_stream: user_activity
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
   sha256: fc94997d3a2e97515daf2589354a13f493898af95dec7f62736e8f2dff19e151
   license: Elastic-2.0
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-14'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

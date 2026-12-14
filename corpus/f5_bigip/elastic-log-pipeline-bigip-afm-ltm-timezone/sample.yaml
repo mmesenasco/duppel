@@ -1,0 +1,20 @@
+integration: f5_bigip
+description: Elastic pipeline test samples, package f5_bigip, data stream log, file
+  test-pipeline-bigip-afm-ltm-timezone.log.
+format: lines
+files:
+- test-pipeline-bigip-afm-ltm-timezone.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/7cdb4a0e82d7d1b151e004ac960218caaba05b51/packages/f5_bigip/data_stream/log/_dev/test/pipeline/test-pipeline-bigip-afm-ltm-timezone.log
+  package: f5_bigip
+  package_version: 1.30.0
+  data_stream: log
+  commit: 7cdb4a0e82d7d1b151e004ac960218caaba05b51
+  sha256: 7135f299e166f36f3b4e0c74fa432a884f1d029c0569126b7b3fdca7acf75eab
+  license: Elastic-2.0
+  retrieved: '2026-12-14'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-pipeline-bigip-afm-ltm-timezone.log-expected.json
