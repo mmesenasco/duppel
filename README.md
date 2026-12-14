@@ -1,4 +1,4 @@
-# duppel
+# <img src="docs/assets/logo.svg" alt="" width="40" height="40" align="top"> duppel
 
 Realistic security telemetry for testing log and alert pipelines without a lab.
 
