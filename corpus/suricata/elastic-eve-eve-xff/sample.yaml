@@ -1,0 +1,21 @@
+integration: suricata
+description: Elastic pipeline test samples, package suricata, data stream eve, file
+  test-eve-xff.log.
+format: lines
+files:
+- test-eve-xff.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/467cd2ea66e4bfb665497850dd04254daa110362/packages/suricata/data_stream/eve/_dev/test/pipeline/test-eve-xff.log
+  package: suricata
+  package_version: 2.28.0
+  data_stream: eve
+  commit: 467cd2ea66e4bfb665497850dd04254daa110362
+  sha256: 9ab2770c4b27730eee05c93d98144d0b1a0446f26bdb59e9c9e296a2c7b88244
+  license: Elastic-2.0
+  retrieved: '2026-12-28'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-eve-xff.log-expected.json
+product: suricata

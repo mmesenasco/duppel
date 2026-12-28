@@ -6,14 +6,14 @@ files:
 - test-pipeline-bigip-system.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/f5_bigip/data_stream/log/_dev/test/pipeline/test-pipeline-bigip-system.log
+  url: https://github.com/elastic/integrations/tree/467cd2ea66e4bfb665497850dd04254daa110362/packages/f5_bigip/data_stream/log/_dev/test/pipeline/test-pipeline-bigip-system.log
   package: f5_bigip
-  package_version: 1.29.0
+  package_version: 1.30.1
   data_stream: log
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: 467cd2ea66e4bfb665497850dd04254daa110362
   sha256: 334ee54a6cff3a47e47bebea24551d7e5a3bdc48cec67b7f3bf290778e9ca54e
   license: Elastic-2.0
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-28'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

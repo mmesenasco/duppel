@@ -1,0 +1,20 @@
+integration: azure
+description: Elastic pipeline test samples, package azure, data stream auditlogs,
+  file test-azure-auditlogs-duration-types-sample.log.
+format: lines
+files:
+- test-azure-auditlogs-duration-types-sample.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/467cd2ea66e4bfb665497850dd04254daa110362/packages/azure/data_stream/auditlogs/_dev/test/pipeline/test-azure-auditlogs-duration-types-sample.log
+  package: azure
+  package_version: 1.41.1
+  data_stream: auditlogs
+  commit: 467cd2ea66e4bfb665497850dd04254daa110362
+  sha256: d58d7750aecb42190b50f88cff77ba4623ccf036d9435608f57d4d8adea66872
+  license: Elastic-2.0
+  retrieved: '2026-12-28'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-azure-auditlogs-duration-types-sample.log-expected.json

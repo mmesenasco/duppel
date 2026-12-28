@@ -1,0 +1,20 @@
+integration: ti_misp
+description: Elastic pipeline test samples, package ti_misp, data stream threat_attributes,
+  file test-misp-publish-mode-ndjson.log.
+format: lines
+files:
+- test-misp-publish-mode-ndjson.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/467cd2ea66e4bfb665497850dd04254daa110362/packages/ti_misp/data_stream/threat_attributes/_dev/test/pipeline/test-misp-publish-mode-ndjson.log
+  package: ti_misp
+  package_version: 1.51.0
+  data_stream: threat_attributes
+  commit: 467cd2ea66e4bfb665497850dd04254daa110362
+  sha256: d0bdfa820fcfc0dec4e8bb15f0df53526c1230abb25d651a9278257b92bbb75f
+  license: Elastic-2.0
+  retrieved: '2026-12-28'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-misp-publish-mode-ndjson.log-expected.json

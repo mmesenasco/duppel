@@ -1,0 +1,25 @@
+integration: jumpcloud
+description: Elastic pipeline test samples, package jumpcloud, data stream events,
+  file test-mixed-types.json.
+format: json
+files:
+- test-mixed-types.json
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/467cd2ea66e4bfb665497850dd04254daa110362/packages/jumpcloud/data_stream/events/_dev/test/pipeline/test-mixed-types.json
+  package: jumpcloud
+  package_version: 2.0.0
+  data_stream: events
+  commit: 467cd2ea66e4bfb665497850dd04254daa110362
+  sha256: d224da4192f409e55a1dfe9c6fba34137e60222a6d8e01c4c8561f4b13c5539f
+  license: Elastic-2.0
+  retrieved: '2026-12-28'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+message_field:
+- event.original
+- message
+- json
+- o365audit
+reference:
+- reference/test-mixed-types.json-expected.json

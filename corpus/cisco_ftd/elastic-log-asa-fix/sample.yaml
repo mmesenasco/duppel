@@ -6,14 +6,14 @@ files:
 - test-asa-fix.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/cisco_ftd/data_stream/log/_dev/test/pipeline/test-asa-fix.log
+  url: https://github.com/elastic/integrations/tree/467cd2ea66e4bfb665497850dd04254daa110362/packages/cisco_ftd/data_stream/log/_dev/test/pipeline/test-asa-fix.log
   package: cisco_ftd
-  package_version: 3.15.0
+  package_version: 3.15.1
   data_stream: log
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
-  sha256: a6a6131e7190b0f9d1bcdf6c1ce637d21f0a34802ff01507d26a029279a22afc
+  commit: 467cd2ea66e4bfb665497850dd04254daa110362
+  sha256: b37b9ca469492aa21c704f1877888b970a898b48c71414f94c81748989055e28
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-28'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

@@ -6,14 +6,14 @@ files:
 - test-pfsense-snort.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/a521b39f947eef832b62d37bdb63c7b53f23383d/packages/pfsense/data_stream/log/_dev/test/pipeline/test-pfsense-snort.log
+  url: https://github.com/elastic/integrations/tree/467cd2ea66e4bfb665497850dd04254daa110362/packages/pfsense/data_stream/log/_dev/test/pipeline/test-pfsense-snort.log
   package: pfsense
-  package_version: 1.25.4
+  package_version: 1.25.5
   data_stream: log
-  commit: a521b39f947eef832b62d37bdb63c7b53f23383d
-  sha256: f0108fea27f3781b6bb8bc49f283b1ac69a37dc1bb611b30348a036cdb86bfa4
+  commit: 467cd2ea66e4bfb665497850dd04254daa110362
+  sha256: c87ce7b6a062b8e92fe80515a86b0e92f3301cf4dda5ec984ae2645b4d46d750
   license: Elastic-2.0
-  retrieved: '2026-12-07'
+  retrieved: '2026-12-28'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:
