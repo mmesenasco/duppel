@@ -1,0 +1,26 @@
+integration: windows
+description: Elastic pipeline test samples, package windows, data stream sysmon_operational,
+  file test-file-extension.json.
+format: json
+files:
+- test-file-extension.json
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/467cd2ea66e4bfb665497850dd04254daa110362/packages/windows/data_stream/sysmon_operational/_dev/test/pipeline/test-file-extension.json
+  package: windows
+  package_version: 3.14.0
+  data_stream: sysmon_operational
+  commit: 467cd2ea66e4bfb665497850dd04254daa110362
+  sha256: 87ec4f33bdb342d9b5e5b1c176201a234993aac8afd18841d421a2b75891725a
+  license: Elastic-2.0
+  retrieved: '2026-12-28'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+message_field:
+- event.original
+- message
+- json
+- o365audit
+reference:
+- reference/test-file-extension.json-expected.json
+product: windows-server

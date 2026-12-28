@@ -1,0 +1,22 @@
+integration: windows
+description: Elastic pipeline test samples, package windows, data stream forwarded,
+  file test-security-adfs-additional.json.
+format: json
+files:
+- test-security-adfs-additional.json
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/467cd2ea66e4bfb665497850dd04254daa110362/packages/windows/data_stream/forwarded/_dev/test/pipeline/test-security-adfs-additional.json
+  package: windows
+  package_version: 3.14.0
+  data_stream: forwarded
+  commit: 467cd2ea66e4bfb665497850dd04254daa110362
+  sha256: 071164294467cd877790f93a4fae3b9aaf4468a06c276aa63e3be9d6ebefc13d
+  license: Elastic-2.0
+  retrieved: '2026-12-28'
+  notes: 'Test samples written or collected by Elastic; may be synthetic or from old
+    firmware. Pre-parsed documents with no original text: each is sent as compact
+    JSON.'
+reference:
+- reference/test-security-adfs-additional.json-expected.json
+product: windows-server

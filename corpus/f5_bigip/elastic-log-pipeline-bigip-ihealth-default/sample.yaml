@@ -1,0 +1,20 @@
+integration: f5_bigip
+description: Elastic pipeline test samples, package f5_bigip, data stream log, file
+  test-pipeline-bigip-ihealth-default.log.
+format: lines
+files:
+- test-pipeline-bigip-ihealth-default.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/467cd2ea66e4bfb665497850dd04254daa110362/packages/f5_bigip/data_stream/log/_dev/test/pipeline/test-pipeline-bigip-ihealth-default.log
+  package: f5_bigip
+  package_version: 1.30.1
+  data_stream: log
+  commit: 467cd2ea66e4bfb665497850dd04254daa110362
+  sha256: 80bbee5a06e08ba02d63e42e88042675b128b7e0063b398b4ec704c651ff020f
+  license: Elastic-2.0
+  retrieved: '2026-12-28'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-pipeline-bigip-ihealth-default.log-expected.json

@@ -1,0 +1,21 @@
+integration: cisco_asa
+description: Elastic pipeline test samples, package cisco_asa, data stream log, file
+  test-syslog-bracket-timestamp.log.
+format: lines
+files:
+- test-syslog-bracket-timestamp.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/467cd2ea66e4bfb665497850dd04254daa110362/packages/cisco_asa/data_stream/log/_dev/test/pipeline/test-syslog-bracket-timestamp.log
+  package: cisco_asa
+  package_version: 2.48.3
+  data_stream: log
+  commit: 467cd2ea66e4bfb665497850dd04254daa110362
+  sha256: c8a9c816a433d7454e453061e22bee16e40e6d8461b6da0ec2b3b54a2b037d70
+  license: Elastic-2.0
+  retrieved: '2026-12-28'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-syslog-bracket-timestamp.log-expected.json
+product: asa

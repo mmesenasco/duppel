@@ -1,0 +1,20 @@
+integration: cisco_ios
+description: Elastic pipeline test samples, package cisco_ios, data stream log, file
+  test-yearfirst-single-digit-day.log.
+format: lines
+files:
+- test-yearfirst-single-digit-day.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/467cd2ea66e4bfb665497850dd04254daa110362/packages/cisco_ios/data_stream/log/_dev/test/pipeline/test-yearfirst-single-digit-day.log
+  package: cisco_ios
+  package_version: 1.37.1
+  data_stream: log
+  commit: 467cd2ea66e4bfb665497850dd04254daa110362
+  sha256: 9a92e8a6f5b88c2c0464b6358acd00168261ec65afb36f1b81f43593faefa64b
+  license: Elastic-2.0
+  retrieved: '2026-12-28'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-yearfirst-single-digit-day.log-expected.json

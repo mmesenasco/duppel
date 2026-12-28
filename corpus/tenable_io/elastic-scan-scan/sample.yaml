@@ -6,14 +6,14 @@ files:
 - test-scan.log
 provenance:
   source: elastic/integrations
-  url: https://github.com/elastic/integrations/tree/337d3bb6b94b1c790428cab9c3718f76d576b67e/packages/tenable_io/data_stream/scan/_dev/test/pipeline/test-scan.log
+  url: https://github.com/elastic/integrations/tree/467cd2ea66e4bfb665497850dd04254daa110362/packages/tenable_io/data_stream/scan/_dev/test/pipeline/test-scan.log
   package: tenable_io
-  package_version: 4.16.0
+  package_version: 4.16.1
   data_stream: scan
-  commit: 337d3bb6b94b1c790428cab9c3718f76d576b67e
+  commit: 467cd2ea66e4bfb665497850dd04254daa110362
   sha256: ad2e822495ca4670afcd18cc5880356ff2919602b4d6bdce6b27e20ec9b2f7d3
   license: Elastic-2.0
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-28'
   notes: Test samples written or collected by Elastic; may be synthetic or from old
     firmware.
 reference:

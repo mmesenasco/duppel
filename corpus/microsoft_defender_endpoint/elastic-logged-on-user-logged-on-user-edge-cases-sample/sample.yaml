@@ -1,0 +1,25 @@
+integration: microsoft_defender_endpoint
+description: Elastic pipeline test samples, package microsoft_defender_endpoint, data
+  stream logged_on_user, file test-logged-on-user-edge-cases-sample.json.
+format: json
+files:
+- test-logged-on-user-edge-cases-sample.json
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/467cd2ea66e4bfb665497850dd04254daa110362/packages/microsoft_defender_endpoint/data_stream/logged_on_user/_dev/test/pipeline/test-logged-on-user-edge-cases-sample.json
+  package: microsoft_defender_endpoint
+  package_version: 4.16.0
+  data_stream: logged_on_user
+  commit: 467cd2ea66e4bfb665497850dd04254daa110362
+  sha256: 81f12e85336391609f9ba5167ae11f4fb343a589471b9cc6d0f8fc335fa2fe17
+  license: Elastic-2.0
+  retrieved: '2026-12-28'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+message_field:
+- event.original
+- message
+- json
+- o365audit
+reference:
+- reference/test-logged-on-user-edge-cases-sample.json-expected.json

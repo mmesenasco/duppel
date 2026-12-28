@@ -1,0 +1,20 @@
+integration: cloudflare_logpush
+description: Elastic pipeline test samples, package cloudflare_logpush, data stream
+  turnstile_events, file test-pipeline-turnstile-events.log.
+format: lines
+files:
+- test-pipeline-turnstile-events.log
+provenance:
+  source: elastic/integrations
+  url: https://github.com/elastic/integrations/tree/467cd2ea66e4bfb665497850dd04254daa110362/packages/cloudflare_logpush/data_stream/turnstile_events/_dev/test/pipeline/test-pipeline-turnstile-events.log
+  package: cloudflare_logpush
+  package_version: 2.9.0
+  data_stream: turnstile_events
+  commit: 467cd2ea66e4bfb665497850dd04254daa110362
+  sha256: de9d61736f33bbfb0b255792fe35eb9b7f7a775ff0096f4eb316eb1c3a6fa4e7
+  license: Elastic-2.0
+  retrieved: '2026-12-28'
+  notes: Test samples written or collected by Elastic; may be synthetic or from old
+    firmware.
+reference:
+- reference/test-pipeline-turnstile-events.log-expected.json
