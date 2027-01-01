@@ -61,7 +61,7 @@ jobs:
           duppel corpus stats | grep -E '^\| (suricata|zeek) ' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the generated sets
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: engine-samples
           path: |
