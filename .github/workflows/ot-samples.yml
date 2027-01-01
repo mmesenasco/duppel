@@ -69,7 +69,7 @@ jobs:
           duppel corpus list --integration suricata | grep ' ot-' >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Upload the generated sets
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ot-samples
           path: |

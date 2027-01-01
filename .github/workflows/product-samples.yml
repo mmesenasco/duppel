@@ -37,7 +37,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: scripts/products/wazuh.sh out/wazuh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: product-wazuh
           path: out/wazuh
@@ -49,7 +49,7 @@ jobs:
       - uses: actions/checkout@v7
       - name: Replay generated logs through CrowdSec
         run: scripts/products/crowdsec.sh out/crowdsec
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: product-crowdsec
           path: out/crowdsec
@@ -72,7 +72,7 @@ jobs:
           sudo scripts/products/opencanary.sh out/opencanary /tmp/canary/bin/python
           sudo chown -R "$(id -u)" out
           tail -n 20 out/opencanary/daemon.log
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: product-opencanary
           path: out/opencanary
@@ -108,7 +108,7 @@ jobs:
           for p in wazuh crowdsec opencanary; do
             duppel corpus list --integration $p | grep ' generated-' >> "$GITHUB_STEP_SUMMARY" || true
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: product-samples
           path: |

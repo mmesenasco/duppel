@@ -35,7 +35,7 @@ jobs:
       - name: Run the steps and export the events
         shell: pwsh
         run: ./scripts/windows_activity.ps1 -Out windows-out
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows-events
           path: windows-out
@@ -71,7 +71,7 @@ jobs:
           duppel corpus list --integration windows_xml | grep ' runner-' >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Upload the imported sets
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: windows-samples
           path: |
