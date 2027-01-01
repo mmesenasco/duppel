@@ -80,7 +80,7 @@ jobs:
 
       - name: Open or update the pull request
         if: github.event_name != 'pull_request'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: chore/windows-samples
           add-paths: corpus
